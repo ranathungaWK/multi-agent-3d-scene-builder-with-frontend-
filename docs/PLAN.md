@@ -8,6 +8,7 @@
 - **Results page:** `reporting/results_page.py` writes `report.html`, a page that shows the model, the checks and the steps.
 - **Long thinking of the models was turned off:** it was about as successful as short answers and cost over four times as much.
 - **Recorded replies:** the tests use a pretend AI team (`tests/fakes.py`) instead of a folder of recordings.
+- **Web app:** added afterwards in this version of the project, in `src/scene_builder/web/`. The program below it did not change.
 
 **Build day:** 26 December 2026
 **Submission deadline:** 29 December 2026, 23:59 IST

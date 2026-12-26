@@ -22,6 +22,7 @@ jobs:
           sudo apparmor_parser -r /etc/apparmor.d/bwrap
       - run: uv sync --locked
       - run: uv run scene-builder check-sandbox
+      - run: uv run playwright install --with-deps chromium
       - run: scripts/check_code.sh
       - run: uv run pip-audit --skip-editable --ignore-vuln CVE-2026-137940 # Needs TIFF files and ImageMath, neither is used.
       - name: No key was ever committed

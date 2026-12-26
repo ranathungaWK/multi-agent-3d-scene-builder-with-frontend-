@@ -39,8 +39,18 @@ No input images and no 3D models from others are used. Every image in this repos
 | pydantic | Checking the replies of the models | MIT |
 | httpx | Calls to OpenRouter | BSD-3-Clause |
 | PyYAML, networkx, rtree | Lists of prompts, helpers of trimesh | MIT, BSD-3-Clause, MIT |
+| fastapi, uvicorn | Local web server of the app | MIT, BSD-3-Clause |
 
-Only for development: pytest (MIT), pytest-xdist (MIT), hypothesis (MPL-2.0), ruff (MIT), mypy (MIT),
+## In the web pages
+
+| Library | Used for | Licence |
+|---|---|---|
+| three.js 0.187.0 | The 3D view. Copied to `src/scene_builder/web/static/vendor/` | MIT |
+
+The pages use the fonts of your computer. The look follows advice from
+[taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT). None of its files are included.
+
+Only for development: playwright (Apache-2.0), Chromium for the browser tests (BSD-3-Clause and others), pytest (MIT), pytest-xdist (MIT), hypothesis (MPL-2.0), ruff (MIT), mypy (MIT),
 import-linter (BSD-2-Clause), pip-audit (Apache-2.0).
 
 ## Every installed package
@@ -49,6 +59,7 @@ Made with `uv run python scripts/list_licences.py`.
 
 | Package | Version | Licence |
 |---|---|---|
+| annotated-doc | 0.0.7 | MIT |
 | annotated-types | 0.8.0 | MIT |
 | anyio | 4.16.0 | MIT |
 | anytree | 2.13.0 | Apache-2.0 |
@@ -57,11 +68,13 @@ Made with `uv run python scripts/list_licences.py`.
 | build123d | 0.15.0 | Apache Software License |
 | certifi | 2026.11.20 | Mozilla Public License 2.0 (MPL 2.0) |
 | charset-normalizer | 3.5.3 | MIT |
+| click | 8.5.1 | BSD-3-Clause |
 | dataclasses-json | 0.6.7 | MIT License |
 | Deprecated | 3.0.1 | MIT |
-| embreex | 4.4.0.post1 | BSD-2-Clause |
+| embreex | 4.4.0.post1 | Copyright (c) 2015, Anthony Scopatz |
 | executing | 2.3.0 | MIT License |
 | ezdxf | 1.4.5 | MIT License |
+| fastapi | 0.168.5 | MIT |
 | fonttools | 4.69.1 | MIT |
 | h11 | 0.16.0 | MIT License |
 | httpcore | 1.0.9 | BSD-3-Clause |
@@ -79,7 +92,8 @@ Made with `uv run python scripts/list_licences.py`.
 | networkx | 3.7 | BSD-3-Clause |
 | numpy | 2.5.5 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 |
 | ocp_gordon | 0.4.0 | Apache-2.0 |
-| ocpsvg | 0.8.0 | Apache-2.0 |
+| ocpsvg | 0.8.0 | see package |
+| opentelemetry-api | 1.46.2 | Apache-2.0 |
 | packaging | 26.4 | Apache-2.0 OR BSD-2-Clause |
 | parso | 0.8.8 | MIT License |
 | pexpect | 4.9.0 | ISC License (ISCL) |
@@ -99,6 +113,7 @@ Made with `uv run python scripts/list_licences.py`.
 | rtree | 1.4.1 | MIT |
 | scipy | 1.18.1 | BSD License |
 | stack-data | 0.6.3 | MIT License |
+| starlette | 1.11.2 | BSD-3-Clause |
 | svgelements | 1.9.6 | MIT License |
 | svgpathtools | 1.8.0 | MIT License |
 | svgwrite | 1.4.3 | MIT License |
@@ -110,6 +125,7 @@ Made with `uv run python scripts/list_licences.py`.
 | typing-inspect | 0.9.0 | MIT License |
 | typing-inspection | 0.4.5 | MIT |
 | urllib3 | 2.8.1 | MIT |
+| uvicorn | 0.58.0 | BSD-3-Clause |
 | wcwidth | 0.9.6 | MIT License |
 | webcolors | 24.8.0 | BSD License |
 | wrapt | 2.5.2 | BSD-2-Clause |

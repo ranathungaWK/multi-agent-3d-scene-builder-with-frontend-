@@ -22,6 +22,20 @@ to write outside. If one attack works, or if no sandbox exists, the program stop
 through `/proc/1/environ`, because the bubblewrap process itself had received it. Bubblewrap now starts with an empty
 environment, and a test searches for a planted key in every place we know.
 
+## The web app
+
+The server can start runs, and runs cost money, so it must obey nobody but you:
+
+- It listens on `127.0.0.1` only. There is no option to open it to other computers, because it has no login.
+- It refuses requests that use another host name, come from another website, or lack a header that only our page sends.
+- The browser never receives the key, only whether one is set.
+- Only known result files can be downloaded. The journal, the store and everything outside the run folder stay closed.
+- A prompt is passed to the program after `--` and without a shell, so it is never read as an option or a command.
+- All AI text is set as text, never as HTML, and the page may only run its own scripts. A saved report opens in a
+  browser sandbox, where its script cannot reach the server.
+
+**What this does not stop:** another program or user on the same computer can also open the address.
+
 ## Threats, controls and proof
 
 | Threat | Control | Proof |
@@ -38,6 +52,10 @@ environment, and a test searches for a planted key in every place we know.
 | Key in logs or Git | Every log line is filtered, `.env` is ignored, CI searches the history | `test_keys_are_removed_everywhere` |
 | Runaway spending | The worst-case price is reserved before each call. A limit on the key itself is a second barrier | `test_cost_limit_is_checked_before_sending` |
 | A closed model is used | Fixed list, and the model named in the reply is compared | `test_other_models_are_refused`, `test_a_swapped_model_is_noticed` |
+| Another website starts runs or reads results | Host, origin and header checks | `test_other_websites_cannot_start_runs`, `test_a_foreign_host_name_cannot_read` |
+| The web server gives away files or the key | List of allowed files, path checks | `test_only_known_result_files_are_served`, `test_a_link_out_of_the_folder_is_not_followed`, `test_the_key_never_reaches_the_browser` |
+| A prompt becomes a command | No shell, prompt after `--` | `test_a_prompt_is_never_an_option_or_a_command` |
+| Script inside AI text runs in the app | Text only, strict content policy | `test_build_see_and_download` |
 | Unsafe dependency | Lock file with hashes, pinned CI actions, `pip-audit` | CI |
 
 ## What remains
