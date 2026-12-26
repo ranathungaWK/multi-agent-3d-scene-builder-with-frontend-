@@ -18,7 +18,8 @@ You need an [OpenRouter](https://openrouter.ai/) key and about 2 GB of free disk
 1. **Install [uv](https://docs.astral.sh/uv/getting-started/installation/).** It also installs the right Python version.
 2. **Get the code and its packages:**
    ```bash
-   git clone <address of this repository> && cd multi-agent-3d-scene-builder
+   git clone https://github.com/ranathungaWK/multi-agent-3d-scene-builder-with-frontend-.git
+   cd multi-agent-3d-scene-builder-with-frontend-
    uv sync
    ```
 3. **Add your key.** Git ignores the file `.env`:
