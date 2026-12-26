@@ -78,7 +78,7 @@ nav a:hover, nav button:hover, nav a[aria-current] { color: var(--ink); text-dec
   field-sizing: content; min-height: 90px; max-height: 40vh; outline: 0;
 }
 textarea::placeholder { color: var(--dim); opacity: 1; }
-.composer .row { display: flex; align-items: center; gap: 6px 18px; padding: 0 4px 4px 16px; }
+.composer .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 0 4px 4px 16px; }
 .composer .button { margin-left: auto; }
 .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px 20px; padding: 14px 16px 20px; }
 .field { display: grid; gap: 5px; align-content: start; font-size: 14px; }
@@ -212,10 +212,12 @@ figure img { display: block; width: 100%; max-width: 760px; margin: auto; }
   .tools button { padding: 0 10px; }
   .tools input { width: 70px; }
 }
+@media (max-width: 460px) {
+  .brand { display: none; } /* "Scenes" leads to the same page. */
+  nav { flex: 1; justify-content: space-between; }
+}
 @media (max-width: 380px) {
   :root { --gutter: 14px; }
-  .brand { font-size: 15px; white-space: nowrap; }
-  nav { gap: 11px; font-size: 13px; }
   .composer .row { padding-left: 10px; gap: 4px 12px; font-size: 15px; }
   .composer .button { padding: 8px 14px; }
 }

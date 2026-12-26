@@ -192,12 +192,14 @@ def test_start_page_settings_and_comparison(page):
     expect(page.locator("tbody tr")).to_have_count(6)
 
 
-@pytest.mark.parametrize("scheme", ["light", "dark"])
-def test_a_phone_never_scrolls_sideways(browser, address, scheme):
-    page, problems = open_page(browser, address, viewport={"width": 320, "height": 640}, color_scheme=scheme)
+@pytest.mark.parametrize("font", ["", "DejaVu Sans"])  # The second one is very wide.
+@pytest.mark.parametrize(("scheme", "width"), [("light", 320), ("dark", 390)])
+def test_a_phone_never_scrolls_sideways(browser, address, scheme, width, font):
+    page, problems = open_page(browser, address, viewport={"width": width, "height": 640}, color_scheme=scheme)
     build(page, "a cube")
     passed(page)
     page.wait_for_timeout(300)
+    page.evaluate("font => { document.body.style.fontFamily = font }", font)
     here = page.url
     for place in (here, f"{address}/#/", f"{address}/#/comparison"):
         page.goto(place)
