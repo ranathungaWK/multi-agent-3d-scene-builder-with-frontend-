@@ -42,9 +42,10 @@ class SingleAgentRunner(RunController):
             .replace("{ORGANIC}", instructions("organic_modeller"))
             .replace("{ASSEMBLER}", instructions("assembler"))
         )
-        message = f"{wrap_prompt(self.state.prompt)}\n\nStart with the plan."
         images: dict[str, bytes] = {}
         try:
+            self.read()
+            message = f"{wrap_prompt(self.state.request)}\n\nStart with the plan."
             while not self.state.finished:
                 stop = limit_reached(self.state, self.limits)
                 if stop:

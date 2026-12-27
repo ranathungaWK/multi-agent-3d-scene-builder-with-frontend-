@@ -136,5 +136,7 @@ def build_organic(shape: OrganicShape, size: Size, stated_axes: list[str]) -> tr
         scale = np.full(3, keep[0])
         for a in stated_axes:
             scale["xyz".index(a)] = ratio["xyz".index(a)]
+        if spread <= 2:  # A slightly wrong depth is squeezed into the planned range instead of failing again and again.
+            scale = np.clip(scale, 0.75 * ratio, 1.25 * ratio)
     mesh.apply_scale(scale)
     return centred(to_trimesh(to_manifold(mesh).simplify(0.02)))

@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import argparse
+import math
 import shutil
 import sys
 import time
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+from .agents.common import MAX_PROMPT
 from .contracts.run_state import RunState
 from .model_client.client_interface import ModelClient, ModelError
 from .model_client.openrouter import OpenRouterClient, require_key
@@ -31,9 +34,13 @@ from .storage.safe_paths import inside, name_from_prompt, safe_name
 def start_state(settings: Settings, prompt: str, setup: str, fault: str | None, edit_of: str | None) -> RunState:
     if not prompt.strip():
         raise ValueError("the prompt is empty")
+    if len(prompt) > MAX_PROMPT:
+        raise ValueError(f"the prompt has {len(prompt)} characters, but at most {MAX_PROMPT} are read. Shorten it")
     if not edit_of:
         return RunState(prompt=prompt, setup=setup, fault=fault)  # type: ignore[arg-type]
     old_folder = inside(settings.runs_dir, safe_name(edit_of))
+    if not (old_folder / "journal.sqlite").exists():
+        raise ValueError(f"there is no run named '{edit_of}'")
     journal = RunJournal(old_folder / "journal.sqlite")
     old = journal.load()
     journal.close()
@@ -46,7 +53,8 @@ def start_state(settings: Settings, prompt: str, setup: str, fault: str | None, 
     for build in old.builds.values():
         build.attempts = build.critic_rounds = 0
     return RunState(
-        prompt=old.prompt, setup=setup, fault=fault, edit_text=prompt, edit_of=edit_of, plan=old.plan,  # type: ignore[arg-type]
+        prompt=old.prompt, english_prompt=old.english_prompt,
+        setup=setup, fault=fault, edit_text=prompt, edit_of=edit_of, plan=old.plan,  # type: ignore[arg-type]
         old_plan=old.plan, old_placements=old.best.placements, old_files=files,
         old_sources={n: b.source for n, b in old.builds.items()}, builds=old.builds, locked=old.plan.names(),
     )  # fmt: skip
@@ -93,12 +101,32 @@ def execute(
         raise
     finally:
         journal.close()
+    if state.answer:  # A question or random letters: there is an answer, but no scene.
+        return {"answer": state.answer, "cost_usd": state.cost_usd}
     summary = save_results(folder, state, shop.store)
     shutil.rmtree(folder / "work", ignore_errors=True)
     return summary
 
 
+def positive(kind: type) -> Callable[[str], Any]:
+    """For limits: refuses zero, negative numbers and "nan", which would silently switch a limit off."""
+
+    def read(text: str) -> Any:
+        try:
+            value = kind(text)
+        except ValueError:
+            value = 0
+        if not 0 < value < math.inf:
+            raise argparse.ArgumentTypeError(f"'{text}' must be a {'whole ' if kind is int else ''}number above 0")
+        return value
+
+    return read
+
+
 def _show(folder: Path, summary: dict[str, Any]) -> int:
+    if "answer" in summary:
+        print(f"\nNothing was built. {summary['answer']}\nCost ${summary['cost_usd']:.4f}")
+        return 3
     good = summary["all_checks_passed"]
     print(f"\n{'Every check passed' if good else 'Not everything passed'}: "
           f"{summary['checks_passed']} of {summary['checks_total']} checks")  # fmt: skip
@@ -107,7 +135,9 @@ def _show(folder: Path, summary: dict[str, Any]) -> int:
     for line in summary["visual_remarks"]:
         print(f"  the critic still sees: {line}")
     print(f"Cost ${summary['cost_usd']:.4f}, {summary['model_calls']} model calls, {summary['seconds']:.0f} seconds")
-    print(f"Scene:  {folder / 'scene.stl'}\nReport: {folder / 'report.html'}")
+    if (folder / "scene.stl").exists():
+        print(f"Scene:  {folder / 'scene.stl'}")
+    print(f"Report: {folder / 'report.html'}")
     return 0 if good else 1
 
 
@@ -121,22 +151,23 @@ def main(arguments: list[str] | None = None) -> int:
     run.add_argument("--edit", metavar="RUN", help="change the scene of an earlier run")
     run.add_argument("--inject-fault", choices=FAULTS, help="break the run on purpose")
     run.add_argument("--setup", choices=["full", "no_vision", "single"], default="full")
-    run.add_argument("--max-cost", type=float, help="cost limit for this run in US dollars")
-    run.add_argument("--max-steps", type=int, help="step limit for this run")
+    run.add_argument("--max-cost", type=positive(float), help="cost limit for this run in US dollars")
+    run.add_argument("--max-steps", type=positive(int), help="step limit for this run")
     again = commands.add_parser("resume", help="continue a run that was interrupted")
     again.add_argument("name")
-    again.add_argument("--max-cost", type=float, help="new cost limit in US dollars")
+    again.add_argument("--max-cost", type=positive(float), help="new cost limit in US dollars")
     commands.add_parser("setup-docker", help="build the Docker sandbox image once (macOS, Windows)")
     commands.add_parser("check-sandbox", help="test that AI-written code can be locked in safely")
     a = parser.parse_args(arguments)
 
-    load_env_file()
     settings = Settings(runs_dir=a.runs_dir)
     if getattr(a, "max_cost", None) is not None:
         settings.limits.cost_usd = a.max_cost
     if getattr(a, "max_steps", None) is not None:
         settings.limits.steps = a.max_steps
+    state, folder = None, None
     try:
+        load_env_file()
         if a.command == "setup-docker":
             return build_image()
         if a.command == "check-sandbox":
@@ -162,8 +193,11 @@ def main(arguments: list[str] | None = None) -> int:
         return _show(folder, execute(folder, state, settings))
     except (ModelError, SandboxUnavailable, ValueError, OSError) as error:
         print(f"Error: {clean(str(error))}", file=sys.stderr)
-        if isinstance(error, ModelError) and state is not None and state.steps:
-            print(f"Progress is saved. Continue with: scene-builder resume {folder.name}", file=sys.stderr)
+        if isinstance(error, ModelError) and folder is not None and (folder / "journal.sqlite").exists():
+            print(
+                f"The run is saved. When the problem is solved, continue with: scene-builder resume {folder.name}",
+                file=sys.stderr,
+            )
         return 2
 
 

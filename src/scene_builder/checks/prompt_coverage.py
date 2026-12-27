@@ -5,7 +5,7 @@ from __future__ import annotations
 import difflib
 import re
 
-from ..contracts.agent_messages import AuditList
+from ..contracts.agent_messages import AuditList, RequiredItem
 from ..contracts.scene_plan import BASE, ScenePlan
 
 _SMALL = {"a", "an", "the", "of", "with", "on", "in", "and", "round", "solid", "closed", "hollow", "straight"}
@@ -68,6 +68,7 @@ def coverage_problems(audit: AuditList, plan: ScenePlan, in_scene: list[str], pr
     said = set(words(prompt))
     # The auditor can make mistakes too: only things that the prompt really says are used.
     audit = audit.model_copy(update={"items": [i for i in audit.items if set(words(i.item)) & said]})
+    audit = _added_up(audit)
     problems = _extra(audit, plan, said)
     texts = " ".join(f"{o.name} {o.description}" for o in plan.objects)
     kinds = " ".join(f.kind + (" handrail" if f.handrail_side else "") for o in plan.objects for f in o.features)
@@ -84,6 +85,9 @@ def coverage_problems(audit: AuditList, plan: ScenePlan, in_scene: list[str], pr
             continue
         if same and not item.is_part_of_another_item:
             built = [o for o in same if o.name in in_scene]
+            limited = any(item.count in c.original_numbers and same[0].group in c.objects for c in plan.conflicts)
+            if limited:  # The plan says openly that fewer are built.
+                continue
             if len(same) != item.count:
                 problems.append(f"the prompt asks for {item.count} x {item.item}, but the plan has {len(same)}")
             elif len(built) != item.count:
@@ -94,15 +98,36 @@ def coverage_problems(audit: AuditList, plan: ScenePlan, in_scene: list[str], pr
         if not set(wanted) & all_words:
             problems.append(f"the prompt asks for {item.count} x {item.item}, but the plan never mentions it")
             continue
-        for o in plan.objects:
-            for f in o.features:
-                if f.kind.rstrip("s") == wanted[-1].rstrip("s") and f.count != item.count:
-                    problems.append(f"the prompt asks for {item.count} x {item.item}, but {o.name} has {f.count}")
+        for o in plan.objects:  # Holes in several directions are separate features, so they are added up.
+            counts = [f.count for f in o.features if f.kind.rstrip("s") == wanted[-1].rstrip("s")]
+            if counts and sum(counts) != item.count:
+                problems.append(f"the prompt asks for {item.count} x {item.item}, but {o.name} has {sum(counts)}")
     known = numbers_in(plan)
-    for value in audit.sizes_mm:
-        if not any(abs(value - k) < 0.01 for k in known):
+    for value in [v for v in audit.sizes_mm if v > 0]:
+        if not any(abs(value - k) < 0.01 for k in known) and value not in unmeasured_sizes(audit, plan, prompt):
             problems.append(f"the prompt states {value:g} mm, but no size in the plan uses it")
     return problems
+
+
+def _added_up(audit: AuditList) -> AuditList:
+    """The auditor may write "cube" three times instead of "3 cubes"."""
+    merged: dict[tuple[str, bool], RequiredItem] = {}
+    for item in audit.items:
+        key = (" ".join(words(item.item)), item.is_part_of_another_item)
+        same = merged.get(key)
+        merged[key] = same.model_copy(update={"count": same.count + item.count}) if same else item
+    return audit.model_copy(update={"items": list(merged.values())})
+
+
+def unmeasured_sizes(audit: AuditList, plan: ScenePlan, prompt: str) -> list[float]:
+    """Sizes of details such as a cut-out. The plan has no field for them, but the modeller reads them in the
+    description. They count as covered, and the report says that they were not measured. The size of an object itself
+    ("a 20 mm cube") never counts: that one has to be in the plan, where it is measured."""
+    known = numbers_in(plan)
+    told = [float(n) for o in plan.objects for n in re.findall(r"\d+(?:\.\d+)?(?= ?mm)", o.description)]
+    names = "|".join({re.sub(r"[_0-9]+", " ", o.group).strip().replace(" ", ".?") for o in plan.objects})
+    own = [float(n) for n in re.findall(rf"(\d+(?:\.\d+)?) ?mm (?:\w+ )?(?:{names})", prompt.lower())]
+    return [v for v in audit.sizes_mm if v in told and v not in own and not any(abs(v - k) < 0.01 for k in known)]
 
 
 def _extra(audit: AuditList, plan: ScenePlan, said: set[str]) -> list[str]:

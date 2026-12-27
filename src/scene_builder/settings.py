@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 
 from pydantic import BaseModel
@@ -38,7 +39,13 @@ def load_env_file(path: Path = Path(".env")) -> None:
     """Reads KEY=value lines into the environment without overwriting existing values."""
     if not path.is_file():
         return
-    for line in path.read_text().splitlines():
+    raw = path.read_bytes()
+    try:  # Windows editors may save UTF-16, or put an invisible mark at the start.
+        text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
+    except UnicodeDecodeError as error:
+        raise ValueError(f"the file {path} cannot be read: save it as plain text (UTF-8)") from error
+    for line in text.splitlines():
         if "=" in line and not line.lstrip().startswith("#"):
             key, value = line.split("=", 1)
-            os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
+            value = re.sub(r"\s+#.*$", "", value).strip().strip("\"'")
+            os.environ.setdefault(key.strip().removeprefix("export ").strip(), value)

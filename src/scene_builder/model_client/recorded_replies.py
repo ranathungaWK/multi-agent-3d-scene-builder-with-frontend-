@@ -23,7 +23,7 @@ class RecordedClient:
 
     @classmethod
     def from_trace(cls, path: Path, trace: Callable[[dict[str, Any]], None] | None = None) -> RecordedClient:
-        lines = [json.loads(line) for line in path.read_text().splitlines()]
+        lines = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
         return cls([(x["agent"], x["reply"]) for x in lines if x.get("reply")], trace)
 
     def ask(self, request: ModelRequest) -> ModelReply:

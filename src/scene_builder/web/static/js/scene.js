@@ -78,6 +78,8 @@ export async function scenePage(name) {
       h("h1", { className: run.status === "incomplete" || run.status === "not_started" ? "bad" : "" }, STATUS[run.status]),
       run.prompt && h("p", { className: "ask" }, run.prompt),
       run.edit && h("p", { className: "ask" }, "Change: ", run.edit, " ", h("a", { href: `#/scenes/${run.edit_of}` }, "See the scene before")),
+      run.understood && h("p", { className: "dim small", id: "understood" }, "Understood as: ", run.understood),
+      run.answer && h("p", { className: "now", id: "answer" }, run.answer),
       run.error && h("p", { className: "now bad", role: "alert" }, run.error),
       facts.length > 0 && h("dl", { className: "facts" }, facts.map(([k, v]) => h("div", {}, h("dt", {}, k), h("dd", {}, v)))),
       working && h("div", { className: "progress", ariaHidden: "true" }, h("i")),
@@ -86,6 +88,7 @@ export async function scenePage(name) {
         working && h("button", { type: "button", className: "button quiet", id: "stop", onclick: () => act(() => api.stop(name)) }, "Stop"),
         run.status === "paused" && h("button", { type: "button", className: "button", id: "resume", onclick: () => act(() => api.resume(name, { max_cost: limit.valueAsNumber || null })) }, "Resume"),
         run.status === "paused" && h("label", { className: "field" }, h("span", {}, "Spending limit, $"), limit),
+        run.status === "answered" && h("a", { className: "button", href: run.edit_of ? `#/scenes/${run.edit_of}` : "#/" }, run.edit_of ? "Back to the scene" : "Describe a scene"),
         run.files?.includes("scene.stl") && !working && h("a", { className: "button", id: "download", href: fileUrl(name, "scene.stl", true) }, "Download STL"),
         run.files?.includes("report.html") && !working && h("a", { className: "button quiet", href: fileUrl(name, "report.html"), target: "_blank", rel: "noopener" }, "Open report")));
   }

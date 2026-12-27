@@ -10,6 +10,7 @@ import trimesh
 
 from ..contracts.check_results import CheckResult
 from ..contracts.scene_plan import BASE, SceneObject, ScenePlan
+from .basic_shape import check_basic_shape
 from .closed_mesh import check_closed_mesh
 from .contact import check_contact
 from .counts_and_spacing import check_apart, check_handrail, check_shelves
@@ -32,6 +33,7 @@ def check_object(mesh: trimesh.Trimesh, item: SceneObject) -> list[CheckResult]:
         check_one_piece(mesh, item.name),
         *check_size(mesh, item),
         check_planned_size(mesh, item),
+        *check_basic_shape(mesh, item),
     ]
     total = sum(f.count for f in item.features if f.kind == "hole")
     for f in item.features:

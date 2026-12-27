@@ -12,6 +12,7 @@ Name = Annotated[str, StringConstraints(pattern=r"^[a-z][a-z0-9_]{0,39}$")]
 Axis = Literal["x", "y", "z"]
 RelationKind = Literal["beside", "in_front_of", "behind", "left_of", "right_of", "opposite_side_of", "not_touching"]
 BASE = "base"
+MOST_OBJECTS = 40
 
 
 class Strict(BaseModel):
@@ -60,6 +61,7 @@ class SceneObject(Strict):
     support: Name | None = None
     inside: Name | None = None
     cavity_mm: Size | None = None
+    copies: int = Field(default=1, ge=1, le=100_000)  # The planner may write "100 balls" once. Code expands it.
 
     def build_key(self) -> str:
         """Hash of everything that affects the shape. Same key means the same shape can be reused."""
@@ -98,7 +100,7 @@ class ScenePlan(Strict):
     """The whole scene."""
 
     base: Base | None = None
-    objects: list[SceneObject] = Field(min_length=1, max_length=40)
+    objects: list[SceneObject] = Field(min_length=1, max_length=MOST_OBJECTS)
     relations: list[Relation] = Field(default_factory=list)
     assumptions: list[str] = Field(default_factory=list)
     conflicts: list[Conflict] = Field(default_factory=list)

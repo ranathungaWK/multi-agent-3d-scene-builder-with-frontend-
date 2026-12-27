@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import os
 import random
+import re
 import time
 from collections.abc import Callable
 from typing import Any
@@ -26,6 +27,10 @@ def require_key() -> str:
     key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     if not key:
         raise FatalModelError("OPENROUTER_API_KEY is not set. Copy .env.example to .env and add your key.")
+    if not re.fullmatch(r"[!-~]+", key):
+        raise FatalModelError(
+            "OPENROUTER_API_KEY contains spaces or unusual characters. Copy the key again, without anything around it."
+        )
     return key
 
 
@@ -78,8 +83,8 @@ class OpenRouterClient:
                 self._note(request, attempt, error, empty.reply)
                 self.sleep(1)
                 continue
-            except (httpx.HTTPError, ValueError, KeyError, TypeError) as problem:
-                error = clean(f"{type(problem).__name__}: {problem}")[:300]
+            except (httpx.HTTPError, ValueError, LookupError, TypeError, AttributeError) as problem:
+                error = _in_words(problem)
             self.spending.settle(0, 0)
             self._note(request, attempt, error, None, time.monotonic() - started)
             if attempt < ATTEMPTS:
@@ -128,7 +133,9 @@ class OpenRouterClient:
         tokens_in, tokens_out = int(usage.get("prompt_tokens") or 0), int(usage.get("completion_tokens") or 0)
         cost = float(usage.get("cost") or 0)
         self.spending.settle(cost, tokens_in + tokens_out)
-        answered = str(data.get("model", ""))
+        answered = str(data.get("model") or "")
+        if not answered:
+            raise ValueError("the answer does not say which model wrote it")
         if not same_model(request.model, answered):
             raise FatalModelError(f"asked for {request.model}, but {clean(answered)} answered")
         text = choice["message"].get("content") or ""
@@ -159,8 +166,18 @@ class OpenRouterClient:
         return {
             401: "The API key was refused. Check OPENROUTER_API_KEY.",
             402: "The API key has no credit left. Add credit, then use `scene-builder resume`.",
+            404: f"No provider offers this model with the privacy settings that are used. {error}",
             403: f"The request was forbidden. {error}",
         }.get(status, error)
+
+
+def _in_words(problem: Exception) -> str:
+    detail = clean(f"{type(problem).__name__}: {problem}")[:300]
+    if isinstance(problem, httpx.TimeoutException):
+        return f"no answer in time. The service is slow or the connection is bad ({detail})"
+    if isinstance(problem, httpx.TransportError):
+        return f"no connection to openrouter.ai. Check your internet connection ({detail})"
+    return f"the answer could not be read ({detail})"
 
 
 def _retry_after(response: httpx.Response) -> float | None:

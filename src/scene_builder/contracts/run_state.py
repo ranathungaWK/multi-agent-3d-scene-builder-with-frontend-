@@ -44,6 +44,10 @@ class StepRecord(BaseModel):
 
 class RunState(BaseModel):
     prompt: str
+    request_read: bool = False
+    english_prompt: str = ""  # Only if the prompt was in another language or had spelling mistakes.
+    english_edit: str = ""
+    answer: str = ""  # What the user is told when the text was no scene. Nothing is built then.
     setup: Literal["full", "no_vision", "single"] = "full"
     edit_text: str | None = None
     edit_of: str | None = None
@@ -87,3 +91,12 @@ class RunState(BaseModel):
     finished: bool = False
     stop_reason: str = ""
     still_failing: list[str] = Field(default_factory=list)
+
+    @property
+    def request(self) -> str:
+        """What the agents read: the prompt in correct English."""
+        return self.english_prompt or self.prompt
+
+    @property
+    def edit_request(self) -> str | None:
+        return self.english_edit or self.edit_text

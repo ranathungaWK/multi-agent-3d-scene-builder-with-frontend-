@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import trimesh
 
-from ..checks.prompt_coverage import coverage_problems, words
+from ..checks.prompt_coverage import coverage_problems, unmeasured_sizes, words
 from ..checks.run_all_checks import check_object, check_scene
 from ..contracts.agent_messages import AuditList, Layout, OrganicShape, PlanEdit, PositionHint
 from ..contracts.check_results import CheckResult, failed
@@ -20,7 +20,7 @@ from ..contracts.scene_plan import BASE, Placement, Relation, ScenePlan
 from ..geometry.conflict_finder import resolve
 from ..geometry.directions import side_axis
 from ..geometry.joining import join
-from ..geometry.meshes import base_plate, centred, placed, without_crumbs
+from ..geometry.meshes import base_plate, centred, placed, without_crumbs, without_hidden_hollows
 from ..geometry.organic_mesher import build_organic
 from ..geometry.placement import PlacementProblem, solve
 from ..geometry.renderer import all_views, legend
@@ -34,6 +34,9 @@ from .best_scene import keep_best
 
 # While the prompt says one of these words, no agent may drop the see-through check.
 SEE_THROUGH = re.compile(r"through|hollow|\b(arch|tunnel|tube|pipe|window|ring|opening)", re.I)
+
+# Only things described like this may have an empty space inside that nobody can see from outside.
+HOLLOW = re.compile(r"\b(hollow|empty|sealed|enclos\w*|cavity|closed (box|container|case))\b", re.I)
 
 
 class Workshop:
@@ -81,7 +84,7 @@ class Workshop:
             if change.new_size_mm:
                 self._resize(data, item, change.new_size_mm.model_dump(), list(change.changed_axes))
             if change.drop_opening:
-                if SEE_THROUGH.search(self.state.prompt):
+                if SEE_THROUGH.search(self.state.request):
                     raise ValueError("the prompt asks for something hollow or see-through, so the opening must stay")
                 item["features"] = [f for f in item["features"] if f["kind"] != "opening"]
             if change.new_description:
@@ -91,12 +94,16 @@ class Workshop:
                 raise ValueError(f"'{new.name}' already exists")
             added = new.model_dump()
             twin = next((o for o in data["objects"] if o["group"] == new.group), None)
-            if twin and self.state.old_plan is None:  # A further copy looks like the others.
+            if twin and self.state.old_plan is None and not new.stated_axes:  # A further copy looks like the others.
                 added |= {k: twin[k] for k in ("description", "size_mm", "features", "method", "stated_axes")}
             data["objects"].append(added)
             for r in old.relations:  # It also shares their position rules.
                 if twin and r.subject == twin["name"]:
                     data["relations"].append({"subject": new.name, "kind": r.kind, "target": r.target})
+        for m in edit.moves:  # A repair may not turn the user's request into something easier.
+            asked = [r for r in old.relations if r.subject == m.object and r.kind == "opposite_side_of"]
+            if asked and m.kind != "opposite_side_of":
+                raise ValueError(f"the user asked for {m.object} on the other side of {asked[0].target}: keep that")
         moved = {m.object for m in edit.moves}
         if moved:
             data["relations"] = [
@@ -112,7 +119,7 @@ class Workshop:
 
     def _keep_parts(self, old: str, new: str) -> str:
         """A simpler description may not forget parts that the prompt names, such as the arches of a bridge."""
-        said = set(words(f"{self.state.prompt} {self.state.edit_text or ''}"))
+        said = set(words(f"{self.state.request} {self.state.edit_request or ''}"))
         lost = [w for w in dict.fromkeys(words(old)) if w in said and w not in words(new) and len(w) > 2]
         return f"{new} It must still have, as requested: {', '.join(lost)}." if lost else new
 
@@ -157,11 +164,17 @@ class Workshop:
             work = inside(self.folder, "work", "from_sandbox.stl")
             write_bytes_safely(work, data)
             mesh, crumbs = without_crumbs(read_stl(work))
+            mesh, filled = without_hidden_hollows(mesh) if not HOLLOW.search(self._about(name)) else (mesh, 0)
             mesh = centred(mesh)
         except (CodeFailed, ValueError) as error:
             return self._failed(name, code, str(error))
         note = f" ({crumbs} loose crumbs removed)" if crumbs else ""
+        note += f" ({filled} hidden hollow(s) filled)" if filled else ""
         return self._finish_build(name, code, mesh) + note
+
+    def _about(self, name: str) -> str:
+        item = self.plan.get(name)
+        return "hollow" if item.cavity_mm else item.description
 
     def build_organic(self, name: str, shape: OrganicShape) -> str:
         source = shape.model_dump_json(exclude_none=True)
@@ -266,7 +279,12 @@ class Workshop:
         locked = {n: old[n] for n in self.locked() if n in old and n in meshes}
         missing = [n for n in plan.names() if n not in meshes]
         try:
-            state.placements = solve(plan, meshes, hints, locked, bounds)
+            try:
+                state.placements = solve(plan, meshes, hints, locked, bounds)
+            except PlacementProblem:
+                if not self._sides_to_swap():
+                    raise
+                state.placements = self._swap_sides(meshes, hints, locked, bounds)
         except PlacementProblem as error:
             state.problem, state.scene = str(error), None
             state.placement_failures += 1
@@ -295,6 +313,43 @@ class Workshop:
         keep_best(state, state.scene)
         text = f"scene {state.scene_version}: {len(checks) - len(bad)} of {len(checks)} checks passed"
         return text + (". " + "; ".join(r.line() for r in bad[:4]) if bad else "") + (f" ({note})" if note else "")
+
+    def _swap_sides(
+        self, meshes: dict[str, trimesh.Trimesh], hints: list[PositionHint], locked: dict[str, Placement],
+        bounds: dict[str, np.ndarray],
+    ) -> list[Placement]:  # fmt: skip
+        """If a table stands at the edge, nothing fits on its other side. Then the table moves too."""
+        old, pairs = {p.object: p for p in self.state.old_placements}, self._sides_to_swap()
+        moving: set[str] = set()
+        for r in pairs:
+            axis = side_axis(bounds[r.subject], bounds[r.target])
+            on_it = {n for n in self.plan.names() if n in old and r.target in self._supports(n)}
+            for name in {r.subject, r.target} | on_it:
+                p = old[name]
+                x, y = (-p.x, p.y) if axis == 0 else (p.x, -p.y)
+                hints = [h for h in hints if h.object != name]
+                hints.append(PositionHint(object=name, x=x, y=y, rotation_deg=p.rotation_deg))
+            moving |= {r.target} | on_it
+        found = solve(self.plan, meshes, hints, {n: p for n, p in locked.items() if n not in moving}, bounds)
+        self.state.locked = [n for n in self.state.locked if n not in moving]
+        names = ", ".join(sorted(n.replace("_", " ") for n in moving))
+        note = f"Also moved, because there was no room on the other side: {names}."
+        if note not in self.plan.assumptions:
+            self.plan.assumptions.append(note)
+        return found
+
+    def _sides_to_swap(self) -> list[Relation]:
+        known = {p.object for p in self.state.old_placements}
+        return [r for r in self.plan.relations if r.kind == "opposite_side_of" and {r.subject, r.target} <= known]
+
+    def _supports(self, name: str) -> set[str]:
+        """Everything below an object: for a mug on a table, the table and the base."""
+        out: set[str] = set()
+        parent = self.plan.parent(name)
+        while parent and parent != BASE:
+            out.add(parent)
+            parent = self.plan.parent(parent)
+        return out
 
     def _add_relation(self, r: Relation, known: set[str]) -> None:
         same = any(r.subject == x.subject and r.target == x.target for x in self.plan.relations)
@@ -339,7 +394,13 @@ class Workshop:
         state = self.state
         in_scene = [p.object for p in state.scene.placements] if state.scene else self.plan.names()
         state.audit = audit
-        state.audit_problems = coverage_problems(audit, self.plan, in_scene, f"{state.prompt} {state.edit_text or ''}")
+        state.audit_problems = coverage_problems(
+            audit, self.plan, in_scene, f"{state.request} {state.edit_request or ''}"
+        )
+        for size in unmeasured_sizes(audit, self.plan, f"{state.request} {state.edit_request or ''}"):
+            note = f"The size {size:g} mm was given to the modeller, but no check measures it."
+            if note not in self.plan.assumptions:
+                self.plan.assumptions.append(note)
         state.audit_version = state.scene_version if state.scene else 0
         return "audit found: " + "; ".join(state.audit_problems) if state.audit_problems else "audit passed"
 

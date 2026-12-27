@@ -137,7 +137,10 @@ def _nearest(
 ) -> tuple[float, float]:
     box, area = local.bounds, support.bounds
     half = local.extents[:2] / 2
-    room = (area[1] - area[0])[:2] / 2 - half * (1.0 if parent == BASE else 0.7)
+    top = (area[1] - area[0])[:2] / 2
+    if parent != BASE and (half <= 2 * top).all():  # A larger cube may stand on a smaller one, with an overhang.
+        half = np.minimum(half, top)
+    room = top - half * (1.0 if parent == BASE else 0.7)
     if (room < -1e-6).any():
         raise PlacementProblem(
             f"{name} ({local.extents[0]:.1f} x {local.extents[1]:.1f} mm) is too large for {parent} "
@@ -151,7 +154,8 @@ def _nearest(
     gx, gy = np.meshgrid(xs, ys)
     spots = np.column_stack([gx.ravel(), gy.ravel()])
     if parent != BASE:
-        spots = _flat_spots(spots, half, support)
+        level = _flat_spots(spots, half, support)
+        spots = level if len(level) or not _is_round_on_top(support) else _highest_point(support)
         if not len(spots):
             raise PlacementProblem(f"{parent} has no flat place large enough for {name}")
     spots = spots[np.argsort(((spots - goal) ** 2).sum(axis=1), kind="stable")]
@@ -168,10 +172,14 @@ def _nearest(
         if all(_error(r, name, here, world, old_bounds) <= 0.01 for r in rules):
             return float(spot[0]), float(spot[1])
         blocked["relation"] += 1
+    advice = f"If {name} stands on one of these objects, for example on a tray, set that object as its support"
+    if parent != BASE:
+        advice = f"If {name} belongs next to {parent} and not on it, use a move with the kind beside"
     wanted = ", ".join(f"{r.subject} {r.kind} {r.target}" for r in rules) or "no relations"
     raise PlacementProblem(
         f"no free place on {parent} for {name} ({local.extents[0]:.0f} x {local.extents[1]:.0f} mm) with "
-        f"{wanted}. {blocked['space']} places collide with other objects and {blocked['relation']} break a relation"
+        f"{wanted}. {blocked['space']} places collide with other objects and {blocked['relation']} break a relation. "
+        + advice
     )
 
 
@@ -195,3 +203,14 @@ def _flat_spots(spots: np.ndarray, half: np.ndarray, support: trimesh.Trimesh) -
     good = np.isfinite(z).all(axis=1)
     good[good] = np.ptp(z[good], axis=1) < 0.5
     return spots[good]
+
+
+def _is_round_on_top(support: trimesh.Trimesh) -> bool:
+    """A ball or a hill has no level place at all, so things balance on its highest point."""
+    near_top = support.triangles_center[:, 2] > support.bounds[1][2] - 0.1 * support.extents[2]
+    level = near_top & (support.face_normals[:, 2] > 0.9999)
+    return bool(support.area_faces[level].sum() < 0.02 * support.extents[0] * support.extents[1])
+
+
+def _highest_point(support: trimesh.Trimesh) -> np.ndarray:
+    return support.vertices[[int(support.vertices[:, 2].argmax())], :2]

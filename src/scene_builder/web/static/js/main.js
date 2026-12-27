@@ -35,5 +35,5 @@ async function show(event) {
 }
 
 document.getElementById("open-settings").addEventListener("click", () => openSettings().catch((e) => tell(e.message)));
-window.addEventListener("hashchange", show);
+window.addEventListener("hashchange", () => { document.getElementById("settings").close(); show(); });
 show();

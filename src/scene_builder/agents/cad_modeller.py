@@ -45,6 +45,14 @@ def describe(item: SceneObject) -> str:
     return "\n".join(lines)
 
 
+def only_this(item: SceneObject, others: list[str] | None) -> str:
+    """Descriptions sometimes mention a neighbour. Without this line, a ball "on a cube" came out with its own cube."""
+    if not others:
+        return ""
+    names = ", ".join(sorted({re.sub(r"_\d+$", "", o).replace("_", " ") for o in others}))
+    return f"\nBuild ONLY the {re.sub(r'[_0-9]+$', '', item.name).replace('_', ' ')}. Others build these: {names}."
+
+
 def write_code(
     client: ModelClient,
     model: str,
@@ -54,8 +62,9 @@ def write_code(
     reason: str,
     tries: int = 0,
     images: dict[str, bytes] | None = None,
+    others: list[str] | None = None,
 ) -> str:
-    text = describe(item)
+    text = describe(item) + only_this(item, others)
     if last_code:
         text += f"\n\nPrevious code:\n```python\n{last_code}\n```"
     if problem:

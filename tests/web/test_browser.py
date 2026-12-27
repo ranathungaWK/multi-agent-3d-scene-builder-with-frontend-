@@ -162,6 +162,23 @@ def test_change_a_scene(page):
     expect(page.locator(".panel-head")).not_to_contain_text("Change:")
 
 
+def test_a_question_gets_an_answer_and_no_scene(page):
+    page.fill("#prompt", "What is the capital of France?")
+    page.click("#build")
+    expect(page.locator("h1")).to_have_text("Nothing was built")
+    expect(page.locator("#answer")).to_contain_text("only builds 3D scenes")
+    expect(page.locator(".change")).to_be_hidden()
+    page.click("text=Describe a scene")
+    expect(page.locator("#prompt")).to_be_visible()
+
+
+def test_settings_close_when_the_page_changes(page):
+    page.click("#open-settings")
+    expect(page.locator("#settings")).to_be_visible()
+    page.evaluate("location.hash = '#/comparison'")
+    expect(page.locator("#settings")).to_be_hidden()
+
+
 def test_what_fails_is_shown(page):
     page.get_by_role("button", name="Options").click()
     page.fill("#max-steps", "2")

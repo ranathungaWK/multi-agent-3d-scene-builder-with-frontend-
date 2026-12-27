@@ -87,7 +87,9 @@ def test_float_and_tear_are_caught_and_fixed(tmp_path, fault):
         objects=[s.item("table", 60, 60, 40, stated_axes=["x", "y", "z"]), s.item("mug", 10, 10, 10, support="table")],
     )
     audit = json.dumps({"items": [{"item": "table", "count": 1}, {"item": "mug", "count": 1}], "sizes_mm": [60, 40]})
-    team = FakeTeam(planner=plan, prompt_auditor=audit, cad_modeller=lambda r: "table" if "table" in r.text else "mug")
+    team = FakeTeam(
+        planner=plan, prompt_auditor=audit, cad_modeller=lambda r: "table" if "Object: table" in r.text else "mug"
+    )
     summary, state, _ = go(tmp_path, "a table and a mug", team, fault=fault)
     assert summary["all_checks_passed"], summary["still_failing"]
     outcomes = " ".join(x.outcome for x in state.steps)
@@ -179,9 +181,9 @@ def test_edit_keeps_untouched_files_identical(tmp_path):
     plan = plan_text(base={"width": 150, "depth": 120, "stated": True}, objects=objects)
 
     def modeller(request):
-        if "bookshelf" in request.text:
+        if "Object: bookshelf" in request.text:
             return "tall_shelf" if "z = 70" in request.text else "shelf"
-        return "sofa" if "sofa" in request.text else "lamp"
+        return "sofa" if "Object: sofa" in request.text else "lamp"
 
     items = [{"item": n, "count": 1} for n in ("sofa", "floor lamp", "bookshelf")]
     layout = {"reason": "", "positions": [{"object": "sofa", "x": 0, "y": 30}, {"object": "lamp", "x": 50, "y": 30}]}

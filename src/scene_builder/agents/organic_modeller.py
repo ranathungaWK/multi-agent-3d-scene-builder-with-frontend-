@@ -5,7 +5,7 @@ from __future__ import annotations
 from ..contracts.agent_messages import OrganicShape
 from ..contracts.scene_plan import SceneObject
 from ..model_client.client_interface import ModelClient
-from .cad_modeller import LOOK, describe
+from .cad_modeller import LOOK, describe, only_this
 from .common import ask_for
 
 
@@ -18,8 +18,9 @@ def describe_shape(
     reason: str,
     tries: int = 0,
     images: dict[str, bytes] | None = None,
+    others: list[str] | None = None,
 ) -> OrganicShape:
-    text = describe(item)
+    text = describe(item) + only_this(item, others)
     if last:
         text += f"\n\nPrevious shape:\n{last}"
     if problem:

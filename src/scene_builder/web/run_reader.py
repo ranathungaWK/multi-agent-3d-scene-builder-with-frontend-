@@ -81,6 +81,8 @@ def _status(state: RunState | None, saved: dict[str, Any], job: Job | None) -> s
         return "not_started"
     if not state.finished:
         return "paused"
+    if state.answer:
+        return "answered"  # The text was a question or not understandable, so nothing was built.
     return "passed" if saved.get("all_checks_passed") else "incomplete"
 
 
@@ -144,6 +146,7 @@ def read_run(runs_dir: Path, name: str, job: Job | None) -> dict[str, Any]:
     _colour(parts, ([BASE] if plan and plan.base else []) + list(spots))
     return {
         **common,
+        "answer": state.answer, "understood": state.english_edit if state.edit_text else state.english_prompt,
         "prompt": state.prompt, "edit": state.edit_text, "edit_of": state.edit_of, "setup": state.setup,
         "fault": state.fault, "stop_reason": state.stop_reason, "parts": parts, "checks": checks,
         "steps": [s.model_dump() for s in state.steps], "images": _images(folder),
@@ -156,7 +159,7 @@ def read_run(runs_dir: Path, name: str, job: Job | None) -> dict[str, Any]:
         "cost_usd": state.cost_usd, "tokens": state.tokens, "seconds": state.seconds,
         "revision_rounds": state.revision_rounds,
         "model_calls": len(read_trace(folder / "trace.jsonl")),
-        "files": [f for f in ("scene.stl", "report.html", "report.md", "checks.json", "trace.jsonl")
+        "files": [f for f in ("scene.stl", "report.html", "report.md", "checks.json", "scene_plan.json", "trace.jsonl")
                   if (folder / f).is_file()],
     }  # fmt: skip
 

@@ -62,3 +62,15 @@ def without_crumbs(mesh: trimesh.Trimesh) -> tuple[trimesh.Trimesh, int]:
         [p for p, tiny in zip(parts, small, strict=True) if not tiny]
     )
     return kept, sum(small)
+
+
+def without_hidden_hollows(mesh: trimesh.Trimesh) -> tuple[trimesh.Trimesh, int]:
+    """Fills sealed spaces inside a solid. They come from modelling mistakes and other programs count them as bodies."""
+    parts = mesh.split(only_watertight=False)
+    solid = [signed_volume(p) > 0 for p in parts]
+    if all(solid) or not any(solid):
+        return mesh, 0
+    kept: trimesh.Trimesh = trimesh.util.concatenate(  # type: ignore[assignment]
+        [p for p, keep in zip(parts, solid, strict=True) if keep]
+    )
+    return kept, len(solid) - sum(solid)

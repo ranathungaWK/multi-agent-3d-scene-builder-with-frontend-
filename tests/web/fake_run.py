@@ -33,9 +33,9 @@ PLACES = [{"object": "sofa", "x": 0, "y": 30}, {"object": "lamp", "x": 50, "y": 
 
 
 def model_cad(request):
-    if "bookshelf" in request.text:
+    if "Object: bookshelf" in request.text:
         return "tall_shelf" if "z = 70" in request.text else "shelf"
-    return "sofa" if "sofa" in request.text else "lamp"
+    return "sofa" if "Object: sofa" in request.text else "lamp"
 
 
 class SlowTracedTeam:
@@ -44,6 +44,10 @@ class SlowTracedTeam:
     def __init__(self, spending, trace, fail_first=0):
         self.trace, self.wait = trace, float(os.environ.get("FAKE_DELAY", "0"))
         self.cube = FakeTeam(planner=CUBE, cad_modeller="holed_cube", prompt_auditor=_audit(CUBE_ITEMS, [20, 10, 40]))
+        asks = "capital" in " ".join(sys.argv)
+        self.cube.agents["request_reader"] = json.dumps(
+            {"kind": "question" if asks else "scene", "message": "This program only builds 3D scenes. Try: a red mug."}
+        )
         self.room = FakeTeam(
             planner=ROOM, planner_edit=json.dumps(EDIT), cad_modeller=model_cad,
             assembler=json.dumps({"reason": "", "positions": PLACES}), prompt_auditor=_audit(ROOM_ITEMS, [150, 120]),

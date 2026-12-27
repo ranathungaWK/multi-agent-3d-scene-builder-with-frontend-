@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from ..contracts.agent_messages import RoutingDecision
@@ -125,6 +126,11 @@ def refusal(state: RunState, decision: RoutingDecision, limits: RunLimits) -> st
     return f"{decision.next_agent}({decision.target or ''}) cannot work now. Possible: {choices}"
 
 
+def _seen(outcome: str) -> str:
+    """The supervisor is never told that a fault was injected: the checks have to find it."""
+    return re.sub(r" ?\(injected fault: [^)]*\)", "", outcome)[:140]
+
+
 def summary(state: RunState, limits: RunLimits) -> dict[str, Any]:
     """What the supervisor sees."""
     names = set(state.plan.names()) if state.plan else set()
@@ -142,7 +148,7 @@ def summary(state: RunState, limits: RunLimits) -> dict[str, Any]:
         "critic_faults": [f"{f.object}: {f.problem} ({f.action})" for f in state.open_faults],
         "audit_problems": state.audit_problems,
         "conflicts_already_resolved": [c.change for c in state.plan.conflicts] if state.plan else [],
-        "recent_steps": [f"{s.agent}({s.target or ''}): {s.outcome[:140]}" for s in recent],
+        "recent_steps": [f"{s.agent}({s.target or ''}): {_seen(s.outcome)}" for s in recent],
         "budget_left": f"{limits.steps - len(state.steps)} steps, ${limits.cost_usd - state.cost_usd:.3f}",
         "possible_now": possible(state, limits),
     }

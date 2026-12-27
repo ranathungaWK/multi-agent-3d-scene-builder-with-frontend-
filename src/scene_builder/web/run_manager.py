@@ -131,7 +131,7 @@ def _listen(job: Job) -> None:
             job.error = text.removeprefix("Error: ")
     code = job.process.wait()
     job.activity = {}
-    if code not in (0, 1) and not job.error and not job.stopped:
+    if code not in (0, 1, 3) and not job.error and not job.stopped:
         job.error = next((x for x in reversed(job.lines) if x.strip()), "the run ended without a message")[:300]
 
 

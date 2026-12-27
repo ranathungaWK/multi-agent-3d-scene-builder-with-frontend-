@@ -64,7 +64,11 @@ class FakeTeam:
         elif isinstance(reply, list):
             text = reply.pop(0) if len(reply) > 1 else reply[0]
         elif reply is None:
-            text = {"assembler": '{"reason": "", "positions": []}', "visual_critic": "{}"}[request.agent]
+            text = {
+                "assembler": '{"reason": "", "positions": []}',
+                "visual_critic": "{}",
+                "request_reader": '{"kind": "scene"}',
+            }[request.agent]
         else:
             text = reply
         return ModelReply(text, request.model)

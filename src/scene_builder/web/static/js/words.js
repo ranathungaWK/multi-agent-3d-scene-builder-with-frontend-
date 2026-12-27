@@ -2,14 +2,14 @@
 
 export const AGENTS = {
   planner: "Planner", cad_modeller: "CAD modeller", organic_modeller: "Organic modeller", assembler: "Assembler",
-  visual_critic: "Visual critic", prompt_auditor: "Prompt auditor", supervisor: "Supervisor", finish: "Finish", single: "Single model",
+  visual_critic: "Visual critic", prompt_auditor: "Prompt auditor", supervisor: "Supervisor", request_reader: "Request reader", finish: "Finish", single: "Single model",
 };
 export const SETUPS = { full: "Full team", no_vision: "Team without vision", single: "One model, all tools" };
 export const FAULTS = {
   float: "Lift an object by 5 mm", tear: "Tear a hole in a mesh", missing: "Remove an object", api: "Fail the first model calls",
 };
 export const STATUS = {
-  working: "Building", paused: "Paused", passed: "Every check passed", incomplete: "Finished with open problems", not_started: "Could not start",
+  working: "Building", paused: "Paused", passed: "Every check passed", incomplete: "Finished with open problems", not_started: "Could not start", answered: "Nothing was built",
 };
 export const nice = (name) => {
   const text = String(name).replaceAll("_", " ");

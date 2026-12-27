@@ -13,6 +13,14 @@ AgentName = Literal[
 ]
 
 
+class RequestReading(Strict):
+    """Request reader: whether there is something to build, and the request in correct English."""
+
+    kind: Literal["scene", "question", "unclear"]
+    message: str = ""
+    english: str = ""
+
+
 class RoutingDecision(Strict):
     """Supervisor: who works next and why."""
 
