@@ -7,32 +7,46 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const VIEWS = { corner: [0.62, -1, 0.62], front: [0, -1, 0.0001], left: [-1, 0, 0.0001], top: [0, -0.0001, 1] };
 
 export class Viewer {
-  constructor(canvas, onPick) {
+  /** onPick: called with the name of a clicked part. size: fixed width and height, for pictures that are not on the page. */
+  constructor(canvas, { onPick = () => {}, size, labels, covered = 0, turns = false } = {}) {
+    this.size = size;
+    this.labels = labels;
+    this.turns = turns; // A scene that turns needs room on every side.
+    this.covered = covered; // Pixels at the bottom that lie under the controls.
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    this.renderer.setPixelRatio(size ? 1 : Math.min(devicePixelRatio, 2));
+    this.renderer.toneMapping = THREE.NeutralToneMapping;
     this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.VSMShadowMap;
     this.renderer.localClippingEnabled = true;
     this.canvas = canvas;
     this.scene = new THREE.Scene();
+    this.scene.environment = softLight(this.renderer);
+    this.scene.environmentIntensity = 0.62;
     this.camera = new THREE.PerspectiveCamera(28, 1, 1, 5000);
     this.camera.up.set(0, 0, 1);
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enableDamping = !calm.matches;
     this.controls.dampingFactor = 0.09;
     this.controls.addEventListener("change", () => this.draw());
-    this.controls.addEventListener("start", () => { this.flight = null; });
+    this.controls.addEventListener("start", () => { this.flight = null; this.spin = false; });
     this.knife = new THREE.Plane(new THREE.Vector3(0, 1, 0), 1e6); // Hides everything in front of it.
     this.parts = new Map();
     this.world = new THREE.Group();
-    this.sun = new THREE.DirectionalLight(0xffffff, 2.5);
+    this.sun = new THREE.DirectionalLight(0xfff4e6, 2.3);
     this.sun.castShadow = true;
-    this.sun.shadow.mapSize.set(2048, 2048);
-    this.sun.shadow.radius = 6;
-    this.floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: 0.14 }));
+    this.sun.shadow.mapSize.set(1024, 1024);
+    this.sun.shadow.radius = 7;
+    this.sun.shadow.blurSamples = 16;
+    this.floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: 0.17 }));
     this.floor.receiveShadow = true;
-    this.scene.add(this.world, this.floor, this.sun, this.sun.target, new THREE.HemisphereLight(0xffffff, 0xb9bcc6, 2.1));
+    this.scene.add(this.world, this.floor, this.sun, this.sun.target);
+    this.ruler = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x0a84ff, depthTest: false, transparent: true }));
+    this.ruler.renderOrder = 9;
+    this.ruler.visible = false;
+    this.scene.add(this.ruler);
     this.watch = new ResizeObserver(() => this.resize());
-    this.watch.observe(canvas);
+    if (!size) this.watch.observe(canvas);
     this.listen(onPick);
     this.resize();
   }
@@ -71,7 +85,7 @@ export class Viewer {
       const answer = await fetch(w.url);
       if (!answer.ok || this.gone) return;
       const geometry = readStl(await answer.arrayBuffer());
-      const material = new THREE.MeshStandardMaterial({ color: w.colour, roughness: 0.62, clippingPlanes: [this.knife], clipShadows: true });
+      const material = new THREE.MeshStandardMaterial({ color: w.colour, roughness: 0.55, clippingPlanes: [this.knife], clipShadows: true });
       const mesh = new THREE.Mesh(geometry, material);
       mesh.name = w.name;
       // Seen from inside, a solid shows one flat colour. So a cut through solid material looks filled, not hollow.
@@ -118,6 +132,7 @@ export class Viewer {
     const moved = !this.ball || ball.center.distanceTo(this.ball.center) > 0.5 || Math.abs(ball.radius - this.ball.radius) > 0.5;
     this.box = box;
     this.ball = ball;
+    this.mark(this.marked);
     if (moved) {
       const r = ball.radius;
       this.floor.scale.setScalar(r * 30);
@@ -132,11 +147,26 @@ export class Viewer {
     this.draw();
   }
 
+  /** The distance at which every part just fits into the picture. */
+  closest(view, high, wide) {
+    const back = new THREE.Vector3(...VIEWS[view]).normalize(), right = new THREE.Vector3(0, 0, 1).cross(back).normalize(), up = back.clone().cross(right);
+    let far = this.ball.radius * 0.5;
+    for (const { mesh } of this.parts.values()) {
+      const { min, max } = new THREE.Box3().setFromObject(mesh);
+      for (let i = 0; i < 8; i++) {
+        const p = new THREE.Vector3(i & 1 ? max.x : min.x, i & 2 ? max.y : min.y, i & 4 ? max.z : min.z).sub(this.ball.center);
+        far = Math.max(far, p.dot(back) + Math.max(Math.abs(p.dot(right)) / wide, Math.abs(p.dot(up)) / high));
+      }
+    }
+    return far;
+  }
+
   look(view) {
     this.view = view;
     if (!this.ball) return;
-    const half = (this.camera.fov * Math.PI) / 360, narrow = Math.min(1, this.camera.aspect);
-    const far = (this.ball.radius / Math.sin(Math.atan(Math.tan(half) * narrow))) * 1.12;
+    const half = (this.camera.fov * Math.PI) / 360, high = this.size?.[1] || this.canvas.clientHeight || 1, free = 1 - Math.min(0.5, this.covered / high);
+    const narrow = Math.min(free, this.camera.aspect);
+    const far = this.turns ? (this.ball.radius / Math.sin(Math.atan(Math.tan(half) * narrow))) * 1.02 : this.closest(view, Math.tan(half) * free, Math.tan(half) * this.camera.aspect) * 1.14;
     Object.assign(this.camera, { near: far / 50, far: far * 12 });
     this.camera.updateProjectionMatrix();
     const to = this.ball.center.clone().add(new THREE.Vector3(...VIEWS[view]).normalize().multiplyScalar(far));
@@ -153,39 +183,120 @@ export class Viewer {
     this.draw();
   }
 
-  setVisible(name, on) { const p = this.parts.get(name); if (p) { p.mesh.visible = on; this.draw(); } }
+  setVisible(name, on) { const p = this.parts.get(name); if (p) { p.mesh.visible = on; this.measurePart(); this.draw(); } }
 
   mark(name) {
-    for (const [key, { mesh }] of this.parts) mesh.material.emissive.set(key === name ? 0x0a3a70 : 0);
+    this.marked = this.parts.has(name) ? name : null;
+    for (const [key, { mesh }] of this.parts) {
+      const faded = !!this.marked && key !== name && key !== "base"; // Everything stands on the base, so it stays.
+      if (mesh.material.transparent !== faded) mesh.material.needsUpdate = true;
+      Object.assign(mesh.material, { transparent: faded, opacity: faded ? 0.22 : 1, depthWrite: !faded });
+      mesh.children[0].visible = mesh.castShadow = !faded;
+    }
+    this.measurePart();
     this.draw();
   }
 
+  /** Lines along the width, depth and height of the marked part, with the sizes measured in its own file. */
+  measurePart() {
+    const mesh = this.parts.get(this.marked)?.mesh;
+    this.ruler.visible = !!mesh?.visible;
+    this.spots = [];
+    if (this.labels) this.labels.replaceChildren();
+    if (!this.ruler.visible) return;
+    mesh.geometry.computeBoundingBox();
+    mesh.updateMatrixWorld(true);
+    const { min, max } = mesh.geometry.boundingBox, gap = this.ball.radius * 0.045, at = (...p) => new THREE.Vector3(...p).applyMatrix4(mesh.matrixWorld);
+    const lines = [
+      [at(min.x, min.y - gap, min.z), at(max.x, min.y - gap, min.z), max.x - min.x],
+      [at(max.x + gap, min.y, min.z), at(max.x + gap, max.y, min.z), max.y - min.y],
+      [at(min.x - gap, min.y - gap, min.z), at(min.x - gap, min.y - gap, max.z), max.z - min.z],
+    ];
+    this.ruler.geometry.dispose();
+    this.ruler.geometry = new THREE.BufferGeometry().setFromPoints(lines.flatMap(([a, b]) => [a, b]));
+    if (!this.labels) return;
+    this.spots = lines.map(([a, b, long]) => {
+      const label = document.createElement("span");
+      label.textContent = `${Number(long.toFixed(1))} mm`;
+      this.labels.append(label);
+      return { label, point: a.lerp(b, 0.5) };
+    });
+  }
+
+  /** Width, depth and height of a part, measured in its file. */
+  sizeOf(name) {
+    const geometry = this.parts.get(name)?.mesh.geometry;
+    if (!geometry) return null;
+    geometry.computeBoundingBox();
+    return geometry.boundingBox.getSize(new THREE.Vector3()).toArray();
+  }
+
+  placeLabels() {
+    for (const { label, point } of this.spots || []) {
+      const p = point.clone().project(this.camera);
+      label.style.transform = `translate(-50%, -50%) translate(${((p.x + 1) / 2) * this.canvas.clientWidth}px, ${((1 - p.y) / 2) * this.canvas.clientHeight}px)`;
+    }
+  }
+
   resize() {
-    const { clientWidth: w, clientHeight: hgt } = this.canvas;
+    const [w, hgt] = this.size || [this.canvas.clientWidth, this.canvas.clientHeight];
     if (!w || !hgt) return;
     this.renderer.setSize(w, hgt, false);
+    const turned = this.camera.aspect < 1 !== w < hgt;
     this.camera.aspect = w / hgt;
+    if (this.covered) this.camera.setViewOffset(w, hgt, 0, Math.min(hgt / 2, this.covered) / 2, w, hgt);
     this.camera.updateProjectionMatrix();
+    if (turned && this.ball) this.look(this.view || "corner");
     this.draw();
+  }
+
+  /** Tells how much of the bottom lies under the controls. */
+  cover(pixels) {
+    if (pixels === this.covered) return;
+    this.covered = pixels;
+    this.resize();
+    this.look(this.view || "corner");
+  }
+
+  /** Turns the scene slowly, once around, until somebody touches it. */
+  turn() {
+    if (calm.matches) return;
+    this.spin = performance.now();
+    this.draw();
+  }
+
+  /** One finished picture as a file in memory. */
+  picture() {
+    cancelAnimationFrame(this.waiting);
+    this.waiting = 0;
+    this.paint(performance.now());
+    return new Promise((done) => this.canvas.toBlob(done, "image/webp", 0.9));
   }
 
   /** Draws one picture, and goes on only while something moves. */
   draw() {
     if (this.waiting || this.gone) return;
-    this.waiting = requestAnimationFrame((now) => {
-      this.waiting = 0;
-      if (this.flight) {
-        const f = this.flight, t = Math.min(1, (now - f.start) / 550), ease = 1 - (1 - t) ** 3;
-        this.controls.target.lerpVectors(f.target, f.end, ease);
-        const from = f.from.clone().sub(f.target), to = f.to.clone().sub(f.end);
-        const length = from.length() + (to.length() - from.length()) * ease;
-        this.camera.position.copy(from.lerp(to, ease).setLength(length || 1)).add(this.controls.target);
-        if (t === 1) this.flight = null;
-        else this.draw();
-      }
-      this.controls.update();
-      this.renderer.render(this.scene, this.camera);
-    });
+    this.waiting = requestAnimationFrame((now) => { this.waiting = 0; this.paint(now); });
+  }
+
+  paint(now) {
+    if (this.flight) {
+      const f = this.flight, t = Math.min(1, (now - f.start) / 550), ease = 1 - (1 - t) ** 3;
+      this.controls.target.lerpVectors(f.target, f.end, ease);
+      const from = f.from.clone().sub(f.target), to = f.to.clone().sub(f.end);
+      const length = from.length() + (to.length() - from.length()) * ease;
+      this.camera.position.copy(from.lerp(to, ease).setLength(length || 1)).add(this.controls.target);
+      if (t === 1) this.flight = null;
+      else this.draw();
+    }
+    this.controls.autoRotate = !!this.spin && !this.flight;
+    this.controls.autoRotateSpeed = 0.9;
+    const passed = Math.min(0.1, (now - (this.last || now)) / 1000);
+    this.last = now;
+    this.controls.update(passed);
+    this.renderer.render(this.scene, this.camera);
+    this.placeLabels();
+    if (this.spin && now - this.spin < 67000) this.draw();
   }
 
   close() {
@@ -194,8 +305,29 @@ export class Viewer {
     this.watch.disconnect();
     for (const name of [...this.parts.keys()]) this.remove(name);
     this.controls.dispose();
+    this.ruler.geometry.dispose();
+    this.scene.environment.dispose();
     this.renderer.dispose();
+    this.renderer.forceContextLoss();
   }
+}
+
+/** Light like in a photo studio: a bright ceiling, a large lamp on each side and a pale floor. */
+function softLight(renderer) {
+  const room = new THREE.Scene(), box = new THREE.BoxGeometry();
+  const add = (level, size, place, side = THREE.FrontSide) => {
+    const mesh = new THREE.Mesh(box, new THREE.MeshBasicMaterial({ color: new THREE.Color(level, level, level), side }));
+    mesh.scale.set(...size);
+    mesh.position.set(...place);
+    room.add(mesh);
+  };
+  add(0.62, [20, 20, 20], [0, 0, 0], THREE.BackSide);
+  add(4, [9, 9, 0.2], [0, 0, 9]);
+  add(2.6, [0.2, 9, 7], [-9, -3, 3]);
+  add(1.3, [9, 0.2, 6], [3, -9, 3]);
+  const maker = new THREE.PMREMGenerator(renderer), light = maker.fromScene(room, 0.05).texture;
+  maker.dispose();
+  return light;
 }
 
 /** Reads a binary STL. Corners between nearly flat triangles are smoothed, sharp edges stay sharp. */

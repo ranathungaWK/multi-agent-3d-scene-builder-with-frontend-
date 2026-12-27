@@ -61,14 +61,14 @@ If no sandbox works, the program stops. It never runs AI-written code without on
 |---|---|
 | Build a scene | Write it on the start page and press Enter |
 | Choose the team, limits, a name or an injected fault | **Options** under the text |
-| Use one of the eight test prompts | **Examples** |
+| Use one of the eight test prompts | The buttons under the text field. The model beside it shows the finished result |
 | Follow the agents | The scene page updates by itself: who works, why, and each object as soon as it is built |
 | Stop, and continue later | **Stop**, then **Resume**. Finished steps are not repeated |
-| Look at the result | Turn it, look inside with a cut, hide objects, or show the final joined file |
+| Look at the result | Turn it, click an object to see its measured size, look inside with a cut, hide objects, or show the final joined file |
 | See the proof | **Checks**, **Steps**, **Images** (what the vision model saw) and **Calls** (every model call) |
 | Download | The scene, every object, the plan, the report, the checks and the trace |
 | Ask something | A question or unclear text gets an answer, and nothing is built |
-| Change a scene | **Describe a change** below the results. Untouched objects keep the same file |
+| Change a scene | **Describe a change** below the model. Untouched objects keep the same file |
 | Test the sandbox, set up Docker, check the key | **Settings** |
 | See if the team was worth it | **Comparison** |
 

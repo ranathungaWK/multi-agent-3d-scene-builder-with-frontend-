@@ -12,7 +12,6 @@ from typing import Any
 from ..contracts.run_state import RunState
 from ..contracts.scene_plan import BASE
 from ..geometry.meshes import base_plate
-from ..geometry.renderer import COLOURS
 from ..geometry.stl_files import stl_bytes
 from ..reporting.trace import read_trace
 from ..storage.run_files import read_state
@@ -24,6 +23,11 @@ DOWNLOADS = re.compile(
     r"|images/[a-z0-9_]{1,120}\.png)$"
 )
 
+# The same order of hues as in the pictures the vision model saw (grey, orange, blue, ...), but softer.
+COLOURS = (
+    "#d9dbe1", "#f2a154", "#5b8def", "#5fb878", "#e8695f", "#a07be0", "#f0cb4b", "#3fb5b0", "#ee8fb5", "#b08763",
+    "#a9cf55", "#4f62a8",
+)  # fmt: skip
 HASH = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -103,6 +107,7 @@ def list_runs(runs_dir: Path, jobs: dict[str, Job]) -> list[dict[str, Any]]:
             "name": name,
             "prompt": state.prompt if state else job.prompt if job else name,
             "edit": state.edit_text if state else None,
+            "fault": state.fault if state else None,
             "status": _status(state, saved, job),
             "picture": _picture(folder),
             "changed": journal.stat().st_mtime if journal.exists() else job.started if job else 0,
@@ -165,11 +170,9 @@ def read_run(runs_dir: Path, name: str, job: Job | None) -> dict[str, Any]:
 
 
 def _colour(parts: list[dict[str, Any]], order: list[str]) -> None:
-    """The same colours as in the pictures the vision model saw."""
     order = order + [p["name"] for p in parts if p["name"] not in order]
     for part in parts:
-        red, green, blue = COLOURS[order.index(part["name"]) % len(COLOURS)][1]
-        part["colour"] = f"#{red:02x}{green:02x}{blue:02x}"
+        part["colour"] = COLOURS[order.index(part["name"]) % len(COLOURS)]
 
 
 def _images(folder: Path) -> list[dict[str, Any]]:

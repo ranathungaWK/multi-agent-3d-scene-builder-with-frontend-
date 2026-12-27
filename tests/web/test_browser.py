@@ -76,7 +76,7 @@ def build(page, prompt):
 
 
 def passed(page):
-    expect(page.locator(".panel h1")).to_have_text("Every check passed", timeout=60_000)
+    expect(page.locator("#status")).to_have_text("Every check passed", timeout=60_000)
 
 
 def test_build_see_and_download(page):
@@ -118,10 +118,14 @@ def test_look_at_the_scene(page):
     changed(lambda: page.fill("#cut", "70"))
     changed(lambda: page.click("#look-inside"))
     changed(lambda: page.click("#see-cube"))
-    expect(page.locator("#see-cube")).to_have_text("Show")
+    expect(page.locator("#see-cube")).to_have_attribute("aria-label", "Show Cube")
     changed(lambda: page.click("#see-cube"))
     changed(lambda: (canvas.focus(), page.keyboard.press("ArrowLeft")))
+    changed(lambda: page.click("#pick-cube"))
+    expect(page.locator(".picked")).to_have_text("Cube")
+    expect(page.locator(".sizes span")).to_have_text(["20 mm", "20 mm", "20 mm"])
     page.click("#final-file")
+    expect(page.locator(".sizes span")).to_have_count(0)
     expect(canvas).to_have_attribute("data-parts", "scene")
 
 
@@ -139,10 +143,12 @@ def test_options_and_fault(page):
 def test_stop_and_resume(page, monkeypatch):
     monkeypatch.setenv("FAKE_DELAY", "0.7")
     build(page, PROMPT)
+    expect(page.locator(".team li.on")).to_have_count(1)
+    expect(page.locator(".team li.done").first).to_contain_text("Planner")
     page.click("#tab-steps")
     expect(page.locator("#step-list li").first).to_be_visible()
     page.click("#stop")
-    expect(page.locator(".panel h1")).to_have_text("Paused")
+    expect(page.locator("#status")).to_have_text("Paused")
     monkeypatch.setenv("FAKE_DELAY", "0")
     page.fill("#resume-cost", "0.05")
     page.click("#resume")
@@ -156,6 +162,8 @@ def test_change_a_scene(page):
     page.keyboard.press("Enter")
     expect(page.locator(".panel-head")).to_contain_text("Change: move the lamp")
     passed(page)
+    sizes = page.evaluate("[...document.querySelectorAll('.part .name span')].map((e) => e.textContent)")
+    assert any("70 mm" in size for size in sizes), sizes  # The bookshelf really is taller.
     expect(page.locator(".part", has_text="Sofa")).to_contain_text("same file as before")
     expect(page.locator(".part", has_text="Bookshelf")).to_contain_text("changed")
     page.get_by_role("link", name="See the scene before").click()
@@ -165,7 +173,7 @@ def test_change_a_scene(page):
 def test_a_question_gets_an_answer_and_no_scene(page):
     page.fill("#prompt", "What is the capital of France?")
     page.click("#build")
-    expect(page.locator("h1")).to_have_text("Nothing was built")
+    expect(page.locator("#status")).to_have_text("Nothing was built")
     expect(page.locator("#answer")).to_contain_text("only builds 3D scenes")
     expect(page.locator(".change")).to_be_hidden()
     page.click("text=Describe a scene")
@@ -183,15 +191,14 @@ def test_what_fails_is_shown(page):
     page.get_by_role("button", name="Options").click()
     page.fill("#max-steps", "2")
     build(page, PROMPT)
-    expect(page.locator(".panel h1")).to_have_text("Finished with open problems", timeout=60_000)
+    expect(page.locator("#status")).to_have_text("Finished with open problems", timeout=60_000)
     expect(page.locator("#results")).to_contain_text("Still wrong")
 
 
 def test_start_page_settings_and_comparison(page):
     expect(page.locator(".start")).to_contain_text("Add your OpenRouter key")
-    page.get_by_role("button", name="Examples").click()
     page.locator("#examples button").nth(7).click()
-    expect(page.locator(".notice").first).to_contain_text("prompt_4_living_room")
+    expect(page.locator(".notice", has_text="This changes")).to_contain_text("prompt_4_living_room")
     page.get_by_role("button", name="Build a new scene instead").click()
     page.locator("#open-settings").click()
     page.get_by_role("button", name="Test the sandbox").click()
@@ -200,12 +207,15 @@ def test_start_page_settings_and_comparison(page):
     build(page, "a cube")
     passed(page)
     page.get_by_role("link", name="Scenes").click()
+    expect(page.locator(".frame img")).to_have_attribute("src", re.compile("^blob:"))
+    expect(page.locator(".show canvas.on")).to_be_visible()
     page.fill("#search", "zebra")
     expect(page.locator(".grid")).to_contain_text("No scene matches")
     page.fill("#search", "cube")
     expect(page.locator(".tile")).to_have_count(1)
     page.get_by_role("link", name="Comparison").click()
     expect(page.locator("h1")).to_have_text("One model did as well as the team.")
+    expect(page.locator(".gate")).to_have_count(9)
     expect(page.locator("tbody tr")).to_have_count(6)
 
 

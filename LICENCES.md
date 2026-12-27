@@ -45,6 +45,7 @@ No input images and no 3D models from others are used. Every image in this repos
 
 | Library | Used for | Licence |
 |---|---|---|
+| Inter 4 (font, npm package `@fontsource-variable/inter` 6.0.1) | The text of the app on computers without the Apple font. Copied to `src/scene_builder/web/static/fonts/` | SIL OFL 1.1 |
 | three.js 0.187.0 | The 3D view. Copied to `src/scene_builder/web/static/vendor/` | MIT |
 
 The pages use the fonts of your computer. The look follows advice from

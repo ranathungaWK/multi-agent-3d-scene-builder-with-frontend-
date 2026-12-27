@@ -1,7 +1,7 @@
 /** The settings window: key, sandbox and models. */
 
 import { api } from "./api.js";
-import { fill, h, tell } from "./dom.js";
+import { fill, h, icon, tell } from "./dom.js";
 
 const box = document.getElementById("settings");
 
@@ -20,7 +20,7 @@ function draw(status) {
     draw(status);
   } }, label);
   fill(box, h("div", { className: "sheet" },
-    h("div", { className: "sheet-head" }, h("h2", { id: "settings-title" }, "Settings"), h("button", { type: "button", className: "text-button", onclick: () => box.close() }, "Done")),
+    h("div", { className: "sheet-head" }, h("h2", { id: "settings-title" }, "Settings"), h("button", { type: "button", className: "round-button", ariaLabel: "Done", onclick: () => box.close() }, icon("close"))),
     h("section", {}, h("h3", {}, "OpenRouter key"),
       status.key ? h("p", { className: "good" }, "A key is added. It stays on this computer and is never shown here.")
         : h("p", {}, "No key yet. Copy the file ", h("code", {}, ".env.example"), " to ", h("code", {}, ".env"), " in the project folder, write your key after ", h("code", {}, "OPENROUTER_API_KEY="), " and open this window again.")),

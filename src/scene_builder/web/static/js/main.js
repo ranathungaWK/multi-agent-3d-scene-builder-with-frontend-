@@ -24,6 +24,7 @@ async function show(event) {
     const made = await make();
     if (now !== visit) return made.leave?.();
     leave = made.leave || leave;
+    document.body.dataset.place = made.place || "";
     fill(page, made.view);
     document.title = made.title ? `${made.title} · Scene Builder` : "Scene Builder";
     made.ready?.();
