@@ -52,5 +52,5 @@ it**: one model with the same tools also passed 18 of 18 runs, at the same cost 
 - **Details can be in the wrong place:** a cube with cut corners once came out with cut edges, and passed.
 - **Animals look alike:** a seal came out close to a bear.
 - **Help in the instructions:** they contain patterns for stairs, arches, houses, cars and mugs. Other shapes depend on the
-  model alone. A [round of 139 test runs](QA_REPORT.md) found and fixed more than 20 bugs.
+  model alone. A [round of 143 test runs](QA_REPORT.md) found and fixed more than 20 bugs.
 - **Next step:** turn named parts ("battlements", "railing") into measurable checks, so that code can prove them.

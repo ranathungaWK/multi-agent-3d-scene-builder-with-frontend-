@@ -44,7 +44,7 @@ def check_hole(mesh: trimesh.Trimesh, name: str, f: Feature, total: int | None =
     mesh has more tunnels than drilled holes, so with several directions the mesh count is only a lower limit."""
     openings = clear_openings(mesh, f.axis, ground_closed=False)
     holes = hole_count(mesh)
-    block = float(mesh.volume / mesh.convex_hull.volume) > 0.5  # In a table, gaps between the legs are tunnels too.
+    block = float(mesh.volume / mesh.convex_hull.volume) > 0.75  # In a table, gaps between the legs are tunnels too.
     enough = holes == f.count if block and total in (None, f.count) else holes >= (total or f.count)
     results = [
         CheckResult(

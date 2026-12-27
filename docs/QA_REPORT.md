@@ -1,6 +1,6 @@
 # QA report
 
-On 27 December 2026 the finished program was tested like a difficult user would test it: 139 live runs with the real
+On 27 December 2026 the finished program was tested like a difficult user would test it: 143 live runs with the real
 models (about $0.95), and 26 wrong keys, `.env` files and options on the command line. Every bug below was
 fixed, and nearly all got an offline test (`tests/unit/test_hard_requests.py`, `test_request_reader.py`, `test_key_and_options.py`).
 
@@ -62,8 +62,8 @@ fixed, and nearly all got an offline test (`tests/unit/test_hard_requests.py`, `
 
 - **A detail in the wrong place can pass.** For "a 50 mm cube with a 20 mm sphere cut out of each corner", one run cut the
   corners and a later one cut the edges. Both passed. The report says when a size was not measured.
-- **Complicated objects can still fail.** On the final code, a picnic table with benches and an umbrella worked in 2 of 3
-  runs. In the third the table could not be built, and the program said so.
+- **Complicated objects can still fail.** The hardest prompt here was a picnic table with
+  benches and an umbrella: it failed several times, and only worked in all of its last runs after four of the fixes above.
 - **The base is always rectangular.** A "round base" becomes a square one, and no check reports it.
 - **Animals are simple**, and a snail or a turtle is not always easy to recognise.
 - **The vision model** finds real mistakes, but also misses some. Its open remarks are in the report.
