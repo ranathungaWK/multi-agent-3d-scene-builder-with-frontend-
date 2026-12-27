@@ -1,7 +1,7 @@
 {
   "base": {
-    "width": 174.0,
-    "depth": 134.0,
+    "width": 200.0,
+    "depth": 173.0,
     "thickness": 3.0,
     "stated": false
   },
@@ -10,27 +10,28 @@
       "name": "rabbit",
       "group": "rabbit",
       "method": "organic",
-      "description": "A rabbit sitting upright on its hind legs with a plump rounded body. Two long ears stand tall above the head, pointing slightly outward. The rabbit has a small round tail at the back and visible front paws tucked close to the chest.",
+      "description": "A rabbit sitting upright in a natural pose with its hindquarters low and forelegs straight. It has two long ears standing up, a rounded body, a small tail at the back, and a visible head with eye indentations. The surface is smooth and organic.",
       "size_mm": {
-        "x": 30.0,
-        "y": 25.0,
-        "z": 45.0
+        "x": 40.0,
+        "y": 50.0,
+        "z": 60.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "hollow_log",
       "group": "hollow_log",
       "method": "cad",
-      "description": "A cylindrical log lying horizontally along the X axis with a large hollow opening running through its length. The outer surface has subtle bark-like ridges. Both ends are open, revealing the empty interior tunnel.",
+      "description": "A cylindrical log lying horizontally along the X axis with a hollow bore running through its length. Bark texture suggested by shallow longitudinal grooves on the exterior. The open ends reveal the hollow interior clearly.",
       "size_mm": {
-        "x": 60.0,
-        "y": 25.0,
-        "z": 25.0
+        "x": 70.0,
+        "y": 30.0,
+        "z": 30.0
       },
       "stated_axes": [],
       "features": [
@@ -38,7 +39,7 @@
           "kind": "opening",
           "count": 1,
           "axis": "x",
-          "diameter": 18.0,
+          "diameter": 20.0,
           "width": null,
           "depth": null,
           "height": null,
@@ -47,55 +48,59 @@
       ],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
+    },
+    {
+      "name": "mushroom",
+      "group": "mushroom",
+      "method": "organic",
+      "description": "A classic mushroom shape with a domed cap wider than the stem, and a thick cylindrical stem beneath. The cap has a slightly flared edge. Simple and sturdy form suitable for printing.",
+      "size_mm": {
+        "x": 15.0,
+        "y": 15.0,
+        "z": 20.0
+      },
+      "stated_axes": [],
+      "features": [],
+      "support": null,
+      "inside": null,
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "mushroom_1",
       "group": "mushroom",
       "method": "organic",
-      "description": "A classic mushroom with a thick short stem and a wide rounded cap on top. The cap has a gentle dome shape overhanging the stem slightly.",
+      "description": "A classic mushroom shape with a domed cap wider than the stem, and a thick cylindrical stem beneath. The cap has a slightly flared edge. Simple and sturdy form suitable for printing.",
       "size_mm": {
-        "x": 12.0,
-        "y": 12.0,
-        "z": 15.0
+        "x": 15.0,
+        "y": 15.0,
+        "z": 20.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "mushroom_2",
       "group": "mushroom",
       "method": "organic",
-      "description": "A classic mushroom with a thick short stem and a wide rounded cap on top. The cap has a gentle dome shape overhanging the stem slightly.",
+      "description": "A classic mushroom shape with a domed cap wider than the stem, and a thick cylindrical stem beneath. The cap has a slightly flared edge. Simple and sturdy form suitable for printing.",
       "size_mm": {
-        "x": 12.0,
-        "y": 12.0,
-        "z": 15.0
+        "x": 15.0,
+        "y": 15.0,
+        "z": 20.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
-    },
-    {
-      "name": "mushroom_3",
-      "group": "mushroom",
-      "method": "organic",
-      "description": "A classic mushroom with a thick short stem and a wide rounded cap on top. The cap has a gentle dome shape overhanging the stem slightly.",
-      "size_mm": {
-        "x": 12.0,
-        "y": 12.0,
-        "z": 15.0
-      },
-      "stated_axes": [],
-      "features": [],
-      "support": null,
-      "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [
@@ -105,9 +110,24 @@
       "target": "hollow_log"
     },
     {
+      "subject": "mushroom",
+      "kind": "in_front_of",
+      "target": "rabbit"
+    },
+    {
+      "subject": "mushroom",
+      "kind": "in_front_of",
+      "target": "hollow_log"
+    },
+    {
       "subject": "mushroom_1",
       "kind": "in_front_of",
       "target": "rabbit"
+    },
+    {
+      "subject": "mushroom_1",
+      "kind": "in_front_of",
+      "target": "hollow_log"
     },
     {
       "subject": "mushroom_2",
@@ -115,18 +135,16 @@
       "target": "rabbit"
     },
     {
-      "subject": "mushroom_3",
+      "subject": "mushroom_2",
       "kind": "in_front_of",
-      "target": "rabbit"
+      "target": "hollow_log"
     }
   ],
   "assumptions": [
-    "Rabbit sized at 30 x 25 x 45 mm (sitting upright)",
-    "Hollow log sized at 60 x 25 x 25 mm with 18 mm inner diameter opening along x",
-    "Each mushroom sized at 12 x 12 x 15 mm",
-    "Mushrooms placed in front of both rabbit and log (toward -Y)",
-    "A thin base was added, because separate objects must form one piece.",
-    "mushroom_3 is placed in front of the rabbit alongside mushroom_1 and mushroom_2, consistent with the existing mushroom relations."
+    "Rabbit sized at 40 x 50 x 60 mm with natural proportions (body longer than wide, ears add height).",
+    "Hollow log sized at 70 x 30 x 30 mm with a 20 mm diameter bore; lies along X axis.",
+    "Each mushroom sized at 15 x 15 x 20 mm as a small forest mushroom.",
+    "A thin base was added, because separate objects must form one piece."
   ],
   "conflicts": [],
   "edit_numbers": []

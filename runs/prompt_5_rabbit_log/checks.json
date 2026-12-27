@@ -5,23 +5,23 @@
   "setup": "full",
   "injected_fault": null,
   "all_checks_passed": true,
-  "checks_passed": 41,
-  "checks_total": 41,
+  "checks_passed": 48,
+  "checks_total": 48,
   "stop_reason": "all checks passed",
   "still_failing": [],
   "visual_remarks": [],
-  "steps": 19,
-  "revision_rounds": 5,
-  "model_calls": 41,
-  "tokens": 59061,
-  "cost_usd": 0.011638,
-  "seconds": 101.6,
+  "steps": 8,
+  "revision_rounds": 0,
+  "model_calls": 17,
+  "tokens": 20769,
+  "cost_usd": 0.00627,
+  "seconds": 44.4,
   "checks": [
     {
       "check": "closed_mesh",
       "applied_to": "scene",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=82061.2 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=120958.0 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
@@ -51,6 +51,14 @@
     },
     {
       "check": "contact",
+      "applied_to": "mushroom on base",
+      "passed": true,
+      "measured": "gap 0.000 mm",
+      "limit": "at most 0.1 mm",
+      "advice": "Place mushroom again so that it rests on base."
+    },
+    {
+      "check": "contact",
       "applied_to": "mushroom_1 on base",
       "passed": true,
       "measured": "gap 0.000 mm",
@@ -64,14 +72,6 @@
       "measured": "gap 0.000 mm",
       "limit": "at most 0.1 mm",
       "advice": "Place mushroom_2 again so that it rests on base."
-    },
-    {
-      "check": "contact",
-      "applied_to": "mushroom_3 on base",
-      "passed": true,
-      "measured": "gap 0.000 mm",
-      "limit": "at most 0.1 mm",
-      "advice": "Place mushroom_3 again so that it rests on base."
     },
     {
       "check": "overlap",
@@ -91,6 +91,14 @@
     },
     {
       "check": "overlap",
+      "applied_to": "base and mushroom",
+      "passed": true,
+      "measured": "depth 0.100 mm",
+      "limit": "at most 0.3 mm",
+      "advice": "Move base and mushroom apart."
+    },
+    {
+      "check": "overlap",
       "applied_to": "base and mushroom_1",
       "passed": true,
       "measured": "depth 0.100 mm",
@@ -107,19 +115,19 @@
     },
     {
       "check": "overlap",
-      "applied_to": "base and mushroom_3",
-      "passed": true,
-      "measured": "depth 0.100 mm",
-      "limit": "at most 0.3 mm",
-      "advice": "Move base and mushroom_3 apart."
-    },
-    {
-      "check": "overlap",
       "applied_to": "rabbit and hollow_log",
       "passed": true,
       "measured": "depth 0.000 mm",
       "limit": "at most 0.3 mm",
       "advice": "Move rabbit and hollow_log apart."
+    },
+    {
+      "check": "overlap",
+      "applied_to": "rabbit and mushroom",
+      "passed": true,
+      "measured": "depth 0.000 mm",
+      "limit": "at most 0.3 mm",
+      "advice": "Move rabbit and mushroom apart."
     },
     {
       "check": "overlap",
@@ -139,11 +147,11 @@
     },
     {
       "check": "overlap",
-      "applied_to": "rabbit and mushroom_3",
+      "applied_to": "hollow_log and mushroom",
       "passed": true,
       "measured": "depth 0.000 mm",
       "limit": "at most 0.3 mm",
-      "advice": "Move rabbit and mushroom_3 apart."
+      "advice": "Move hollow_log and mushroom apart."
     },
     {
       "check": "overlap",
@@ -163,11 +171,19 @@
     },
     {
       "check": "overlap",
-      "applied_to": "hollow_log and mushroom_3",
+      "applied_to": "mushroom and mushroom_1",
       "passed": true,
       "measured": "depth 0.000 mm",
       "limit": "at most 0.3 mm",
-      "advice": "Move hollow_log and mushroom_3 apart."
+      "advice": "Move mushroom and mushroom_1 apart."
+    },
+    {
+      "check": "overlap",
+      "applied_to": "mushroom and mushroom_2",
+      "passed": true,
+      "measured": "depth 0.000 mm",
+      "limit": "at most 0.3 mm",
+      "advice": "Move mushroom and mushroom_2 apart."
     },
     {
       "check": "overlap",
@@ -178,26 +194,66 @@
       "advice": "Move mushroom_1 and mushroom_2 apart."
     },
     {
-      "check": "overlap",
-      "applied_to": "mushroom_1 and mushroom_3",
+      "check": "position",
+      "applied_to": "rabbit beside hollow_log",
       "passed": true,
-      "measured": "depth 0.000 mm",
-      "limit": "at most 0.3 mm",
-      "advice": "Move mushroom_1 and mushroom_3 apart."
+      "measured": "off by 0.00 mm",
+      "limit": "at most 0.6 mm",
+      "advice": "Move rabbit so that it is beside hollow_log."
     },
     {
-      "check": "overlap",
-      "applied_to": "mushroom_2 and mushroom_3",
+      "check": "position",
+      "applied_to": "mushroom in front of rabbit",
       "passed": true,
-      "measured": "depth 0.000 mm",
-      "limit": "at most 0.3 mm",
-      "advice": "Move mushroom_2 and mushroom_3 apart."
+      "measured": "off by 0.00 mm",
+      "limit": "at most 0.6 mm",
+      "advice": "Move mushroom so that it is in front of rabbit."
+    },
+    {
+      "check": "position",
+      "applied_to": "mushroom in front of hollow_log",
+      "passed": true,
+      "measured": "off by 0.00 mm",
+      "limit": "at most 0.6 mm",
+      "advice": "Move mushroom so that it is in front of hollow_log."
+    },
+    {
+      "check": "position",
+      "applied_to": "mushroom_1 in front of rabbit",
+      "passed": true,
+      "measured": "off by 0.00 mm",
+      "limit": "at most 0.6 mm",
+      "advice": "Move mushroom_1 so that it is in front of rabbit."
+    },
+    {
+      "check": "position",
+      "applied_to": "mushroom_1 in front of hollow_log",
+      "passed": true,
+      "measured": "off by 0.00 mm",
+      "limit": "at most 0.6 mm",
+      "advice": "Move mushroom_1 so that it is in front of hollow_log."
+    },
+    {
+      "check": "position",
+      "applied_to": "mushroom_2 in front of rabbit",
+      "passed": true,
+      "measured": "off by 0.00 mm",
+      "limit": "at most 0.6 mm",
+      "advice": "Move mushroom_2 so that it is in front of rabbit."
+    },
+    {
+      "check": "position",
+      "applied_to": "mushroom_2 in front of hollow_log",
+      "passed": true,
+      "measured": "off by 0.00 mm",
+      "limit": "at most 0.6 mm",
+      "advice": "Move mushroom_2 so that it is in front of hollow_log."
     },
     {
       "check": "printable",
       "applied_to": "scene",
       "passed": true,
-      "measured": "164.0 x 129.0 x 42.9 mm",
+      "measured": "174.0 x 154.0 x 52.9 mm",
       "limit": "200 x 200 x 200 mm",
       "advice": "Make the scene smaller."
     },
@@ -205,7 +261,7 @@
       "check": "closed_mesh",
       "applied_to": "rabbit",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=5756.4 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=18775.4 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
@@ -221,15 +277,15 @@
       "check": "planned_size",
       "applied_to": "rabbit",
       "passed": true,
-      "measured": "19.8 x 26.4 x 40.0 mm",
-      "limit": "30 x 25 x 40 mm, within 35%",
+      "measured": "30.0 x 45.0 x 50.0 mm",
+      "limit": "30 x 45 x 50 mm, within 35%",
       "advice": "Keep the outer size close to the planned size."
     },
     {
       "check": "closed_mesh",
       "applied_to": "hollow_log",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=10276.5 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=18900.0 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
@@ -245,15 +301,15 @@
       "check": "planned_size",
       "applied_to": "hollow_log",
       "passed": true,
-      "measured": "50.0 x 20.6 x 20.6 mm",
-      "limit": "50 x 20 x 20 mm, within 35%",
+      "measured": "60.0 x 26.6 x 26.6 mm",
+      "limit": "60 x 25 x 25 mm, within 35%",
       "advice": "Keep the outer size close to the planned size."
     },
     {
       "check": "through_holes",
       "applied_to": "hollow_log",
       "passed": true,
-      "measured": "1 see-through along x, 7 see-through along y",
+      "measured": "1 see-through along x, 4 see-through along y",
       "limit": "at least 1 see-through opening(s)",
       "advice": "Cut the opening right through, longer than the object, with nothing blocking it."
     },
@@ -267,9 +323,33 @@
     },
     {
       "check": "closed_mesh",
+      "applied_to": "mushroom",
+      "passed": true,
+      "measured": "watertight=True, consistent faces=True, volume=974.0 mm3",
+      "limit": "watertight, consistent faces, volume above 0",
+      "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
+    },
+    {
+      "check": "one_piece",
+      "applied_to": "mushroom",
+      "passed": true,
+      "measured": "1 solid bodies (1 separate surfaces)",
+      "limit": "exactly 1 solid body",
+      "advice": "Place the objects so that each one rests on its support."
+    },
+    {
+      "check": "planned_size",
+      "applied_to": "mushroom",
+      "passed": true,
+      "measured": "12.0 x 12.0 x 18.0 mm",
+      "limit": "12 x 12 x 18 mm, within 35%",
+      "advice": "Keep the outer size close to the planned size."
+    },
+    {
+      "check": "closed_mesh",
       "applied_to": "mushroom_1",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=857.4 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=974.0 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
@@ -293,7 +373,7 @@
       "check": "closed_mesh",
       "applied_to": "mushroom_2",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=857.4 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=974.0 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
@@ -308,30 +388,6 @@
     {
       "check": "planned_size",
       "applied_to": "mushroom_2",
-      "passed": true,
-      "measured": "12.0 x 12.0 x 18.0 mm",
-      "limit": "12 x 12 x 18 mm, within 35%",
-      "advice": "Keep the outer size close to the planned size."
-    },
-    {
-      "check": "closed_mesh",
-      "applied_to": "mushroom_3",
-      "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=857.4 mm3",
-      "limit": "watertight, consistent faces, volume above 0",
-      "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
-    },
-    {
-      "check": "one_piece",
-      "applied_to": "mushroom_3",
-      "passed": true,
-      "measured": "1 solid bodies (1 separate surfaces)",
-      "limit": "exactly 1 solid body",
-      "advice": "Place the objects so that each one rests on its support."
-    },
-    {
-      "check": "planned_size",
-      "applied_to": "mushroom_3",
       "passed": true,
       "measured": "12.0 x 12.0 x 18.0 mm",
       "limit": "12 x 12 x 18 mm, within 35%",
@@ -341,18 +397,18 @@
       "check": "round_trip",
       "applied_to": "scene.stl",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=82061.2 mm3; 1 solid bodies (1 separate surfaces)",
+      "measured": "watertight=True, consistent faces=True, volume=120958.0 mm3; 1 solid bodies (1 separate surfaces)",
       "limit": "loads, closed, one solid body",
       "advice": "Assemble the scene again."
     }
   ],
   "object_sha256": {
-    "base": "003f24dfe605fd2b17921431b8569e721c879627a3971f8fff1857b1a90e8547",
-    "rabbit": "fde4c82a2c503e70dd4351431b81cd7bb77874e73f57c1d994b15ba4a668abc8",
-    "hollow_log": "d525cd200784c39af8b59210a45372c35013172f981756c8069badb8c76649dc",
-    "mushroom_1": "105bce92e2e439aa12eb9e12a8ae6e8016616b9be3e9c263185f7791e2e64444",
-    "mushroom_2": "105bce92e2e439aa12eb9e12a8ae6e8016616b9be3e9c263185f7791e2e64444",
-    "mushroom_3": "105bce92e2e439aa12eb9e12a8ae6e8016616b9be3e9c263185f7791e2e64444"
+    "base": "da46ffca85a83b7109a6bf613b89b317e97ee5b4e422cdadf32fb93edf098081",
+    "rabbit": "35549aac930c367f48c736d7c04f2d2ca496aa7e361836804da25a4394216f1c",
+    "hollow_log": "34014d962171d27a57014501b848b1ff42c59e825aabf934c70b6d98bdc8ac1c",
+    "mushroom": "9713989f82553355a64b43e6eb369d46c4bc3e5c27848a6d8a16948ebd30f709",
+    "mushroom_1": "9713989f82553355a64b43e6eb369d46c4bc3e5c27848a6d8a16948ebd30f709",
+    "mushroom_2": "9713989f82553355a64b43e6eb369d46c4bc3e5c27848a6d8a16948ebd30f709"
   },
   "unchanged_since_edited_run": null
 }

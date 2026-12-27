@@ -5,23 +5,23 @@
   "setup": "full",
   "injected_fault": null,
   "all_checks_passed": true,
-  "checks_passed": 18,
-  "checks_total": 18,
+  "checks_passed": 20,
+  "checks_total": 20,
   "stop_reason": "all checks passed",
   "still_failing": [],
   "visual_remarks": [],
   "steps": 7,
   "revision_rounds": 0,
-  "model_calls": 13,
-  "tokens": 11669,
-  "cost_usd": 0.001529,
-  "seconds": 18.3,
+  "model_calls": 15,
+  "tokens": 22206,
+  "cost_usd": 0.002464,
+  "seconds": 52.0,
   "checks": [
     {
       "check": "closed_mesh",
       "applied_to": "scene",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=38969.9 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=38162.3 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
@@ -51,11 +51,11 @@
     },
     {
       "check": "overlap",
-      "applied_to": "box and ball",
+      "applied_to": "ball and box",
       "passed": true,
       "measured": "depth 0.100 mm",
       "limit": "at most 0.3 mm",
-      "advice": "Move box and ball apart."
+      "advice": "Move ball and box apart."
     },
     {
       "check": "printable",
@@ -64,6 +64,70 @@
       "measured": "40.0 x 40.0 x 40.0 mm",
       "limit": "200 x 200 x 200 mm",
       "advice": "Make the scene smaller."
+    },
+    {
+      "check": "closed_mesh",
+      "applied_to": "ball",
+      "passed": true,
+      "measured": "watertight=True, consistent faces=True, volume=27320.1 mm3",
+      "limit": "watertight, consistent faces, volume above 0",
+      "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
+    },
+    {
+      "check": "one_piece",
+      "applied_to": "ball",
+      "passed": true,
+      "measured": "1 solid bodies (1 separate surfaces)",
+      "limit": "exactly 1 solid body",
+      "advice": "Place the objects so that each one rests on its support."
+    },
+    {
+      "check": "size",
+      "applied_to": "ball",
+      "passed": true,
+      "measured": "x size 37.39 mm",
+      "limit": "37.4 mm, within 0.50 mm",
+      "advice": "The x size must be 37.4 mm, but it is 37.39 mm."
+    },
+    {
+      "check": "size",
+      "applied_to": "ball",
+      "passed": true,
+      "measured": "y size 37.39 mm",
+      "limit": "37.4 mm, within 0.50 mm",
+      "advice": "The y size must be 37.4 mm, but it is 37.39 mm."
+    },
+    {
+      "check": "size",
+      "applied_to": "ball",
+      "passed": true,
+      "measured": "z size 37.40 mm",
+      "limit": "37.4 mm, within 0.50 mm",
+      "advice": "The z size must be 37.4 mm, but it is 37.40 mm."
+    },
+    {
+      "check": "planned_size",
+      "applied_to": "ball",
+      "passed": true,
+      "measured": "37.4 x 37.4 x 37.4 mm",
+      "limit": "37.4 x 37.4 x 37.4 mm, within 35%",
+      "advice": "Keep the outer size close to the planned size."
+    },
+    {
+      "check": "shape",
+      "applied_to": "ball",
+      "passed": true,
+      "measured": "fills 52% of its bounding box",
+      "limit": "a ball fills 46% to 58%",
+      "advice": "Build one plain ball that fills the whole outer size, and nothing else."
+    },
+    {
+      "check": "printable",
+      "applied_to": "ball",
+      "passed": true,
+      "measured": "thinnest wall 37.28 mm",
+      "limit": "at least 1.2 mm",
+      "advice": "Make every wall, rod, leg and panel at least 1.5 mm thick."
     },
     {
       "check": "closed_mesh",
@@ -106,65 +170,17 @@
       "advice": "Make every wall, rod, leg and panel at least 1.5 mm thick."
     },
     {
-      "check": "closed_mesh",
-      "applied_to": "ball",
-      "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=28139.8 mm3",
-      "limit": "watertight, consistent faces, volume above 0",
-      "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
-    },
-    {
-      "check": "one_piece",
-      "applied_to": "ball",
-      "passed": true,
-      "measured": "1 solid bodies (1 separate surfaces)",
-      "limit": "exactly 1 solid body",
-      "advice": "Place the objects so that each one rests on its support."
-    },
-    {
-      "check": "size",
-      "applied_to": "ball",
-      "passed": true,
-      "measured": "x size 37.40 mm",
-      "limit": "37.4 mm, within 1.87 mm",
-      "advice": "The x size must be 37.4 mm, but it is 37.40 mm."
-    },
-    {
-      "check": "size",
-      "applied_to": "ball",
-      "passed": true,
-      "measured": "y size 37.40 mm",
-      "limit": "37.4 mm, within 1.87 mm",
-      "advice": "The y size must be 37.4 mm, but it is 37.40 mm."
-    },
-    {
-      "check": "size",
-      "applied_to": "ball",
-      "passed": true,
-      "measured": "z size 37.41 mm",
-      "limit": "37.4 mm, within 1.87 mm",
-      "advice": "The z size must be 37.4 mm, but it is 37.41 mm."
-    },
-    {
-      "check": "planned_size",
-      "applied_to": "ball",
-      "passed": true,
-      "measured": "37.4 x 37.4 x 37.4 mm",
-      "limit": "37.4 x 37.4 x 37.4 mm, within 35%",
-      "advice": "Keep the outer size close to the planned size."
-    },
-    {
       "check": "round_trip",
       "applied_to": "scene.stl",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=38969.9 mm3; 1 solid bodies (2 separate surfaces)",
+      "measured": "watertight=True, consistent faces=True, volume=38162.3 mm3; 1 solid bodies (2 separate surfaces)",
       "limit": "loads, closed, one solid body",
       "advice": "Assemble the scene again."
     }
   ],
   "object_sha256": {
-    "box": "47fa359aef70cf96c9eb740b0c049fb4ad8e286140c612cec4195ef2ec24ecb1",
-    "ball": "14efc092dc18613d5c185b38bcc5d3ae07516df38828211e4fb05f60185d79fc"
+    "ball": "084116766b9c40539f135dfb360df94a9d05bc3806972b81b544cee27cf824f4",
+    "box": "47fa359aef70cf96c9eb740b0c049fb4ad8e286140c612cec4195ef2ec24ecb1"
   },
   "unchanged_since_edited_run": null
 }

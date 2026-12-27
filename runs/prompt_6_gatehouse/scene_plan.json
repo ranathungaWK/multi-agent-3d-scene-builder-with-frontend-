@@ -1,18 +1,13 @@
 {
-  "base": {
-    "width": 120.0,
-    "depth": 80.0,
-    "thickness": 4.0,
-    "stated": false
-  },
+  "base": null,
   "objects": [
     {
       "name": "castle_gatehouse",
       "group": "castle_gatehouse",
       "method": "cad",
-      "description": "A castle gatehouse consisting of a central wall section with a semicircular arch opening that passes through it front to back, flanked by two round towers on either side. Each tower is a cylinder taller than the wall, rising above it, with a flat top ringed by crenellations. The wall between the towers also has battlements (alternating merlons and crenels) along its top edge. The towers and wall share a common base footprint.",
+      "description": "A castle gatehouse consisting of a rectangular curtain wall with battlements (crenellations) along its top edge. Two round towers flank the wall on either side, each significantly taller than the wall and projecting forward beyond it. Each tower is topped with conical or flat crenellated caps. A semicircular arch opening runs through the centre of the wall, wide enough to see through from front to back. The wall is approximately 100 mm wide and 45 mm tall; each round tower is about 30 mm in diameter and rises to about 70 mm. Battlement merlons are roughly 8 mm wide with 6 mm gaps, at least 2 mm thick throughout.",
       "size_mm": {
-        "x": 100.0,
+        "x": 160.0,
         "y": 30.0,
         "z": 70.0
       },
@@ -22,28 +17,28 @@
           "kind": "opening",
           "count": 1,
           "axis": "y",
-          "diameter": null,
-          "width": 20.0,
-          "depth": null,
-          "height": 30.0,
+          "diameter": 25.0,
+          "width": 25.0,
+          "depth": 30.0,
+          "height": 35.0,
           "handrail_side": null
         }
       ],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [],
   "assumptions": [
-    "Overall width (x) chosen as 100 mm to fit two towers and a wall section",
-    "Overall depth (y) chosen as 30 mm for wall thickness and tower diameter",
-    "Overall height (z) chosen as 70 mm with towers taller than the wall",
-    "Tower diameter chosen as 30 mm (cylindrical)",
-    "Wall height chosen as 50 mm so towers rise 20 mm above the wall",
-    "Arch opening width 20 mm and height 30 mm (semicircular top)",
-    "Battlement merlons approximately 5 mm wide and 8 mm tall",
-    "Base sized at 120 x 80 x 4 mm to comfortably hold the gatehouse"
+    "Wall width chosen as 100 mm between tower centres",
+    "Tower diameter chosen as 30 mm",
+    "Wall height chosen as 45 mm",
+    "Tower height chosen as 70 mm",
+    "Gatehouse depth (y) chosen as 30 mm",
+    "Arch opening width 25 mm, height 35 mm",
+    "Battlement merlon size ~8 mm wide, 6 mm gap, 8 mm tall"
   ],
   "conflicts": [],
   "edit_numbers": []

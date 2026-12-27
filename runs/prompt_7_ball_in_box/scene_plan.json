@@ -2,10 +2,31 @@
   "base": null,
   "objects": [
     {
+      "name": "ball",
+      "group": "ball",
+      "method": "cad",
+      "description": "A perfectly smooth solid sphere with no surface detail. The ball is a simple geometric form.",
+      "size_mm": {
+        "x": 37.4,
+        "y": 37.4,
+        "z": 37.4
+      },
+      "stated_axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [],
+      "support": null,
+      "inside": "box",
+      "cavity_mm": null,
+      "copies": 1
+    },
+    {
       "name": "box",
       "group": "box",
       "method": "cad",
-      "description": "A closed rectangular box with a flat top, four walls, and a bottom. The box is fully sealed with no visible opening or gap. Its walls are approximately 2 mm thick.",
+      "description": "A rectangular box with a flat bottom, four walls, and a closed lid on top. The walls are approximately 2 mm thick. The box is fully enclosed with no openings when the lid is in place.",
       "size_mm": {
         "x": 40.0,
         "y": 40.0,
@@ -21,32 +42,15 @@
         "x": 37.6,
         "y": 37.6,
         "z": 37.6
-      }
-    },
-    {
-      "name": "ball",
-      "group": "ball",
-      "method": "organic",
-      "description": "A solid sphere with a smooth surface. It is fully enclosed inside the box.",
-      "size_mm": {
-        "x": 37.4,
-        "y": 37.4,
-        "z": 37.4
       },
-      "stated_axes": [
-        "x",
-        "y",
-        "z"
-      ],
-      "features": [],
-      "support": null,
-      "inside": "box",
-      "cavity_mm": null
+      "copies": 1
     }
   ],
   "relations": [],
   "assumptions": [
-    "Box y and z sizes not given; chosen as 40 mm each to form a cube matching the stated width."
+    "Box depth (y) chosen as 40 mm to match width for a cube-like shape",
+    "Box height (z) chosen as 40 mm to match width for a cube-like shape",
+    "Box wall thickness assumed 2 mm"
   ],
   "conflicts": [
     {
