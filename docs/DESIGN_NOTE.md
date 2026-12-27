@@ -11,6 +11,7 @@ agent with a reason. The order is not fixed. Code only refuses impossible choice
 
 | Agent | Receives | Returns | Model |
 |---|---|---|---|
+| Request reader | Prompt, once at the start | Scene, question or unclear; correct English | Qwen4 35B-A3B |
 | Supervisor | Summary of the state | Next agent, target, reason | Qwen4 35B-A3B |
 | Planner | Prompt | Objects, sizes, relations, conflicts | Qwen4 35B-A3B |
 | CAD modeller | One object, last error, own images after criticism | build123d code, run in the sandbox | Qwen3.8 27B |
@@ -48,8 +49,8 @@ it**: one model with the same tools also passed 18 of 18 runs, at the same cost 
 - **Parts that are not measured can be missing.** All nine gatehouses in the comparison pass, but only five look right.
 - **The critic is not reliable.** It misses faults, reports some that do not exist, and gives in after two rounds. Its
   open remarks are listed in the report.
-- **Difficult shapes:** a bridge with arches and railings came out with rectangular openings and no railing. A playground
-  slide could not be built within the limits. Both runs reported this.
+- **Details can be in the wrong place:** a cube with cut corners once came out with cut edges, and passed.
 - **Animals look alike:** a seal came out close to a bear.
-- **Help in the instructions:** they contain patterns for stairs, arches and roofs. Other shapes depend on the model alone.
+- **Help in the instructions:** they contain patterns for stairs, arches, houses, cars and mugs. Other shapes depend on the
+  model alone. A [round of 139 test runs](QA_REPORT.md) found and fixed more than 20 bugs.
 - **Next step:** turn named parts ("battlements", "railing") into measurable checks, so that code can prove them.

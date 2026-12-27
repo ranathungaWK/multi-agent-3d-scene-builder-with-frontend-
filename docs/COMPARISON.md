@@ -24,6 +24,9 @@ Average cost per prompt (all runs passed every check):
 | 5 rabbit, log | $0.0055 | $0.0037 | $0.0085 |
 | 6 gatehouse | $0.0201 | $0.0068 | $0.0104 |
 
+These runs were made before the [QA round](QA_REPORT.md) and were not repeated. Its stricter checks would change one of them:
+the mug of `prompt2_single_2` has a sealed hollow, so the single model would have 17 of 18. The conclusion stays the same.
+
 ## 100% does not mean the models look right
 
 The checks measure solids, sizes, contact and holes. They do not know what a battlement is. All nine gatehouses pass,
