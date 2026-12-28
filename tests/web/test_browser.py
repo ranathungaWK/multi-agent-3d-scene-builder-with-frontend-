@@ -216,7 +216,7 @@ def test_start_page_settings_and_comparison(page):
     page.fill("#search", "cube")
     expect(page.locator(".tile")).to_have_count(1)
     page.get_by_role("link", name="Comparison").click()
-    expect(page.locator("h1")).to_have_text("One model did as well as the team.")
+    expect(page.locator("h1")).to_have_text("Three ways to build a scene")
     expect(page.locator(".gate")).to_have_count(9)
     expect(page.locator("tbody tr")).to_have_count(6)
 

@@ -1,4 +1,4 @@
-/** The comparison page: was the team better than one model? The headline follows from the data. */
+/** The comparison page: was the team better than one model? */
 
 import { api } from "./api.js";
 import { h, icon } from "./dom.js";
@@ -10,8 +10,6 @@ export async function comparisonPage() {
   const team = setups.find((s) => s.setup === "full"), one = setups.find((s) => s.setup === "single");
   if (!team || !one) return { title: "Comparison", view: h("div", { className: "article" }, h("h1", {}, "No comparison yet."), h("p", { className: "lead" }, "Run it in the terminal: uv run python scripts/run_comparison.py")) };
 
-  const rate = (s) => s.correct / s.runs;
-  const headline = rate(one) === rate(team) ? "One model did as well as the team." : rate(one) > rate(team) ? "One model did better than the team." : "The team did better than one model.";
   const bars = (title, value, words) => {
     const most = Math.max(...setups.map(value)) || 1;
     return h("div", {}, h("h3", {}, title), setups.map((s) => h("div", { className: `bar ${s === team ? "first" : ""}` },
@@ -19,7 +17,7 @@ export async function comparisonPage() {
   };
   const prompts = Object.keys(team.prompts);
   return { title: "Comparison", view: h("div", { className: "article" },
-    h("h1", {}, headline),
+    h("h1", {}, "Three ways to build a scene"),
     h("p", { className: "lead" }, `${prompts.length} prompts, built ${setups.reduce((n, s) => n + s.runs, 0)} times in three setups with the same tools, checks and limits.`),
     h("section", { className: "bars" },
       bars("Runs that pass every check", (s) => s.correct, (v, s) => `${v} of ${s.runs}`),
