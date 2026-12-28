@@ -15,6 +15,8 @@ All models have open weights and are called through OpenRouter. The program refu
 
 No input images and no 3D models from others are used. Every image in this repository is drawn by the program itself.
 
+The design note uses the font Google Sans Flex (SIL OFL 1.1), copied to `docs/fonts/`.
+
 ## Programs
 
 | Tool | Used for | Licence |

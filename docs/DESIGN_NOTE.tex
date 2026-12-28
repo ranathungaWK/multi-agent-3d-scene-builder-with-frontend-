@@ -1,130 +1,123 @@
-% The two-page design note to submit. Build it with: cd docs && pdflatex DESIGN_NOTE.tex
+% The two-page design note to submit. Build it with XeLaTeX: cd docs && xelatex DESIGN_NOTE.tex
 \documentclass[10pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usepackage[scaled=0.92]{helvet}
-\renewcommand{\familydefault}{\sfdefault}
-\usepackage[top=14mm,bottom=14mm,left=17mm,right=17mm]{geometry}
-\usepackage{graphicx,booktabs,tabularx,xcolor,enumitem,titlesec,microtype,amsmath,needspace}
+\usepackage{fontspec}
+\setmainfont{GoogleSansFlex}[Path=fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold]
+\usepackage[top=15mm,bottom=14mm,left=18mm,right=18mm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,xcolor,enumitem,titlesec,needspace}
 \usepackage[hidelinks]{hyperref}
-\definecolor{ink}{HTML}{0F2A5C}
-\definecolor{accent}{HTML}{3B6FD4}
+\definecolor{body}{gray}{0.13}
+\definecolor{note}{gray}{0.38}
+\color{body}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
+\linespread{1.06}
 \pagestyle{empty}
-\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.6em}{}[{\color{accent}\titlerule[0.6pt]}]
-\titlespacing*{\section}{0pt}{9pt}{4pt}
-\setlist[itemize]{leftmargin=1.2em,itemsep=2pt,topsep=2pt,parsep=0pt}
+\titleformat{\section}{\fontsize{12.5}{15}\selectfont\bfseries\color{black}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+\setlist[itemize]{leftmargin=1.1em,itemsep=2.5pt,topsep=2pt,parsep=0pt}
 \renewcommand{\arraystretch}{1.12}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
-\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\point}[1]{\textbf{\color{black}#1}}
 
 \begin{document}
+\raggedright
 
-{\LARGE\bfseries\color{ink} Multi-agent 3D scene builder}\hfill{\color{gray}Design note}\\[2pt]
-Kalindu Ranathunga \hfill \href{https://github.com/ranathungaWK/multi-agent-3d-scene-builder-with-frontend-}{github.com/ranathungaWK/multi-agent-3d-scene-builder-with-frontend-}
+{\fontsize{19}{22}\selectfont\bfseries\color{black} Multi-Agent 3D Scene Builder}\\[4pt]
+{\color{note} Design Note \quad|\quad Kalindu Ranathunga\\[1pt]
+\href{https://github.com/ranathungaWK/multi-agent-3d-scene-builder-with-frontend-}{github.com/ranathungaWK/multi-agent-3d-scene-builder-with-frontend-}}
 
-The program turns a sentence into one printable \code{scene.stl}. The main idea: \textbf{AI models propose, plain code
-measures}. No model can approve its own work.
+\section{Agent Architecture}
 
-\section{The agents}
+A supervisor model reads the state of the run after every step, selects the next agent and records its reason. Agents
+propose plans, geometry and corrections. Deterministic code measures every result.
 
-{\centering\includegraphics[width=0.93\textwidth]{images/agents.pdf}\par}
+{\centering\includegraphics[width=0.80\textwidth]{images/agents.pdf}\par}
 
-{\small\color{gray} Blue: AI agent. White, red and green: plain code. The full architecture, with every component, is in
-\code{docs/ARCHITECTURE.md}.}
+{\small\color{note} Black: language or vision model. White and grey: deterministic code. Dashed: isolated sandbox.
+The complete component diagram is in docs/ARCHITECTURE.md.}
 
-The supervisor is a model. After every step it reads a summary of the run and returns the next agent with a reason. The
-order is not fixed. Code refuses only impossible choices, such as finishing while a check fails.
-
-\section{What they pass to each other}
+\section{Data Exchange}
 
 {\small
 \begin{tabularx}{\textwidth}{@{}l L L l@{}}
 \toprule
-\textbf{Agent} & \textbf{Receives} & \textbf{Returns} & \textbf{Model} \\
+\point{Agent} & \point{Input} & \point{Output} & \point{Model} \\
 \midrule
-Request reader & The user's text & Scene, question or unclear, in correct English & Qwen4 35B-A3B \\
-Supervisor & Summary: built, failed, possible now & Next agent, target and reason & Qwen4 35B-A3B \\
-Planner & Prompt, or an edit and what went wrong & Objects, sizes, relations & Qwen4 35B-A3B \\
-CAD modeller & One object and its last error & build123d code & Qwen3.8 27B \\
-Organic modeller & One animal or plant and its last error & List of simple shapes & Qwen3.8 27B \\
-Assembler & Measured sizes and relations & Rough positions & Qwen4 35B-A3B \\
-Visual critic & Prompt and images, never the plan & Visible faults, each with an action & Qwen3.8 27B \\
-Prompt auditor & Only the original prompt & List of what must exist & Qwen4 35B-A3B \\
+Request reader & User text & Request type and corrected text & Qwen4 35B-A3B \\
+Supervisor & State summary, possible actions & Next agent, target and reason & Qwen4 35B-A3B \\
+Planner & Prompt or edit, open problems & Objects, dimensions and relations & Qwen4 35B-A3B \\
+CAD modeller & Object specification and last error & build123d code & Qwen3.8 27B \\
+Organic modeller & Object specification and last error & List of blended primitives & Qwen3.8 27B \\
+Assembler & Measured sizes and relations & Position hints & Qwen4 35B-A3B \\
+Visual critic & Prompt and rendered images & Visual defects with an action & Qwen3.8 27B \\
+Prompt auditor & Original prompt only & Required items and dimensions & Qwen4 35B-A3B \\
 \bottomrule
 \end{tabularx}}
 
-Every message has a fixed form and is validated. The run is saved after every step, so a killed run continues where it
-stopped. Good objects are stored by their content, so only what failed is built again.
+\vspace{3pt}
+All messages follow a typed schema and are validated on receipt. State is saved to SQLite after each step, which allows
+an interrupted run to resume. Completed objects are stored by content hash, so only failed objects are rebuilt.
 
-\section{Model and tool choices}
+\needspace{8\baselineskip}
+\section{Model and Tool Selection}
 
 \begin{itemize}
-\item \textbf{Two main Qwen models.} The small one is cheap and makes the many short decisions. The 27B model writes better
-code and can see images. Qwen3.6 35B-A3B is the backup. Code blocks every model without open weights.
-\item \textbf{build123d} makes exact solids, \textbf{manifold3d} joins them into one closed body, and \textbf{embreex}
-draws the images without a graphics card.
-\item \textbf{A sandbox for AI-written code} (bubblewrap on Linux, Docker elsewhere): no network, no secrets, no other
-files. The program attacks it before use, and runs nothing if an attack works.
-\item \textbf{One program, not many services.} One command starts it, and all tests run offline.
-\item \textbf{Hard limits:} 40 steps, 300,000 tokens and \$0.06 per run. At a limit, the best scene so far is returned
-with a list of what still fails.
+\item \point{Language and vision models.} Qwen4 35B-A3B handles frequent, short decisions at low cost. Qwen3.8 27B handles
+code generation and image inspection. Qwen3.6 35B-A3B is the backup.
+\item \point{Geometry.} build123d produces dimensionally exact solids, and manifold3d joins them into one closed mesh.
+\item \point{Rendering.} embreex renders inspection images on the CPU, so no GPU is required.
+\item \point{Code isolation.} Generated code runs in bubblewrap or Docker without network access, secrets or access to other
+files. The isolation is tested before each run.
+\item \point{Conflict resolution.} Code compares the possible corrections and applies the smallest one. For prompt 7, the ball
+is reduced by 25.2\%, because the alternative enlarges the box by 31.5\%.
+\item \point{Run limits.} Each run is limited to 40 steps, 300,000 tokens and \$0.06. At a limit, the system returns the best
+scene available and lists the unresolved checks.
 \end{itemize}
 
-\textbf{Impossible requests are solved by code}, which compares the possible changes and takes the smallest. In prompt 7,
-a 50 mm ball cannot fit inside a 40 mm box. Shrinking the ball changes less than growing the box, so the ball shrinks,
-and the report says so:
-\[
-\text{ball: } -25.2\,\% \qquad\text{against}\qquad \text{box: } +31.5\,\%
-\]
-
 \needspace{6\baselineskip}
-\section{One design I dropped}
+\section{Alternative Considered}
 
-\textbf{Image-to-3D for animals (TripoSR).} It looks more realistic, but it needs a graphics card, its meshes often have
-holes, and their size is not reliable. Animals are now blended from simple shapes. They are always closed and have the
-right size, but look like toys.
+\point{Image-to-3D generation (TripoSR).} This approach offers more realistic organic shapes. It was rejected because it
+requires a GPU and often produces open meshes without reliable dimensions. Organic objects are instead blended from
+simple primitives, which gives closed meshes of a defined size.
 
-\needspace{10\baselineskip}
-\section{Results}
+\needspace{12\baselineskip}
+\section{Evaluation}
 
-{\centering\includegraphics[width=\textwidth]{images/examples.png}\par}
-{\small\color{gray} Four scenes made by the full system: prompts 2, 4, 5 and 6.}
+All eight prompts and all four injected faults pass every check. Prompts 1 to 6 were also run three times in each of
+three configurations.
 
-All eight prompts and all four injected faults pass every check. I also ran prompts 1 to 6 three times in three setups:
+{\centering\includegraphics[width=0.94\textwidth]{images/examples.png}\par}
+{\small\color{note} Output of the full system for prompts 2, 4, 5 and 6.}
 
-\begin{center}\small
+\vspace{3pt}
+{\centering\small
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-\textbf{Setup} & \textbf{Passed all checks} & \textbf{Looks right} & \textbf{Cost per run} & \textbf{Time per run} \\
+\point{Configuration} & \point{All checks passed} & \point{Visually correct} & \point{Cost per run} & \point{Time per run} \\
 \midrule
 Full system & 18 of 18 & 18 of 18 & \$0.0044 & 32 s \\
-Without the vision model & 18 of 18 & 16 of 18 & \$0.0039 & 33 s \\
-One model, no supervisor & 18 of 18 & 17 of 18 & \$0.0098 & 31 s \\
+Without vision model & 18 of 18 & 16 of 18 & \$0.0039 & 33 s \\
+Single model, no supervisor & 18 of 18 & 17 of 18 & \$0.0098 & 31 s \\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{tabular}\par}
 
-\textbf{Were the extra agents worth their cost? For quality no, for cost yes.} The team is about 55\,\% cheaper, because
-each agent reads only its own instructions, while a single model reads all of them in every call. The checks written in
-code did more for quality than the number of agents.
+\vspace{4pt}
+\point{Value of the additional agents.} The agents did not improve quality, but reduced the cost per run by about 55\%. Each
+agent receives only its own instructions, whereas a single model processes all of them in every call.
 
 \needspace{6\baselineskip}
-\section{What still fails}
+\section{Limitations and Future Work}
 
 \begin{itemize}
-\item \textbf{Passing is not the same as looking right.} Three of the 54 scenes above pass every check but are wrong: a
-loose second handrail, a rabbit that looks like a cat, and a log drilled through its side.
-\item \textbf{The visual critic is not reliable.} It misses faults and sometimes reports faults that do not exist. In the
-18 full runs above it reported none, so it did not improve them.
-\item \textbf{Animals are simple.} Those close to the examples in the instructions look best.
-\item \textbf{Unusual objects depend on the model alone.} The instructions have patterns for stairs, arches, houses, cars
-and mugs, but not for everything.
+\item \point{Visual accuracy.} Three of the 54 evaluation scenes passed all checks but contained visible errors: an extra
+handrail, a rabbit resembling a cat, and a log hollowed in the wrong direction.
+\item \point{Visual critic.} Defect detection is inconsistent. The critic reported no defects in the 18 full-system runs and
+therefore did not affect their results.
+\item \point{Organic detail.} Animals and plants are simplified. Results are best for shapes similar to the examples in the
+instructions.
+\item \point{Object coverage.} Uncommon objects have no design guidance in the instructions and depend on the model alone.
+\item \point{Future work.} Named features, such as battlements and railings, will be converted into measurable checks.
 \end{itemize}
-
-\textbf{Next step:} turn named parts such as ``battlements'' or ``railing'' into measurable checks, so that code can prove
-they exist.
 
 \end{document}
