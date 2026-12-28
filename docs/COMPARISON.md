@@ -1,7 +1,4 @@
-# Were the extra agents worth it?
-
-**Yes for cost, no for quality.** All three setups passed every check, but the team cost less than half as much as one
-model.
+# Comparison
 
 ## What we did
 
