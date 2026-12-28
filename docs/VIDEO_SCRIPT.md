@@ -15,7 +15,7 @@ beforehand. Never show the API key.
 | 3:10 | `runs/prompt_7_ball_in_box/report.html`, contradictions and the cut-open image | "A 50 millimetre ball cannot fit in a 40 millimetre box. The program explains it, compares two solutions and builds the closest one." |
 | 3:35 | `docs/SECURITY.md`, then `uv run scene-builder check-sandbox` | "Code written by a model runs in a box without network, files or secrets. The box is attacked before every run. If it is not safe, nothing runs." |
 | 4:05 | `docs/COMPARISON.md` | "I compared the team with one model that has the same tools. Quality was the same: both passed 18 of 18. The team cost less than half, because each agent reads only its own instructions. The checks also have a limit: 3 of 54 scenes pass but look wrong." |
-| 4:40 | `docs/DESIGN_NOTE.md`, last section | "This is what still fails, and what I would do next." |
+| 4:40 | `docs/DESIGN_NOTE.pdf`, last section | "This is what still fails, and what I would do next." |
 
 **With the web app:** start `uv run scene-builder-web` before you record. Type the prompt of 0:25 on the start page, and use
 the scene page in place of the report files: **Steps** for the faults, **Look inside** for prompt 7. The comparison is only in the document.

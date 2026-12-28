@@ -1,0 +1,35 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial, Liberation Sans, DejaVu Sans, sans-serif","fontSize":"16px","edgeLabelBackground":"#ffffff","lineColor":"#4a4f57"},"flowchart":{"wrappingWidth":170,"nodeSpacing":16,"rankSpacing":40,"padding":9}}}%%
+flowchart TB
+    prompt(["User prompt"]) --> reader["<b>Request reader</b>"]
+    reader -->|clear request| sup["<b>Supervisor</b><br/>who works next, and why?"]
+    sup --> plan["<b>Planner</b>"]
+    sup --> cad["<b>CAD modeller</b>"]
+    sup --> org["<b>Organic modeller</b>"]
+    sup --> asm["<b>Assembler</b>"]
+    sup --> crit["<b>Visual critic</b>"]
+    sup --> aud["<b>Prompt auditor</b>"]
+    plan -->|"objects,<br/>sizes"| conf["Conflict finder"]
+    cad -->|"build123d<br/>code"| box["Sandbox"]
+    org -->|"list of<br/>shapes"| mesh["Organic mesher"]
+    asm -->|"rough<br/>positions"| place["Placement"]
+    crit -->|"visible<br/>faults"| state
+    aud -->|"what must<br/>exist"| cover["Prompt comparison"]
+    conf --> state
+    box --> checks["<b>Checks</b><br/>measured by code"]
+    mesh --> checks
+    place --> checks
+    cover --> state[("<b>Run state</b><br/>saved after every step")]
+    checks -->|"pass or fail, with numbers"| state
+    state -->|"summary: built, failed, possible"| sup
+    classDef ai fill:#dfeaff,stroke:#3b6fd4,color:#0f2a5c
+    classDef code fill:#ffffff,stroke:#8a8f98,color:#1d1d1f
+    classDef safe fill:#ffe1e1,stroke:#c94a4a,color:#4d1111
+    classDef good fill:#dcf5e3,stroke:#2f9e55,color:#0c3b1c
+    classDef file fill:#f1ecff,stroke:#7a5cc9,color:#2b1a5c
+    classDef person fill:#1d1d1f,stroke:#1d1d1f,color:#ffffff
+    class prompt person
+    class reader,sup,plan,cad,org,asm,crit,aud ai
+    class conf,mesh,place,cover code
+    class box safe
+    class checks good
+    class state file

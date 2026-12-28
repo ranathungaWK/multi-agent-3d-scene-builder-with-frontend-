@@ -166,7 +166,7 @@ multi-agent-3d-scene-builder/
 │
 ├── docs/
 │   ├── PLAN.md                   This plan
-│   ├── DESIGN_NOTE.md / .pdf     The two-page note to submit
+│   ├── DESIGN_NOTE.tex / .pdf    The two-page note to submit
 │   ├── SECURITY.md               Threats, protections, remaining risks
 │   ├── COMPARISON.md             Results table and our conclusion
 │   └── VIDEO_SCRIPT.md           What to show in the five-minute video

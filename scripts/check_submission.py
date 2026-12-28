@@ -13,7 +13,8 @@ import yaml
 from scene_builder.checks.round_trip import check_round_trip
 
 RUN_FILES = ("scene.stl", "checks.json", "trace.jsonl", "report.md", "report.html")
-FILES = ("README.md", "LICENCES.md", "docs/DESIGN_NOTE.md", "docs/COMPARISON.md", "scripts/run_comparison.py",
+FILES = ("README.md", "LICENCES.md", "docs/DESIGN_NOTE.pdf", "docs/ARCHITECTURE.md", "docs/COMPARISON.md",
+         "scripts/run_comparison.py",
          "comparison/results_table.md", "comparison/raw_results.csv")  # fmt: skip
 
 
