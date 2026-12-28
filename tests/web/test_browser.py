@@ -13,7 +13,7 @@ from test_server import PROMPT, app_for
 
 ROOM = "a sofa, a lamp and a bookshelf with four shelves"
 # Finds buttons or links in one row that touch each other.
-TOUCHING = """() => ['header > *', 'nav > *', '.composer .row > *', '.tools > *:not([hidden])'].filter((group) => {
+TOUCHING = """() => ['header > *', 'nav > *', '.row > *', '.tools > *:not([hidden])'].filter((group) => {
   const boxes = [...document.querySelectorAll(group)].map((e) => e.getBoundingClientRect()).filter((b) => b.width);
   return boxes.some((b, i) => i && b.top < boxes[i - 1].bottom && b.left - boxes[i - 1].right < 3);
 })"""
@@ -197,6 +197,7 @@ def test_what_fails_is_shown(page):
 
 def test_start_page_settings_and_comparison(page):
     expect(page.locator(".start")).to_contain_text("Add your OpenRouter key")
+    page.get_by_role("button", name="Try an example").click()
     page.locator("#examples button").nth(7).click()
     expect(page.locator(".notice", has_text="This changes")).to_contain_text("prompt_4_living_room")
     page.get_by_role("button", name="Build a new scene instead").click()
@@ -209,6 +210,7 @@ def test_start_page_settings_and_comparison(page):
     page.get_by_role("link", name="Scenes").click()
     expect(page.locator(".frame img")).to_have_attribute("src", re.compile("^blob:"))
     expect(page.locator(".show canvas.on")).to_be_visible()
+    expect(page.locator(".caption")).to_contain_text("Open the finished scene")
     page.fill("#search", "zebra")
     expect(page.locator(".grid")).to_contain_text("No scene matches")
     page.fill("#search", "cube")

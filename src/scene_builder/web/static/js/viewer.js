@@ -41,7 +41,7 @@ export class Viewer {
     this.floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: 0.17 }));
     this.floor.receiveShadow = true;
     this.scene.add(this.world, this.floor, this.sun, this.sun.target);
-    this.ruler = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x0a84ff, depthTest: false, transparent: true }));
+    this.ruler = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xf0643c, depthTest: false, transparent: true }));
     this.ruler.renderOrder = 9;
     this.ruler.visible = false;
     this.scene.add(this.ruler);

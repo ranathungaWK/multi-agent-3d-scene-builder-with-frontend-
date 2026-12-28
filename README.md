@@ -61,7 +61,7 @@ If no sandbox works, the program stops. It never runs AI-written code without on
 |---|---|
 | Build a scene | Write it on the start page and press Enter |
 | Choose the team, limits, a name or an injected fault | **Options** under the text |
-| Use one of the eight test prompts | The buttons under the text field. The model beside it shows the finished result |
+| Use one of the eight test prompts | **Try an example**. The model beside it shows the finished result, and the dots on the right show other scenes |
 | Follow the agents | The scene page updates by itself: who works, why, and each object as soon as it is built |
 | Stop, and continue later | **Stop**, then **Resume**. Finished steps are not repeated |
 | Look at the result | Turn it, click an object to see its measured size, look inside with a cut, hide objects, or show the final joined file |

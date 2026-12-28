@@ -2,6 +2,7 @@
 
 import { api } from "./api.js";
 import { fill, h, icon, tell } from "./dom.js";
+import { drawGrain } from "./grain.js";
 import { openSettings } from "./settings.js";
 import { partsOf, photograph } from "./studio.js";
 import { Viewer } from "./viewer.js";
@@ -27,12 +28,12 @@ export async function homePage() {
     field("Scene name", name, "Small letters, digits, _ and -"),
     field("Break it on purpose", fault, "Shows how a fault is found and repaired."));
   const made = (e) => runs.find((r) => r.status === "passed" && !r.fault && (r.edit || r.prompt) === e.text);
-  const list = h("div", { className: "examples", id: "examples", role: "group", ariaLabel: "Examples" }, examples.map((e) => {
+  const list = h("div", { className: "examples", id: "examples", role: "group", ariaLabel: "Examples", hidden: true }, examples.map((e) => {
     const known = made(e);
     const words = e.edit_of ? "Change the living room" : known ? title(known) : short(e.text);
     return h("button", { type: "button", title: e.text, onclick: () => use(e) }, words);
   }));
-  const toggle = (label, target) => h("button", { type: "button", className: "text-button", ariaExpanded: "false", "aria-controls": target.id, onclick: (e) => open(e.target, target) }, label);
+  const toggle = (label, target) => h("button", { type: "button", className: label === "Options" ? "chip" : "text-button", ariaExpanded: "false", "aria-controls": target.id, onclick: (e) => open(e.target, target) }, label);
   const editing = h("p", { className: "notice", hidden: true });
 
   function open(button, target, on = target.hidden) {
@@ -69,16 +70,23 @@ export async function homePage() {
   }
 
   const optionButton = toggle("Options", options);
-  const form = h("form", { className: "composer", onsubmit: send }, text, h("div", { className: "row" }, optionButton, build), options);
+  const form = h("form", { className: "request", onsubmit: send },
+    h("div", { className: "composer" }, text, h("div", { className: "row" }, optionButton), options),
+    h("div", { className: "row" }, build, toggle("Try an example", list)));
   text.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
 
   // The model beside the text: the newest finished scene, or the one that belongs to the chosen example.
   const canvas = h("canvas", { tabIndex: 0, ariaLabel: "A finished scene in 3D. Drag or use the arrow keys to turn it." });
-  const caption = h("a", { className: "caption" });
-  const show = h("section", { className: "show", ariaLabel: "A finished scene" }, canvas, caption);
+  const caption = h("a", { className: "caption", hidden: true });
+  const picks = runs.filter((r) => r.status === "passed" && !r.fault).slice(0, 5);
+  const two = (n) => String(n).padStart(2, "0");
+  const dots = h("div", { className: "dots", role: "group", ariaLabel: "Finished scenes", hidden: picks.length < 2 }, h("span", { ariaHidden: "true" }, "01"),
+    picks.map((r) => h("button", { type: "button", ariaLabel: `Show ${title(r)}`, title: title(r), onclick: () => present(r) })), h("span", { ariaHidden: "true" }, two(picks.length)));
+  const show = h("section", { className: "show", ariaLabel: "A finished scene" }, h("p", { className: "ghost", ariaHidden: "true" }, "scene", h("br"), "builder"), canvas, dots);
   async function present(run) {
     if (!viewer || shown === run.name) return;
     shown = run.name;
+    dots.querySelectorAll("button").forEach((b, i) => { b.ariaPressed = String(picks[i] === run); });
     try {
       const parts = partsOf(await api.run(run.name));
       if (shown !== run.name || !viewer) return;
@@ -87,7 +95,11 @@ export async function homePage() {
       viewer.turn();
       canvas.classList.add("on");
       caption.href = `#/scenes/${run.name}`;
-      fill(caption, "Open ", h("b", {}, title(run)));
+      caption.hidden = false;
+      const small = h("img", { alt: "", hidden: true });
+      fill(caption, h("span", { className: "thumb" }, small), h("span", {}, h("b", {}, title(run)), h("br"), "Open the finished scene"));
+      const src = await photograph(run, () => small.isConnected);
+      if (src) { small.src = src; small.hidden = false; }
     } catch { /* The page works without this model. */ }
   }
 
@@ -105,13 +117,17 @@ export async function homePage() {
   };
   draw();
 
+  const grain = h("canvas", { className: "grain", ariaHidden: "true" });
   const view = h("div", {},
-    h("div", { className: "opening" },
-      h("section", { className: "start" }, h("h1", {}, "Describe it. Then hold it."),
-        h("p", { className: "lead" }, "Write what you want in plain words. You get one solid 3D model, measured and ready to print."),
-        form, editing, list,
-        !status.key && h("p", { className: "notice" }, "Add your OpenRouter key before you build. ", h("button", { type: "button", className: "text-button", onclick: () => openSettings().catch((e) => tell(e.message)) }, "Show me how"))),
-      show),
+    h("div", { className: "opening" }, grain,
+      h("section", { className: "start" },
+        h("p", { className: "eyebrow" }, "[Plain words in, solid object out]"),
+        h("h1", {}, "Describe it once,", h("br"), "hold it in your hand"),
+        form, list, editing,
+        !status.key && h("p", { className: "notice" }, "Add your OpenRouter key before you build. ", h("button", { type: "button", className: "text-button", onclick: () => openSettings().catch((e) => tell(e.message)) }, "Show me how")),
+        caption),
+      show,
+      h("button", { type: "button", className: "more", onclick: () => view.querySelector(".library").scrollIntoView() }, icon("play"), "Scroll to your scenes")),
     h("section", { className: "library" },
       h("div", { className: "library-head" }, h("h2", {}, "Your scenes"), h("input", { className: "search", id: "search", type: "search", placeholder: "Search", ariaLabel: "Search scenes", oninput: (e) => draw(e.target.value) })),
       grid));
@@ -123,10 +139,11 @@ export async function homePage() {
   return {
     view, place: "home",
     ready() {
-      const best = runs.find((r) => r.status === "passed" && !r.fault);
+      drawGrain(grain);
+      const best = picks[0];
       show.hidden = !best;
       if (!best) return;
-      try { viewer = new Viewer(canvas, { covered: 50, turns: true }); } catch { show.hidden = true; return; }
+      try { viewer = new Viewer(canvas, { turns: true }); } catch { show.hidden = true; return; }
       present(best);
     },
     leave() { clearInterval(timer); seen.disconnect(); viewer?.close(); viewer = null; },

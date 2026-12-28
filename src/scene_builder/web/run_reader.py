@@ -23,10 +23,10 @@ DOWNLOADS = re.compile(
     r"|images/[a-z0-9_]{1,120}\.png)$"
 )
 
-# The same order of hues as in the pictures the vision model saw (grey, orange, blue, ...), but softer.
+# Graphite, white and greys, with a few warm accents. Only for the pages: the vision model sees stronger colours.
 COLOURS = (
-    "#d9dbe1", "#f2a154", "#5b8def", "#5fb878", "#e8695f", "#a07be0", "#f0cb4b", "#3fb5b0", "#ee8fb5", "#b08763",
-    "#a9cf55", "#4f62a8",
+    "#3a3a3e", "#f1f1ef", "#ee6a45", "#a7a8ae", "#d9b04c", "#6d7787", "#cdbfa9", "#9b4b35", "#c9ced6", "#7f7a55",
+    "#e7a58c", "#56606e",
 )  # fmt: skip
 HASH = re.compile(r"^[0-9a-f]{64}$")
 
