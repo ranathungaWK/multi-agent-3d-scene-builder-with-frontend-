@@ -10,18 +10,18 @@
   "stop_reason": "all checks passed",
   "still_failing": [],
   "visual_remarks": [],
-  "steps": 9,
-  "revision_rounds": 2,
-  "model_calls": 9,
-  "tokens": 69230,
-  "cost_usd": 0.007969,
-  "seconds": 37.0,
+  "steps": 10,
+  "revision_rounds": 3,
+  "model_calls": 11,
+  "tokens": 105210,
+  "cost_usd": 0.010669,
+  "seconds": 30.7,
   "checks": [
     {
       "check": "closed_mesh",
       "applied_to": "scene",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=115702.6 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=146736.7 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
@@ -149,7 +149,7 @@
       "check": "spacing",
       "applied_to": "sofa and coffee_table",
       "passed": true,
-      "measured": "18.00 mm apart",
+      "measured": "4.00 mm apart",
       "limit": "not touching",
       "advice": "Move sofa and coffee_table apart."
     },
@@ -157,7 +157,7 @@
       "check": "spacing",
       "applied_to": "sofa and floor_lamp",
       "passed": true,
-      "measured": "46.85 mm apart",
+      "measured": "2.18 mm apart",
       "limit": "not touching",
       "advice": "Move sofa and floor_lamp apart."
     },
@@ -165,7 +165,7 @@
       "check": "spacing",
       "applied_to": "sofa and bookshelf",
       "passed": true,
-      "measured": "12.50 mm apart",
+      "measured": "2.00 mm apart",
       "limit": "not touching",
       "advice": "Move sofa and bookshelf apart."
     },
@@ -173,7 +173,7 @@
       "check": "spacing",
       "applied_to": "coffee_table and floor_lamp",
       "passed": true,
-      "measured": "21.37 mm apart",
+      "measured": "16.61 mm apart",
       "limit": "not touching",
       "advice": "Move coffee_table and floor_lamp apart."
     },
@@ -181,7 +181,7 @@
       "check": "spacing",
       "applied_to": "coffee_table and bookshelf",
       "passed": true,
-      "measured": "30.10 mm apart",
+      "measured": "15.62 mm apart",
       "limit": "not touching",
       "advice": "Move coffee_table and bookshelf apart."
     },
@@ -189,7 +189,7 @@
       "check": "spacing",
       "applied_to": "floor_lamp and bookshelf",
       "passed": true,
-      "measured": "42.20 mm apart",
+      "measured": "64.18 mm apart",
       "limit": "not touching",
       "advice": "Move floor_lamp and bookshelf apart."
     },
@@ -213,7 +213,7 @@
       "check": "printable",
       "applied_to": "scene",
       "passed": true,
-      "measured": "150.0 x 120.0 x 58.9 mm",
+      "measured": "150.0 x 120.0 x 65.9 mm",
       "limit": "200 x 200 x 200 mm",
       "advice": "Make the scene smaller."
     },
@@ -221,7 +221,7 @@
       "check": "closed_mesh",
       "applied_to": "sofa",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=25700.0 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=20016.0 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
@@ -237,7 +237,7 @@
       "check": "planned_size",
       "applied_to": "sofa",
       "passed": true,
-      "measured": "60.0 x 30.0 x 25.0 mm",
+      "measured": "60.0 x 29.0 x 29.0 mm",
       "limit": "60 x 30 x 25 mm, within 35%",
       "advice": "Keep the outer size close to the planned size."
     },
@@ -245,7 +245,7 @@
       "check": "printable",
       "applied_to": "sofa",
       "passed": true,
-      "measured": "thinnest wall 5.00 mm",
+      "measured": "thinnest wall 4.00 mm",
       "limit": "at least 1.2 mm",
       "advice": "Make every wall, rod, leg and panel at least 1.5 mm thick."
     },
@@ -253,7 +253,7 @@
       "check": "closed_mesh",
       "applied_to": "coffee_table",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=2360.0 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=3576.0 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
@@ -277,47 +277,47 @@
       "check": "printable",
       "applied_to": "coffee_table",
       "passed": true,
-      "measured": "thinnest wall 2.00 mm",
-      "limit": "at least 1.2 mm",
-      "advice": "Make every wall, rod, leg and panel at least 1.5 mm thick."
-    },
-    {
-      "check": "closed_mesh",
-      "applied_to": "floor_lamp",
-      "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=3181.0 mm3",
-      "limit": "watertight, consistent faces, volume above 0",
-      "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
-    },
-    {
-      "check": "one_piece",
-      "applied_to": "floor_lamp",
-      "passed": true,
-      "measured": "1 solid bodies (1 separate surfaces)",
-      "limit": "exactly 1 solid body",
-      "advice": "Place the objects so that each one rests on its support."
-    },
-    {
-      "check": "planned_size",
-      "applied_to": "floor_lamp",
-      "passed": true,
-      "measured": "20.0 x 20.0 x 55.0 mm",
-      "limit": "20 x 20 x 55 mm, within 35%",
-      "advice": "Keep the outer size close to the planned size."
-    },
-    {
-      "check": "printable",
-      "applied_to": "floor_lamp",
-      "passed": true,
       "measured": "thinnest wall 3.00 mm",
       "limit": "at least 1.2 mm",
       "advice": "Make every wall, rod, leg and panel at least 1.5 mm thick."
     },
     {
       "check": "closed_mesh",
+      "applied_to": "floor_lamp",
+      "passed": true,
+      "measured": "watertight=True, consistent faces=True, volume=4216.4 mm3",
+      "limit": "watertight, consistent faces, volume above 0",
+      "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
+    },
+    {
+      "check": "one_piece",
+      "applied_to": "floor_lamp",
+      "passed": true,
+      "measured": "1 solid bodies (1 separate surfaces)",
+      "limit": "exactly 1 solid body",
+      "advice": "Place the objects so that each one rests on its support."
+    },
+    {
+      "check": "planned_size",
+      "applied_to": "floor_lamp",
+      "passed": true,
+      "measured": "20.0 x 20.0 x 60.0 mm",
+      "limit": "20 x 20 x 60 mm, within 35%",
+      "advice": "Keep the outer size close to the planned size."
+    },
+    {
+      "check": "printable",
+      "applied_to": "floor_lamp",
+      "passed": true,
+      "measured": "thinnest wall 4.00 mm",
+      "limit": "at least 1.2 mm",
+      "advice": "Make every wall, rod, leg and panel at least 1.5 mm thick."
+    },
+    {
+      "check": "closed_mesh",
       "applied_to": "bookshelf",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=12744.0 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=11025.0 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
@@ -333,8 +333,8 @@
       "check": "planned_size",
       "applied_to": "bookshelf",
       "passed": true,
-      "measured": "46.0 x 15.0 x 52.0 mm",
-      "limit": "45 x 15 x 50 mm, within 35%",
+      "measured": "35.0 x 15.0 x 50.0 mm",
+      "limit": "35 x 15 x 50 mm, within 35%",
       "advice": "Keep the outer size close to the planned size."
     },
     {
@@ -349,7 +349,7 @@
       "check": "printable",
       "applied_to": "bookshelf",
       "passed": true,
-      "measured": "thinnest wall 2.00 mm",
+      "measured": "thinnest wall 3.00 mm",
       "limit": "at least 1.2 mm",
       "advice": "Make every wall, rod, leg and panel at least 1.5 mm thick."
     },
@@ -357,17 +357,17 @@
       "check": "round_trip",
       "applied_to": "scene.stl",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=115702.6 mm3; 1 solid bodies (1 separate surfaces)",
+      "measured": "watertight=True, consistent faces=True, volume=146736.7 mm3; 1 solid bodies (1 separate surfaces)",
       "limit": "loads, closed, one solid body",
       "advice": "Assemble the scene again."
     }
   ],
   "object_sha256": {
-    "base": "4e885ce7df5ad5feb0bf115c7ff60f38a570b6ed8f594bc8ead9aee01ac133f3",
-    "sofa": "29aa8aeec99f2130d642258b332afca431cee1a57a013607a6dfb6d955805a70",
-    "coffee_table": "d16e7f69c78ab3d6e0aef69d091594fa367d1dffbecdfdd5c233decf30027487",
-    "floor_lamp": "7880795125b84ad56a0ea22dfaf54392a8a5a0351f7fd61f813275ac828c23f4",
-    "bookshelf": "651223d5801e6ecb7e3f1a957d4e30a74e12af7ea74e4c398135a6a24decff2f"
+    "base": "a0aa6fc707e087c1131f2ff43dc90fc240421e9515b918a8689bbb30ee53e844",
+    "sofa": "017af156d94f23c6d4510ec3c509b3bc8db2f57353fb50eaec1e9d9af5233cae",
+    "coffee_table": "db5e4746d10eb5fa7a44374ef176aa804bd79323468d62844ce9101178423cbe",
+    "floor_lamp": "47a7e1e4178e65a627095f1da18855fd65c7cda95020ef8982b9485045b47ad0",
+    "bookshelf": "2f8acff52a8bf756528ad37b993fea231c4e7306565b37f451ca436ad9b8af7f"
   },
   "unchanged_since_edited_run": null
 }

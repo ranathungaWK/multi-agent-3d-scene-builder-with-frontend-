@@ -10,9 +10,9 @@
       "name": "sofa",
       "group": "sofa",
       "method": "cad",
-      "description": "A three-seat sofa with a rectangular seat cushion section, a tall back panel rising behind the seat, and two armrests on either side. The seat is about half the total height, the back rises above it, and the armrests are slightly taller than the seat but shorter than the back.",
+      "description": "A three-seat sofa with a rectangular seat cushion, a tall backrest rising from the rear edge, and two armrests on either side. The seat is raised on four short block legs. The backrest is about 25 mm tall above the seat, and the armrests are roughly as tall as the backrest.",
       "size_mm": {
-        "x": 60.0,
+        "x": 55.0,
         "y": 25.0,
         "z": 30.0
       },
@@ -20,13 +20,14 @@
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "coffee_table",
       "group": "coffee_table",
       "method": "cad",
-      "description": "A rectangular coffee table with a flat top surface supported by four straight legs at the corners. The tabletop is thin relative to the overall height, and the legs are simple rectangular posts.",
+      "description": "A rectangular coffee table with a flat tabletop slab and four straight legs, one at each corner. The tabletop is about 3 mm thick. The legs are square-section, roughly 4 mm across.",
       "size_mm": {
         "x": 35.0,
         "y": 20.0,
@@ -36,29 +37,31 @@
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "floor_lamp",
       "group": "floor_lamp",
       "method": "cad",
-      "description": "A floor lamp consisting of a small round base, a tall thin vertical pole rising from the centre of the base, and a conical or cylindrical lampshade at the top that is wider than the pole. The shade sits flush on top of the pole.",
+      "description": "A tall floor lamp with a round base disc, a thin vertical pole rising from the centre, and a conical lampshade at the top. The shade is wider than the pole and flares outward. The base is about 12 mm in diameter.",
       "size_mm": {
-        "x": 12.0,
-        "y": 12.0,
+        "x": 15.0,
+        "y": 15.0,
         "z": 55.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "bookshelf",
       "group": "bookshelf",
       "method": "cad",
-      "description": "A tall narrow bookshelf with two vertical side panels, a top panel, a bottom panel, and a back panel. Four evenly spaced horizontal shelf boards divide the interior into five compartments. All walls and shelves are at least 2 mm thick.",
+      "description": "A tall, narrow bookshelf with two vertical side panels, a top panel, a bottom panel, and a back panel. Four horizontal shelf boards divide the interior into five compartments. The shelves are evenly spaced. Each shelf board is about 3 mm thick.",
       "size_mm": {
         "x": 30.0,
         "y": 12.0,
@@ -69,7 +72,7 @@
         {
           "kind": "shelves",
           "count": 4,
-          "axis": "z",
+          "axis": "y",
           "diameter": null,
           "width": null,
           "depth": null,
@@ -79,7 +82,8 @@
       ],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [
@@ -115,10 +119,11 @@
     }
   ],
   "assumptions": [
-    "Sofa size chosen as 60 \u00d7 25 \u00d7 30 mm (wide, shallow depth, moderate height).",
-    "Coffee table size chosen as 35 \u00d7 20 \u00d7 18 mm.",
-    "Floor lamp size chosen as 12 \u00d7 12 \u00d7 55 mm (narrow footprint, tall).",
-    "Bookshelf size chosen as 30 \u00d7 12 \u00d7 50 mm (tall and narrow)."
+    "Sofa size chosen as 55 x 25 x 30 mm to fit proportionally on the base.",
+    "Coffee table size chosen as 35 x 20 x 18 mm.",
+    "Floor lamp size chosen as 15 x 15 x 55 mm (tall and slender).",
+    "Bookshelf size chosen as 30 x 12 x 50 mm.",
+    "Base thickness assumed 4 mm since not specified."
   ],
   "conflicts": [],
   "edit_numbers": []

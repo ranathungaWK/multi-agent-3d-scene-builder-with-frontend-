@@ -12,10 +12,10 @@
   "visual_remarks": [],
   "steps": 6,
   "revision_rounds": 0,
-  "model_calls": 11,
-  "tokens": 9929,
-  "cost_usd": 0.001051,
-  "seconds": 15.5,
+  "model_calls": 13,
+  "tokens": 18419,
+  "cost_usd": 0.002486,
+  "seconds": 26.3,
   "checks": [
     {
       "check": "closed_mesh",
@@ -43,7 +43,7 @@
     },
     {
       "check": "closed_mesh",
-      "applied_to": "straight_staircase",
+      "applied_to": "staircase",
       "passed": true,
       "measured": "watertight=True, consistent faces=True, volume=67467.4 mm3",
       "limit": "watertight, consistent faces, volume above 0",
@@ -51,7 +51,7 @@
     },
     {
       "check": "one_piece",
-      "applied_to": "straight_staircase",
+      "applied_to": "staircase",
       "passed": true,
       "measured": "1 solid bodies (1 separate surfaces)",
       "limit": "exactly 1 solid body",
@@ -59,7 +59,7 @@
     },
     {
       "check": "count",
-      "applied_to": "straight_staircase",
+      "applied_to": "staircase",
       "passed": true,
       "measured": "10 steps",
       "limit": "10 steps",
@@ -67,7 +67,7 @@
     },
     {
       "check": "size",
-      "applied_to": "straight_staircase",
+      "applied_to": "staircase",
       "passed": true,
       "measured": "step height 5.00 mm",
       "limit": "5 mm, within 0.50 mm",
@@ -75,7 +75,7 @@
     },
     {
       "check": "size",
-      "applied_to": "straight_staircase",
+      "applied_to": "staircase",
       "passed": true,
       "measured": "step depth 8.00 mm",
       "limit": "8 mm, within 0.50 mm",
@@ -83,7 +83,7 @@
     },
     {
       "check": "size",
-      "applied_to": "straight_staircase",
+      "applied_to": "staircase",
       "passed": true,
       "measured": "step width 29.90 mm",
       "limit": "30 mm, within 0.50 mm",
@@ -91,7 +91,7 @@
     },
     {
       "check": "planned_size",
-      "applied_to": "straight_staircase",
+      "applied_to": "staircase",
       "passed": true,
       "measured": "31.9 x 80.6 x 66.5 mm",
       "limit": "31.9 x 80 x 65 mm, within 35%",
@@ -99,7 +99,7 @@
     },
     {
       "check": "position",
-      "applied_to": "straight_staircase",
+      "applied_to": "staircase",
       "passed": true,
       "measured": "handrail: left",
       "limit": "handrail on the left",
@@ -107,7 +107,7 @@
     },
     {
       "check": "printable",
-      "applied_to": "straight_staircase",
+      "applied_to": "staircase",
       "passed": true,
       "measured": "thinnest wall 2.00 mm",
       "limit": "at least 1.2 mm",
@@ -123,7 +123,7 @@
     }
   ],
   "object_sha256": {
-    "straight_staircase": "ced0a14bac55002ceea5ce1c6443e2048a2667a89ab333158059e223a5c715ac"
+    "staircase": "ced0a14bac55002ceea5ce1c6443e2048a2667a89ab333158059e223a5c715ac"
   },
   "unchanged_since_edited_run": null
 }

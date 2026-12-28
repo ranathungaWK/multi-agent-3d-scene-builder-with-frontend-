@@ -1,7 +1,7 @@
 {
   "base": {
-    "width": 120.0,
-    "depth": 120.0,
+    "width": 140.0,
+    "depth": 100.0,
     "thickness": 6.0,
     "stated": false
   },
@@ -10,35 +10,36 @@
       "name": "rabbit",
       "group": "rabbit",
       "method": "organic",
-      "description": "A small rabbit sitting upright, facing the front. It has a rounded body, two long ears standing up, a short muzzle, four legs and a small fluffy tail at the back. The ears stick up well above the head and the tail pokes out behind the body.",
+      "description": "A sitting rabbit with long upright ears, a round head, a plump body, big back legs and a short round tail. It sits facing the front.",
       "size_mm": {
         "x": 30.0,
         "y": 40.0,
-        "z": 45.0
+        "z": 50.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "log",
       "group": "log",
       "method": "cad",
-      "description": "A hollow log lying on its side, with its length running left to right. It is a thick-walled tube with a round opening at each end, so it is see-through along its length. The outer surface is smooth and the tube is sturdy.",
+      "description": "A hollow log lying on its side, with a round opening along its length. The outer cylinder is slightly tapered and the ends are flat. The hollow runs through the whole length.",
       "size_mm": {
-        "x": 50.0,
-        "y": 24.0,
-        "z": 24.0
+        "x": 20.0,
+        "y": 55.0,
+        "z": 20.0
       },
       "stated_axes": [],
       "features": [
         {
           "kind": "opening",
           "count": 1,
-          "axis": "x",
-          "diameter": 16.0,
+          "axis": "y",
+          "diameter": 12.0,
           "width": null,
           "depth": null,
           "height": null,
@@ -47,55 +48,59 @@
       ],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
+    },
+    {
+      "name": "mushroom",
+      "group": "mushroom",
+      "method": "organic",
+      "description": "A small mushroom with a thick stem and a wide flat cap. The cap is at least twice as wide as the stem.",
+      "size_mm": {
+        "x": 14.0,
+        "y": 14.0,
+        "z": 18.0
+      },
+      "stated_axes": [],
+      "features": [],
+      "support": null,
+      "inside": null,
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "mushroom_1",
       "group": "mushroom",
       "method": "organic",
-      "description": "A mushroom with a thick, slightly tapered stem and a wide, flat cap on top. The cap is at least twice as wide as the stem and sits level on it.",
+      "description": "A small mushroom with a thick stem and a wide flat cap. The cap is at least twice as wide as the stem.",
       "size_mm": {
-        "x": 18.0,
-        "y": 18.0,
-        "z": 22.0
+        "x": 14.0,
+        "y": 14.0,
+        "z": 18.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "mushroom_2",
       "group": "mushroom",
       "method": "organic",
-      "description": "A mushroom with a thick, slightly tapered stem and a wide, flat cap on top. The cap is at least twice as wide as the stem and sits level on it.",
+      "description": "A small mushroom with a thick stem and a wide flat cap. The cap is at least twice as wide as the stem.",
       "size_mm": {
-        "x": 18.0,
-        "y": 18.0,
-        "z": 22.0
+        "x": 14.0,
+        "y": 14.0,
+        "z": 18.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
-    },
-    {
-      "name": "mushroom_3",
-      "group": "mushroom",
-      "method": "organic",
-      "description": "A mushroom with a thick, slightly tapered stem and a wide, flat cap on top. The cap is at least twice as wide as the stem and sits level on it.",
-      "size_mm": {
-        "x": 18.0,
-        "y": 18.0,
-        "z": 22.0
-      },
-      "stated_axes": [],
-      "features": [],
-      "support": null,
-      "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [
@@ -105,7 +110,27 @@
       "target": "log"
     },
     {
+      "subject": "mushroom",
+      "kind": "in_front_of",
+      "target": "rabbit"
+    },
+    {
+      "subject": "mushroom",
+      "kind": "in_front_of",
+      "target": "log"
+    },
+    {
       "subject": "mushroom_1",
+      "kind": "in_front_of",
+      "target": "rabbit"
+    },
+    {
+      "subject": "mushroom_1",
+      "kind": "in_front_of",
+      "target": "log"
+    },
+    {
+      "subject": "mushroom_2",
       "kind": "in_front_of",
       "target": "rabbit"
     },
@@ -113,18 +138,13 @@
       "subject": "mushroom_2",
       "kind": "in_front_of",
       "target": "log"
-    },
-    {
-      "subject": "mushroom_3",
-      "kind": "in_front_of",
-      "target": "log"
     }
   ],
   "assumptions": [
-    "Rabbit is 30 x 40 x 45 mm",
-    "Log is 50 mm long and 24 mm in diameter with a 16 mm bore",
-    "Each mushroom is 18 mm wide and 22 mm tall",
-    "Base is 120 x 120 x 6 mm"
+    "Rabbit is 30 x 40 x 50 mm",
+    "Log is 20 x 55 x 20 mm with a 12 mm opening",
+    "Mushrooms are 14 x 14 x 18 mm",
+    "Base is 140 x 100 x 6 mm"
   ],
   "conflicts": [],
   "edit_numbers": []

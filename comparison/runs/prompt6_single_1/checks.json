@@ -5,23 +5,23 @@
   "setup": "single",
   "injected_fault": null,
   "all_checks_passed": true,
-  "checks_passed": 9,
-  "checks_total": 9,
+  "checks_passed": 11,
+  "checks_total": 11,
   "stop_reason": "all checks passed",
   "still_failing": [],
   "visual_remarks": [],
-  "steps": 8,
-  "revision_rounds": 4,
-  "model_calls": 8,
-  "tokens": 52763,
-  "cost_usd": 0.009523,
-  "seconds": 44.2,
+  "steps": 5,
+  "revision_rounds": 1,
+  "model_calls": 6,
+  "tokens": 46981,
+  "cost_usd": 0.007176,
+  "seconds": 16.2,
   "checks": [
     {
       "check": "closed_mesh",
       "applied_to": "scene",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=236510.9 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=286650.3 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
@@ -34,10 +34,26 @@
       "advice": "Place the objects so that each one rests on its support."
     },
     {
+      "check": "contact",
+      "applied_to": "gatehouse on base",
+      "passed": true,
+      "measured": "gap 0.000 mm",
+      "limit": "at most 0.1 mm",
+      "advice": "Place gatehouse again so that it rests on base."
+    },
+    {
+      "check": "overlap",
+      "applied_to": "base and gatehouse",
+      "passed": true,
+      "measured": "depth 0.100 mm",
+      "limit": "at most 0.3 mm",
+      "advice": "Move base and gatehouse apart."
+    },
+    {
       "check": "printable",
       "applied_to": "scene",
       "passed": true,
-      "measured": "118.0 x 40.0 x 86.0 mm",
+      "measured": "140.0 x 110.0 x 79.9 mm",
       "limit": "200 x 200 x 200 mm",
       "advice": "Make the scene smaller."
     },
@@ -45,7 +61,7 @@
       "check": "closed_mesh",
       "applied_to": "gatehouse",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=236510.9 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=194608.9 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
@@ -61,8 +77,8 @@
       "check": "planned_size",
       "applied_to": "gatehouse",
       "passed": true,
-      "measured": "118.0 x 40.0 x 86.0 mm",
-      "limit": "120 x 40 x 80 mm, within 35%",
+      "measured": "120.0 x 40.0 x 74.0 mm",
+      "limit": "120 x 40 x 70 mm, within 35%",
       "advice": "Keep the outer size close to the planned size."
     },
     {
@@ -85,13 +101,14 @@
       "check": "round_trip",
       "applied_to": "scene.stl",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=236510.9 mm3; 1 solid bodies (1 separate surfaces)",
+      "measured": "watertight=True, consistent faces=True, volume=286650.3 mm3; 1 solid bodies (1 separate surfaces)",
       "limit": "loads, closed, one solid body",
       "advice": "Assemble the scene again."
     }
   ],
   "object_sha256": {
-    "gatehouse": "8b6d19d4acfc7370bd30a4ab3bf1ff9a9005e47a767a8836ae1ef278ed802bb9"
+    "base": "edf06c72595f0660e7f3e876253f10febb944417a04701a503519cd5d6cd5af0",
+    "gatehouse": "06827cae9a024766f103f5e19c2533a933de276e6de496f5405787b3ceb9501d"
   },
   "unchanged_since_edited_run": null
 }

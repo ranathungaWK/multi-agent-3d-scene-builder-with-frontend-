@@ -5,17 +5,17 @@
   "setup": "no_vision",
   "injected_fault": null,
   "all_checks_passed": true,
-  "checks_passed": 17,
-  "checks_total": 17,
+  "checks_passed": 14,
+  "checks_total": 14,
   "stop_reason": "all checks passed",
   "still_failing": [],
   "visual_remarks": [],
-  "steps": 5,
+  "steps": 6,
   "revision_rounds": 0,
-  "model_calls": 10,
-  "tokens": 7424,
-  "cost_usd": 0.000519,
-  "seconds": 14.5,
+  "model_calls": 14,
+  "tokens": 10883,
+  "cost_usd": 0.000748,
+  "seconds": 16.4,
   "checks": [
     {
       "check": "closed_mesh",
@@ -50,22 +50,6 @@
       "advice": "Move base and cube apart."
     },
     {
-      "check": "size",
-      "applied_to": "base",
-      "passed": true,
-      "measured": "x size 40.00 mm",
-      "limit": "40 mm, within 0.50 mm",
-      "advice": ""
-    },
-    {
-      "check": "size",
-      "applied_to": "base",
-      "passed": true,
-      "measured": "y size 40.00 mm",
-      "limit": "40 mm, within 0.50 mm",
-      "advice": ""
-    },
-    {
       "check": "printable",
       "applied_to": "scene",
       "passed": true,
@@ -98,28 +82,20 @@
       "advice": "The x size must be 20 mm, but it is 20.00 mm."
     },
     {
-      "check": "size",
-      "applied_to": "cube",
-      "passed": true,
-      "measured": "y size 20.00 mm",
-      "limit": "20 mm, within 0.50 mm",
-      "advice": "The y size must be 20 mm, but it is 20.00 mm."
-    },
-    {
-      "check": "size",
-      "applied_to": "cube",
-      "passed": true,
-      "measured": "z size 20.00 mm",
-      "limit": "20 mm, within 0.50 mm",
-      "advice": "The z size must be 20 mm, but it is 20.00 mm."
-    },
-    {
       "check": "planned_size",
       "applied_to": "cube",
       "passed": true,
       "measured": "20.0 x 20.0 x 20.0 mm",
       "limit": "20 x 20 x 20 mm, within 35%",
       "advice": "Keep the outer size close to the planned size."
+    },
+    {
+      "check": "shape",
+      "applied_to": "cube",
+      "passed": true,
+      "measured": "fills 100% of its bounding box",
+      "limit": "a cube fills 94% to 100%",
+      "advice": "Build one plain cube that fills the whole outer size, and nothing else."
     },
     {
       "check": "through_holes",

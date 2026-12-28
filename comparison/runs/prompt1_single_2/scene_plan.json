@@ -2,7 +2,7 @@
   "base": {
     "width": 40.0,
     "depth": 40.0,
-    "thickness": 4.0,
+    "thickness": 6.0,
     "stated": true
   },
   "objects": [
@@ -10,7 +10,7 @@
       "name": "cube",
       "group": "cube",
       "method": "cad",
-      "description": "A solid 20 mm cube with a single round hole drilled straight through it from top to bottom. The hole is centred on the cube and runs the full height. All faces are flat and the edges are square.",
+      "description": "A plain 20 mm cube with sharp edges and flat faces. A single round hole 10 mm in diameter is drilled straight through it from top to bottom, centred on the cube. The hole walls are thick enough to stay solid, and the cube keeps its full 20 mm outer size.",
       "size_mm": {
         "x": 20.0,
         "y": 20.0,
@@ -35,13 +35,13 @@
       ],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [],
   "assumptions": [
-    "base thickness 4 mm",
-    "hole centred on the cube"
+    "Base thickness chosen as 6 mm, since only its 40 x 40 mm top size was given."
   ],
   "conflicts": [],
   "edit_numbers": []

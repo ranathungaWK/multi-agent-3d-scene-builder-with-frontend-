@@ -1,7 +1,7 @@
 {
   "base": {
-    "width": 164.0,
-    "depth": 134.0,
+    "width": 169.0,
+    "depth": 139.0,
     "thickness": 3.0,
     "stated": false
   },
@@ -10,25 +10,26 @@
       "name": "rabbit",
       "group": "rabbit",
       "method": "organic",
-      "description": "A rabbit sitting upright on its hind legs with a rounded body and a plump tail at the rear. Its two long ears stand tall above its head, and its front paws rest on the ground in front of it. The overall shape is compact and sturdy suitable for organic modelling.",
+      "description": "A rabbit sitting upright on its hind legs, facing the front (-Y). It has a rounded body, two long ears standing up, a small round tail at the back, and short forepaws resting on the ground. The head is proportionally small with a slight muzzle.",
       "size_mm": {
-        "x": 30.0,
-        "y": 25.0,
+        "x": 25.0,
+        "y": 30.0,
         "z": 40.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "hollow_log",
       "group": "hollow_log",
       "method": "cad",
-      "description": "A cylindrical log lying horizontally along the X axis with a hollow bore running through its length. The outer surface has subtle bark-like ridges. The opening is visible from both ends along the Y axis (the length direction).",
+      "description": "A horizontal log lying on the ground, oriented along the X axis. It is roughly cylindrical with bark texture suggested by subtle ridges. One end is open, revealing a hollow interior cavity running through most of the length. The other end is closed with a solid wall about 5 mm thick.",
       "size_mm": {
-        "x": 50.0,
+        "x": 60.0,
         "y": 25.0,
         "z": 25.0
       },
@@ -37,8 +38,8 @@
         {
           "kind": "opening",
           "count": 1,
-          "axis": "y",
-          "diameter": 15.0,
+          "axis": "x",
+          "diameter": 18.0,
           "width": null,
           "depth": null,
           "height": null,
@@ -47,63 +48,66 @@
       ],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
+    },
+    {
+      "name": "mushroom",
+      "group": "mushroom",
+      "method": "organic",
+      "description": "A classic toadstool-style mushroom with a domed cap wider than the stem, and a straight cylindrical stem. The cap has a slightly flared edge. Each mushroom varies subtly in height to look natural.",
+      "size_mm": {
+        "x": 12.0,
+        "y": 12.0,
+        "z": 15.0
+      },
+      "stated_axes": [],
+      "features": [],
+      "support": null,
+      "inside": null,
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "mushroom_1",
       "group": "mushroom",
       "method": "organic",
-      "description": "A classic mushroom with a domed cap sitting atop a short thick stem. The cap is wider than the stem and slightly overhangs it. The stem tapers slightly towards the base for stability.",
+      "description": "A classic toadstool-style mushroom with a domed cap wider than the stem, and a straight cylindrical stem. The cap has a slightly flared edge. Each mushroom varies subtly in height to look natural.",
       "size_mm": {
         "x": 12.0,
         "y": 12.0,
-        "z": 18.0
+        "z": 15.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "mushroom_2",
       "group": "mushroom",
       "method": "organic",
-      "description": "A classic mushroom with a domed cap sitting atop a short thick stem. The cap is wider than the stem and slightly overhangs it. The stem tapers slightly towards the base for stability.",
+      "description": "A classic toadstool-style mushroom with a domed cap wider than the stem, and a straight cylindrical stem. The cap has a slightly flared edge. Each mushroom varies subtly in height to look natural.",
       "size_mm": {
         "x": 12.0,
         "y": 12.0,
-        "z": 18.0
+        "z": 15.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
-    },
-    {
-      "name": "mushroom_3",
-      "group": "mushroom",
-      "method": "organic",
-      "description": "A classic mushroom with a domed cap sitting atop a short thick stem. The cap is wider than the stem and slightly overhangs it. The stem tapers slightly towards the base for stability.",
-      "size_mm": {
-        "x": 12.0,
-        "y": 12.0,
-        "z": 18.0
-      },
-      "stated_axes": [],
-      "features": [],
-      "support": null,
-      "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [],
   "assumptions": [
-    "Rabbit sized at 30 x 25 x 40 mm as a reasonable small figurine scale.",
-    "Hollow log sized at 50 x 25 x 25 mm outer dimensions with a 15 mm diameter bore.",
-    "Each mushroom sized at 12 x 12 x 18 mm as a small forest mushroom.",
-    "No base requested so none is included.",
+    "Rabbit size chosen as 25 x 30 x 40 mm for natural proportions (sitting upright)",
+    "Hollow log size chosen as 60 x 25 x 25 mm; opening diameter 18 mm",
+    "Mushroom size chosen as 12 x 12 x 15 mm each",
     "A thin base was added, because separate objects must form one piece."
   ],
   "conflicts": [],

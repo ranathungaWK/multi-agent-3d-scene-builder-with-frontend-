@@ -5,11 +5,11 @@
       "name": "castle_gatehouse",
       "group": "castle_gatehouse",
       "method": "cad",
-      "description": "A castle gatehouse. A rectangular wall 80 mm wide, 15 mm deep, 50 mm tall. Two round towers 25 mm diameter, 70 mm tall, at the left and right ends. A rectangular arch opening 20 mm wide and 30 mm tall cut through the wall along Y, centred horizontally, bottom at Z=0. Battlements along the top of the wall between the towers: 5 merlons 8 mm wide, 15 mm deep, 8 mm tall, evenly spaced with 6 mm gaps, sitting on the wall top at Z=50.",
+      "description": "A rectangular gatehouse wall approximately 70 mm wide, 20 mm deep, and 45 mm tall, with a semicircular arch opening (about 25 mm wide, 30 mm tall) cut through the centre from front to back. Battlements (crenellations) with alternating merlons and crenels run along the top edge of the wall. Two round towers, each about 20 mm in diameter and 60 mm tall, are attached flush to the outer left and right edges of the wall, rising above the battlements. Each tower is topped with a ring of battlements.",
       "size_mm": {
-        "x": 105.0,
-        "y": 15.0,
-        "z": 70.0
+        "x": 70.0,
+        "y": 20.0,
+        "z": 60.0
       },
       "stated_axes": [],
       "features": [
@@ -17,30 +17,25 @@
           "kind": "opening",
           "count": 1,
           "axis": "y",
-          "diameter": 20.0,
-          "width": 20.0,
-          "depth": 15.0,
+          "diameter": 25.0,
+          "width": 25.0,
+          "depth": 20.0,
           "height": 30.0,
           "handrail_side": null
         }
       ],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [],
   "assumptions": [
-    "Gatehouse wall is 80 mm wide (x), 15 mm deep (y), and 50 mm tall (z)",
-    "Each round tower is 25 mm in diameter and 70 mm tall, rising above the wall",
-    "Arch opening is 20 mm wide and 30 mm tall, centred in the wall",
-    "Battlements are 5 mm wide merlons with 5 mm gaps, 8 mm tall, along the top of the wall between the towers",
-    "Towers are positioned at the outer edges of the wall, flush with the front face",
-    "Towers overlap the wall by 5 mm in X to guarantee a watertight union.",
-    "Arch opening is cut only through the wall, not through the towers.",
-    "Merlon dimensions chosen to fit evenly between the towers (5 merlons \u00d7 8 mm + 4 gaps \u00d7 6 mm = 64 mm, fitting within the 55 mm clear span between tower inner edges \u2014 adjusted to fit).",
-    "Simplified the description to ensure the CAD builder respects the 15 mm depth (Y-axis) by explicitly stating the wall depth and merlon depth, avoiding ambiguity that led to the 25 mm measurement.",
-    "Changed the arch from semicircular to rectangular to simplify the build and keep the overall depth at 15 mm."
+    "Wall width 70 mm, depth 20 mm, wall height 45 mm",
+    "Tower diameter 20 mm, tower height 60 mm",
+    "Arch opening 25 mm wide, 30 mm tall",
+    "Battlement merlons approximately 5 mm wide, 5 mm tall, with 5 mm gaps"
   ],
   "conflicts": [],
   "edit_numbers": []

@@ -1,16 +1,11 @@
 {
-  "base": {
-    "width": 100.0,
-    "depth": 100.0,
-    "thickness": 4.0,
-    "stated": false
-  },
+  "base": null,
   "objects": [
     {
       "name": "staircase",
       "group": "staircase",
       "method": "cad",
-      "description": "A straight flight of ten identical steps climbing from front (-Y) to back (+Y). Each step is a rectangular block 30 mm wide, 8 mm deep, and 5 mm high, stacked so each successive step is 5 mm higher and 8 mm further back. A handrail runs along the left side (-X), consisting of a horizontal rail bar supported by three short vertical posts attached to the outer edge of the steps.",
+      "description": "A straight flight of ten rectangular steps climbing towards +Y, each step 30 mm wide (X), 5 mm high (Z) and 8 mm deep (Y). The steps are stacked so each one is set back 8 mm and raised 5 mm from the one in front, forming a solid wedge shape. A handrail runs along the left side (-X), consisting of a horizontal rail bar at the top of the steps supported by thin vertical posts at the top, middle and bottom of the flight.",
       "size_mm": {
         "x": 31.9,
         "y": 80.0,
@@ -31,15 +26,15 @@
       ],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [],
   "assumptions": [
-    "staircase total width (x) chosen as 30 mm to match step width",
-    "staircase total depth (y) is 80 mm (10 steps \u00d7 8 mm)",
-    "staircase total height (z) is 50 mm (10 steps \u00d7 5 mm)",
-    "base size chosen as 100 \u00d7 100 \u00d7 4 mm"
+    "Handrail height above the step treads is approximately 20 mm",
+    "Handrail bar thickness is 3 mm",
+    "Handrail post thickness is 3 mm"
   ],
   "conflicts": [],
   "edit_numbers": []

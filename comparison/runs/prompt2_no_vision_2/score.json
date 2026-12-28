@@ -7,10 +7,10 @@
   "share": 1.0,
   "correct": true,
   "problems": [],
-  "visual_faults": 1,
-  "revision_rounds": 6,
-  "cost_usd": 0.011016,
-  "seconds": 102.6,
-  "model_calls": 34,
+  "visual_faults": 0,
+  "revision_rounds": 0,
+  "cost_usd": 0.007144,
+  "seconds": 98.2,
+  "model_calls": 22,
   "stop_reason": "all checks passed"
 }

@@ -10,7 +10,7 @@
       "name": "round_table",
       "group": "round_table",
       "method": "cad",
-      "description": "A round table with a circular top and a single central pedestal leg. The round top is a flat disc sitting on a tapered cylindrical column that flares out to a smaller circular foot at the base. The overall height from foot bottom to top surface is 40 mm.",
+      "description": "A round table with a circular top 60 mm in diameter and 3 mm thick, supported by a single central cylindrical pedestal leg 10 mm in diameter, rising from a circular foot 30 mm in diameter and 3 mm thick at the bottom. Total height from foot to top surface is 40 mm.",
       "size_mm": {
         "x": 60.0,
         "y": 60.0,
@@ -24,31 +24,33 @@
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "mug",
       "group": "mug",
       "method": "cad",
-      "description": "A solid cylindrical mug with a flat bottom, straight walls, and a thick C-shaped handle on one side. The body is solid with no hollow interior. The handle is a solid arch that overlaps the mug wall by 1.0 mm to ensure a single watertight solid. All walls and the handle are at least 1.5 mm thick.",
+      "description": "A cylindrical mug with a hollow interior, 20 mm in outer diameter and 25 mm tall. The wall and floor are 2 mm thick. A D-shaped handle, 3 mm thick rod, projects from one side of the cylinder, spanning about 15 mm of the mug's height.",
       "size_mm": {
-        "x": 25.0,
-        "y": 25.0,
-        "z": 30.0
+        "x": 20.0,
+        "y": 20.0,
+        "z": 25.0
       },
       "stated_axes": [],
       "features": [],
       "support": "round_table",
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "cat",
       "group": "cat",
       "method": "organic",
-      "description": "A cat in a sitting pose beside the table, facing forward (-Y). It has a rounded body with haunches resting on the ground, an upright torso, a head with two pointed triangular ears, and a tail curling around one side. Front paws rest together in front of the chest. The silhouette is compact and sturdy for printing.",
+      "description": "A cat sitting upright on its haunches, facing forward (-Y). It has a rounded body tapering upward to a chest, a round head with two pointed triangular ears, and a tail curling around one side. The front paws rest on the ground in front of it. The cat is in a classic seated pose with its back slightly arched.",
       "size_mm": {
-        "x": 30.0,
+        "x": 25.0,
         "y": 30.0,
         "z": 40.0
       },
@@ -56,16 +58,15 @@
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [],
   "assumptions": [
-    "Mug size chosen as 25 \u00d7 25 \u00d7 30 mm (diameter \u00d7 depth \u00d7 height) to fit proportionally on the 60 mm table top.",
-    "Cat size chosen as 30 \u00d7 30 \u00d7 40 mm in a sitting pose to be proportional to the table and fit on the base with clearance.",
-    "The mug's handle was only touching the wall along an edge; the description now specifies a 0.5 mm overlap to produce a single closed solid.",
-    "No other objects or positions are changed.",
-    "Made the mug solid instead of hollow to ensure wall thickness of at least 1.5 mm."
+    "Mug outer diameter 20 mm, height 25 mm, wall thickness 2 mm, handle rod 3 mm thick.",
+    "Cat size 25 \u00d7 30 \u00d7 40 mm in natural sitting proportions.",
+    "Round table pedestal leg 10 mm diameter, foot 30 mm diameter, top 3 mm thick."
   ],
   "conflicts": [],
   "edit_numbers": []

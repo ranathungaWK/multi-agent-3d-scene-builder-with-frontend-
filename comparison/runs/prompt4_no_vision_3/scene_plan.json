@@ -2,7 +2,7 @@
   "base": {
     "width": 150.0,
     "depth": 120.0,
-    "thickness": 4.0,
+    "thickness": 3.0,
     "stated": true
   },
   "objects": [
@@ -10,7 +10,7 @@
       "name": "sofa",
       "group": "sofa",
       "method": "cad",
-      "description": "A three-seat sofa with a rectangular seat cushion, a tall backrest along the rear edge, and two armrests on either side. The seat sits on four short blocky legs. The backrest rises well above the seat level and the armrests are slightly lower than the backrest.",
+      "description": "A three-seat sofa with a long rectangular seat cushion flanked by two blocky armrests and a tall backrest rising behind the seat. The seat surface is about 8 mm above the base of the frame, and the armrests rise slightly higher than the seat but lower than the top of the backrest.",
       "size_mm": {
         "x": 60.0,
         "y": 25.0,
@@ -20,29 +20,31 @@
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "coffee_table",
       "group": "coffee_table",
       "method": "cad",
-      "description": "A low rectangular coffee table with a flat tabletop supported by four straight cylindrical legs at the corners. The tabletop is thin relative to its span. The legs are simple cylinders reaching from the tabletop down to the base.",
+      "description": "A low rectangular coffee table with a flat tabletop supported by four straight legs at the corners. The tabletop is roughly 4 mm thick and sits atop slender legs that are each about 3 mm in cross-section.",
       "size_mm": {
-        "x": 30.0,
-        "y": 18.0,
-        "z": 14.0
+        "x": 35.0,
+        "y": 20.0,
+        "z": 15.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "floor_lamp",
       "group": "floor_lamp",
       "method": "cad",
-      "description": "A floor lamp consisting of a wide circular base plate, a tall slender vertical pole rising from the centre of the base, and a conical or tapered lampshade at the top. The shade is wider than the pole and flares outward at the bottom.",
+      "description": "A tall floor lamp consisting of a round disc base, a thin vertical pole rising from its centre, and an inverted cone or tapered cylindrical shade at the top. The pole is about 3 mm in diameter and the shade widens toward the bottom opening.",
       "size_mm": {
         "x": 14.0,
         "y": 14.0,
@@ -52,17 +54,18 @@
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "bookshelf",
       "group": "bookshelf",
       "method": "cad",
-      "description": "A tall narrow bookshelf with two vertical side panels, a top panel, a bottom panel, and four evenly spaced horizontal shelf boards between them. The back has a thin back panel. Each shelf level creates an open compartment for books.",
+      "description": "A tall rectangular bookshelf with two side panels, a top panel, a bottom panel, and a back panel. Four evenly spaced horizontal shelves divide the interior into five compartments. All walls and shelves are about 2 mm thick.",
       "size_mm": {
-        "x": 25.0,
+        "x": 30.0,
         "y": 12.0,
-        "z": 50.0
+        "z": 45.0
       },
       "stated_axes": [],
       "features": [
@@ -79,7 +82,8 @@
       ],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [
@@ -115,10 +119,11 @@
     }
   ],
   "assumptions": [
-    "Sofa size chosen as 60 x 25 x 22 mm to fit proportionally in the scene",
-    "Coffee table size chosen as 30 x 18 x 14 mm",
-    "Floor lamp size chosen as 14 x 14 x 55 mm (tall and slender)",
-    "Bookshelf size chosen as 25 x 12 x 50 mm"
+    "Sofa size chosen as 60 \u00d7 25 \u00d7 22 mm to be a recognisable piece of furniture without dominating the base.",
+    "Coffee table size chosen as 35 \u00d7 20 \u00d7 15 mm \u2014 lower and smaller than the sofa.",
+    "Floor lamp size chosen as 14 \u00d7 14 \u00d7 55 mm \u2014 narrow footprint but tall, typical of a standing lamp.",
+    "Bookshelf size chosen as 30 \u00d7 12 \u00d7 45 mm \u2014 tall and moderately wide with shallow depth.",
+    "All objects placed on the base with at least 4 mm clearance between them."
   ],
   "conflicts": [],
   "edit_numbers": []

@@ -5,23 +5,23 @@
   "setup": "no_vision",
   "injected_fault": null,
   "all_checks_passed": true,
-  "checks_passed": 17,
-  "checks_total": 17,
+  "checks_passed": 18,
+  "checks_total": 18,
   "stop_reason": "all checks passed",
   "still_failing": [],
   "visual_remarks": [],
   "steps": 6,
   "revision_rounds": 0,
-  "model_calls": 12,
-  "tokens": 8659,
-  "cost_usd": 0.000701,
-  "seconds": 17.2,
+  "model_calls": 13,
+  "tokens": 10044,
+  "cost_usd": 0.000623,
+  "seconds": 15.6,
   "checks": [
     {
       "check": "closed_mesh",
       "applied_to": "scene",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=11198.0 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=12798.0 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
@@ -69,7 +69,7 @@
       "check": "printable",
       "applied_to": "scene",
       "passed": true,
-      "measured": "40.0 x 40.0 x 22.9 mm",
+      "measured": "40.0 x 40.0 x 23.9 mm",
       "limit": "200 x 200 x 200 mm",
       "advice": "Make the scene smaller."
     },
@@ -122,6 +122,14 @@
       "advice": "Keep the outer size close to the planned size."
     },
     {
+      "check": "shape",
+      "applied_to": "cube",
+      "passed": true,
+      "measured": "fills 100% of its bounding box",
+      "limit": "a cube fills 94% to 100%",
+      "advice": "Build one plain cube that fills the whole outer size, and nothing else."
+    },
+    {
       "check": "through_holes",
       "applied_to": "cube",
       "passed": true,
@@ -149,13 +157,13 @@
       "check": "round_trip",
       "applied_to": "scene.stl",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=11198.0 mm3; 1 solid bodies (1 separate surfaces)",
+      "measured": "watertight=True, consistent faces=True, volume=12798.0 mm3; 1 solid bodies (1 separate surfaces)",
       "limit": "loads, closed, one solid body",
       "advice": "Assemble the scene again."
     }
   ],
   "object_sha256": {
-    "base": "7dcc62edf26d5d1250cbb7f15263da148f2d71401a0f5e3f1ae5ffcbaa0c7c05",
+    "base": "f2cff85ca36f8d5d78b1c2f3f9b0dabfaa29805201f38daba32a52495fb8bd9b",
     "cube": "d3887e9b4404c9b002713e2d297c90f06451a32747761ab62f8ebe188f51793b"
   },
   "unchanged_since_edited_run": null

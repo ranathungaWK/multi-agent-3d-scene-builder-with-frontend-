@@ -5,10 +5,10 @@
       "name": "castle_gatehouse",
       "group": "castle_gatehouse",
       "method": "cad",
-      "description": "A castle gatehouse built as a single solid. A rectangular wall block 90 mm wide (X), 35 mm deep (Y), 50 mm tall (Z) sits on the base. Two solid cylinders, each 25 mm diameter and 70 mm tall, are centred at the left and right ends of the wall, overlapping the wall block by 5 mm on each side so they merge into one solid. A semicircular arch opening (24 mm wide, 30 mm tall, running through the full 35 mm depth along Y) is cut through the centre of the wall block. Battlements (crenellations) are modelled as a row of rectangular notches cut into the top edge of the wall block only (not the towers), each notch 6 mm wide, 6 mm deep, spaced 6 mm apart.",
+      "description": "A rectangular gatehouse wall approximately 70 mm wide, 20 mm deep, and 50 mm tall, with a semicircular arch opening (20 mm wide, 30 mm tall) centred in the front face that can be seen through. Battlements (crenellations) run along the top of the wall, consisting of alternating merlons and embrasures. Two round towers, each 22 mm in diameter and 70 mm tall, are attached to the left and right ends of the wall, rising well above the wall and protruding slightly in front of it. Each tower is topped with a conical roof and small battlements around its rim.",
       "size_mm": {
-        "x": 90.0,
-        "y": 35.0,
+        "x": 92.0,
+        "y": 20.0,
         "z": 70.0
       },
       "stated_axes": [],
@@ -17,30 +17,26 @@
           "kind": "opening",
           "count": 1,
           "axis": "y",
-          "diameter": 24.0,
-          "width": 24.0,
-          "depth": 35.0,
+          "diameter": 20.0,
+          "width": 20.0,
+          "depth": 20.0,
           "height": 30.0,
           "handrail_side": null
         }
       ],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [],
   "assumptions": [
-    "Overall width (x) chosen as 90 mm to fit two round towers plus central wall",
-    "Overall depth (y) chosen as 35 mm for wall thickness and tower diameter",
-    "Overall height (z) chosen as 70 mm with towers rising above the battlemented wall",
-    "Arch opening: 24 mm wide, 30 mm tall (semicircular top), passing through full depth",
-    "Each round tower has a diameter of about 25 mm and rises to the full 70 mm height",
-    "Central wall between towers is about 40 mm wide with battlements on top reaching about 50 mm height",
-    "The wall block and towers are merged with 5 mm overlap to ensure a watertight single solid.",
-    "Battlements are cut into the wall top only, not the tower tops, to keep geometry simple.",
-    "The arch opening is retained as requested (user said 'an arch you can see through').",
-    "Cylinder diameter 25 mm chosen so two towers plus wall fit within 90 mm width with overlap."
+    "Wall width 70 mm, depth 20 mm, height 50 mm",
+    "Each tower 22 mm diameter, 70 mm tall with conical roof",
+    "Arch opening 20 mm wide, 30 mm tall, semicircular top",
+    "Battlement merlons approximately 6 mm wide, 5 mm tall, spaced 6 mm apart",
+    "Total width 92 mm accounts for wall plus two towers"
   ],
   "conflicts": [],
   "edit_numbers": []

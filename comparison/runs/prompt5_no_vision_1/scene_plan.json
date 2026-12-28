@@ -1,7 +1,7 @@
 {
   "base": {
-    "width": 134.0,
-    "depth": 164.0,
+    "width": 129.0,
+    "depth": 174.0,
     "thickness": 3.0,
     "stated": false
   },
@@ -10,27 +10,28 @@
       "name": "rabbit",
       "group": "rabbit",
       "method": "organic",
-      "description": "A rabbit sitting upright in a natural pose with its hindquarters resting on the ground and front paws forward. It has two long ears standing up from its head, a rounded body tapering toward the rear, and a small fluffy tail at the back. The head is slightly turned forward with visible eye sockets and a small nose.",
+      "description": "A rabbit sitting upright on its hind legs, facing the front (-Y). It has a rounded body about 40 mm long, two large ears standing tall above the head (each ear roughly 15 mm long and 5 mm wide), short forepaws tucked near the chest, and a small round tail at the back. The overall silhouette is compact with smooth organic curves.",
       "size_mm": {
         "x": 25.0,
-        "y": 30.0,
-        "z": 40.0
+        "y": 40.0,
+        "z": 50.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "hollow_log",
       "group": "hollow_log",
       "method": "cad",
-      "description": "A cylindrical log lying horizontally along the Y axis with a hollow bore running through its entire length. The outer surface has subtle bark-like ridges. Both ends are open, revealing the hollow interior. The log is sturdy with walls at least 3 mm thick.",
+      "description": "A cylindrical log lying horizontally along the Y axis, approximately 50 mm long and 20 mm in diameter. The interior is hollowed out to form a tunnel-like opening visible from both ends (front and back). The outer surface has subtle bark-like ridges running along its length. Wall thickness of the hollow shell is at least 3 mm.",
       "size_mm": {
-        "x": 25.0,
+        "x": 20.0,
         "y": 50.0,
-        "z": 25.0
+        "z": 20.0
       },
       "stated_axes": [],
       "features": [
@@ -38,7 +39,7 @@
           "kind": "opening",
           "count": 1,
           "axis": "y",
-          "diameter": 18.0,
+          "diameter": 14.0,
           "width": null,
           "depth": null,
           "height": null,
@@ -47,63 +48,67 @@
       ],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
+    },
+    {
+      "name": "mushroom",
+      "group": "mushroom",
+      "method": "organic",
+      "description": "A classic mushroom shape with a domed cap sitting atop a slender cylindrical stem. The cap is roughly 12 mm in diameter and 6 mm tall with a smooth rounded dome. The stem is about 5 mm in diameter and 10 mm tall. The cap overhangs the stem slightly for a recognisable mushroom silhouette.",
+      "size_mm": {
+        "x": 12.0,
+        "y": 12.0,
+        "z": 16.0
+      },
+      "stated_axes": [],
+      "features": [],
+      "support": null,
+      "inside": null,
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "mushroom_1",
       "group": "mushroom",
       "method": "organic",
-      "description": "A mushroom with a rounded dome cap sitting atop a short cylindrical stem. The cap overhangs the stem slightly. The stem is straight and thick enough for printing. Classic toadstool shape.",
+      "description": "A classic mushroom shape with a domed cap sitting atop a slender cylindrical stem. The cap is roughly 12 mm in diameter and 6 mm tall with a smooth rounded dome. The stem is about 5 mm in diameter and 10 mm tall. The cap overhangs the stem slightly for a recognisable mushroom silhouette.",
       "size_mm": {
         "x": 12.0,
         "y": 12.0,
-        "z": 15.0
+        "z": 16.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "mushroom_2",
       "group": "mushroom",
       "method": "organic",
-      "description": "A mushroom with a rounded dome cap sitting atop a short cylindrical stem. The cap overhangs the stem slightly. The stem is straight and thick enough for printing. Classic toadstool shape.",
+      "description": "A classic mushroom shape with a domed cap sitting atop a slender cylindrical stem. The cap is roughly 12 mm in diameter and 6 mm tall with a smooth rounded dome. The stem is about 5 mm in diameter and 10 mm tall. The cap overhangs the stem slightly for a recognisable mushroom silhouette.",
       "size_mm": {
         "x": 12.0,
         "y": 12.0,
-        "z": 15.0
+        "z": 16.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
-    },
-    {
-      "name": "mushroom_3",
-      "group": "mushroom",
-      "method": "organic",
-      "description": "A mushroom with a rounded dome cap sitting atop a short cylindrical stem. The cap overhangs the stem slightly. The stem is straight and thick enough for printing. Classic toadstool shape.",
-      "size_mm": {
-        "x": 12.0,
-        "y": 12.0,
-        "z": 15.0
-      },
-      "stated_axes": [],
-      "features": [],
-      "support": null,
-      "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [],
   "assumptions": [
-    "Rabbit sized at approximately 25 x 30 x 40 mm (w x d x h) as a medium organic figure.",
-    "Hollow log sized at 25 mm diameter outer, 50 mm long along Y, with an 18 mm diameter bore.",
-    "Each mushroom sized at 12 mm cap diameter and 15 mm total height.",
-    "No base specified; all objects sit directly on the build plate.",
+    "Rabbit size chosen as 25 x 40 x 50 mm (natural proportions for a sitting rabbit)",
+    "Hollow log size chosen as 20 x 50 x 20 mm (a reasonable log proportion)",
+    "Mushroom size chosen as 12 x 12 x 16 mm each (small decorative mushrooms)",
+    "All objects sized between 15 and 60 mm as no sizes were given",
     "A thin base was added, because separate objects must form one piece."
   ],
   "conflicts": [],

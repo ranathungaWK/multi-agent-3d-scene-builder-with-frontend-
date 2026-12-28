@@ -10,12 +10,12 @@
   "stop_reason": "all checks passed",
   "still_failing": [],
   "visual_remarks": [],
-  "steps": 5,
+  "steps": 6,
   "revision_rounds": 0,
-  "model_calls": 9,
-  "tokens": 7247,
-  "cost_usd": 0.000917,
-  "seconds": 14.5,
+  "model_calls": 13,
+  "tokens": 10549,
+  "cost_usd": 0.001191,
+  "seconds": 13.0,
   "checks": [
     {
       "check": "closed_mesh",
@@ -94,7 +94,7 @@
       "applied_to": "staircase",
       "passed": true,
       "measured": "31.9 x 80.6 x 66.5 mm",
-      "limit": "36 x 80 x 65 mm, within 35%",
+      "limit": "31.9 x 80 x 65 mm, within 35%",
       "advice": "Keep the outer size close to the planned size."
     },
     {

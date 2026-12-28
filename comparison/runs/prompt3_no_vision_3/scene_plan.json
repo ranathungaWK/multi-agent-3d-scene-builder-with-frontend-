@@ -5,7 +5,7 @@
       "name": "staircase",
       "group": "staircase",
       "method": "cad",
-      "description": "A straight staircase climbing from front (-Y) to back (+Y) in ten uniform rectangular steps. Each step is a solid block 30 mm wide (X), 8 mm deep (Y), and 5 mm tall (Z), stacked so each step is set 8 mm further back and 5 mm higher than the one before. A handrail runs along the left side (-X side), consisting of a horizontal rail bar at the top connected to the steps by a series of thin vertical balusters at least 2 mm thick.",
+      "description": "A straight flight of ten steps climbing towards +Y, each step 30 mm wide, 5 mm high, and 8 mm deep. A handrail runs along the left side (-X) of the staircase, consisting of a horizontal rail supported by vertical posts at the top and bottom of the flight. The handrail is approximately 20 mm above the step treads.",
       "size_mm": {
         "x": 31.9,
         "y": 80.0,
@@ -26,12 +26,16 @@
       ],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [],
   "assumptions": [
-    "Handrail height is approximately 25 mm above the step treads, with balusters at least 2 mm thick."
+    "Total height of staircase is 50 mm (10 steps x 5 mm)",
+    "Total depth of staircase is 80 mm (10 steps x 8 mm)",
+    "Handrail height above treads is approximately 20 mm",
+    "Handrail posts are at least 2 mm thick"
   ],
   "conflicts": [],
   "edit_numbers": []

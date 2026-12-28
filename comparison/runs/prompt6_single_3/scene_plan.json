@@ -1,20 +1,15 @@
 {
-  "base": {
-    "width": 150.0,
-    "depth": 110.0,
-    "thickness": 6.0,
-    "stated": false
-  },
+  "base": null,
   "objects": [
     {
-      "name": "gatehouse",
-      "group": "gatehouse",
+      "name": "castle_gatehouse",
+      "group": "castle_gatehouse",
       "method": "cad",
-      "description": "A rectangular gatehouse wall, 90 mm wide, 60 mm deep and 45 mm high, with a central arch opening 24 mm wide and 28 mm high that you can see through from front to back. Two round towers, 20 mm in diameter and 55 mm high, stand at the front corners of the wall, each with a small ring of battlements on top. Battlements run along the top of the wall between the towers, with evenly spaced merlons at least 2 mm thick. The towers rise above the wall and stick out in front of it.",
+      "description": "A castle gatehouse with a central rectangular wall, two round towers at the front corners, and battlements along the top of the wall. The wall is a rectangular block with a large arched opening cut through it from front to back, so the arch can be seen through. Each round tower is a cylinder taller than the wall, with a small ring of battlements around its top. The battlements along the wall are evenly spaced merlons on the top edge of the wall between the towers.",
       "size_mm": {
-        "x": 110.0,
+        "x": 100.0,
         "y": 60.0,
-        "z": 55.0
+        "z": 70.0
       },
       "stated_axes": [],
       "features": [
@@ -22,24 +17,25 @@
           "kind": "opening",
           "count": 1,
           "axis": "y",
-          "diameter": 24.0,
-          "width": 24.0,
-          "depth": 60.0,
-          "height": 28.0,
+          "diameter": null,
+          "width": 30.0,
+          "depth": null,
+          "height": 30.0,
           "handrail_side": null
         }
       ],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [],
   "assumptions": [
-    "gatehouse wall 90 mm wide, 60 mm deep, 45 mm high",
-    "towers 20 mm diameter, 55 mm high",
-    "arch 24 mm wide, 28 mm high",
-    "base 150 x 110 x 6 mm"
+    "The gatehouse is 100 mm wide, 60 mm deep, and 70 mm high.",
+    "The arch is 30 mm wide and 30 mm high.",
+    "The round towers are 20 mm in diameter and 70 mm high.",
+    "The battlements are 5 mm wide and 5 mm high."
   ],
   "conflicts": [],
   "edit_numbers": []

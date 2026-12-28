@@ -10,18 +10,18 @@
   "stop_reason": "all checks passed",
   "still_failing": [],
   "visual_remarks": [],
-  "steps": 10,
-  "revision_rounds": 3,
-  "model_calls": 19,
-  "tokens": 23169,
-  "cost_usd": 0.010112,
-  "seconds": 40.1,
+  "steps": 5,
+  "revision_rounds": 0,
+  "model_calls": 11,
+  "tokens": 11547,
+  "cost_usd": 0.003414,
+  "seconds": 22.7,
   "checks": [
     {
       "check": "closed_mesh",
       "applied_to": "scene",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=137935.0 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=107396.7 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
@@ -37,7 +37,7 @@
       "check": "printable",
       "applied_to": "scene",
       "passed": true,
-      "measured": "102.0 x 30.0 x 70.0 mm",
+      "measured": "100.0 x 30.0 x 60.0 mm",
       "limit": "200 x 200 x 200 mm",
       "advice": "Make the scene smaller."
     },
@@ -45,7 +45,7 @@
       "check": "closed_mesh",
       "applied_to": "castle_gatehouse",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=137935.0 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=107396.7 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
@@ -61,15 +61,15 @@
       "check": "planned_size",
       "applied_to": "castle_gatehouse",
       "passed": true,
-      "measured": "102.0 x 30.0 x 70.0 mm",
-      "limit": "80 x 30 x 70 mm, within 35%",
+      "measured": "100.0 x 30.0 x 60.0 mm",
+      "limit": "100 x 30 x 60 mm, within 35%",
       "advice": "Keep the outer size close to the planned size."
     },
     {
       "check": "through_holes",
       "applied_to": "castle_gatehouse",
       "passed": true,
-      "measured": "1 see-through along y, 0 see-through along x",
+      "measured": "3 see-through along y, 0 see-through along x",
       "limit": "at least 1 see-through opening(s)",
       "advice": "Cut the opening right through, longer than the object, with nothing blocking it."
     },
@@ -77,7 +77,7 @@
       "check": "printable",
       "applied_to": "castle_gatehouse",
       "passed": true,
-      "measured": "thinnest wall 5.00 mm",
+      "measured": "thinnest wall 6.00 mm",
       "limit": "at least 1.2 mm",
       "advice": "Make every wall, rod, leg and panel at least 1.5 mm thick."
     },
@@ -85,13 +85,13 @@
       "check": "round_trip",
       "applied_to": "scene.stl",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=137935.0 mm3; 1 solid bodies (1 separate surfaces)",
+      "measured": "watertight=True, consistent faces=True, volume=107396.7 mm3; 1 solid bodies (1 separate surfaces)",
       "limit": "loads, closed, one solid body",
       "advice": "Assemble the scene again."
     }
   ],
   "object_sha256": {
-    "castle_gatehouse": "7461429bb9b9cdb9d945cb69a40b8684122456c35e17bfe3e02c138e04b9cbb9"
+    "castle_gatehouse": "71577d5e8293c768c9ea35fe2b9ccdd094b3ed1ad417cb46417c68994010cf78"
   },
   "unchanged_since_edited_run": null
 }

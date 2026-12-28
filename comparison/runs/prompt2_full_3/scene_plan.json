@@ -2,15 +2,15 @@
   "base": {
     "width": 120.0,
     "depth": 80.0,
-    "thickness": 3.0,
+    "thickness": 4.0,
     "stated": true
   },
   "objects": [
     {
-      "name": "table",
-      "group": "table",
+      "name": "round_table",
+      "group": "round_table",
       "method": "cad",
-      "description": "A round table with a circular top 60 mm in diameter and a single central pedestal leg. The top is a flat disc about 4 mm thick, supported by a tapered cylindrical column rising from a round foot on the base. The total height from base to top surface is 40 mm.",
+      "description": "A round table with a circular top 60 mm in diameter and about 5 mm thick, supported by a single central pedestal column roughly 15 mm in diameter. The column flares slightly at the bottom into a small round foot for stability. Total height from base to tabletop surface is 40 mm.",
       "size_mm": {
         "x": 60.0,
         "y": 60.0,
@@ -24,45 +24,50 @@
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "mug",
       "group": "mug",
       "method": "cad",
-      "description": "A cylindrical mug with a curved handle on one side. The body is a hollow cylinder open at the top, about 20 mm in diameter and 25 mm tall, with walls at least 2 mm thick. The handle is a small loop attached to the side, projecting outward.",
+      "description": "A simple cylindrical mug with an open top, approximately 18 mm in outer diameter and 22 mm tall. Wall thickness is about 3 mm. A C-shaped handle roughly 3 mm thick is attached to one side, protruding outward about 8 mm. The mug faces forward with the handle visible from the front.",
       "size_mm": {
-        "x": 20.0,
-        "y": 20.0,
-        "z": 25.0
+        "x": 26.0,
+        "y": 18.0,
+        "z": 22.0
       },
       "stated_axes": [],
       "features": [],
-      "support": "table",
+      "support": "round_table",
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "cat",
       "group": "cat",
       "method": "organic",
-      "description": "A cat sitting upright beside the table. The cat has a rounded body in a seated pose with a curved tail wrapping around one side, a head with pointed ears on top, and four visible front paws. The overall shape is compact and recognizable as a sitting cat.",
+      "description": "A cat sitting upright beside the table, facing forward. It has a rounded body with a curved back, a head with two pointed triangular ears on top, four paws resting on the ground with the front paws visible, and a tail curling around one side. The overall silhouette is compact and recognisably feline.",
       "size_mm": {
-        "x": 35.0,
-        "y": 15.0,
-        "z": 30.0
+        "x": 30.0,
+        "y": 35.0,
+        "z": 40.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [],
   "assumptions": [
-    "Mug is approximately 20 mm diameter and 25 mm tall",
-    "Cat is approximately 35 mm long, 15 mm wide, and 30 mm tall in a sitting pose"
+    "Mug size chosen as approximately 26 x 18 x 22 mm (including handle width).",
+    "Cat size chosen as approximately 30 x 35 x 40 mm in natural sitting proportions.",
+    "Table pedestal column diameter ~15 mm, tabletop thickness ~5 mm.",
+    "Base thickness chosen as 4 mm."
   ],
   "conflicts": [],
   "edit_numbers": []

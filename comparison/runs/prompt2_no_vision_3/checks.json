@@ -10,18 +10,18 @@
   "stop_reason": "all checks passed",
   "still_failing": [],
   "visual_remarks": [],
-  "steps": 16,
-  "revision_rounds": 6,
-  "model_calls": 33,
-  "tokens": 44396,
-  "cost_usd": 0.01593,
-  "seconds": 86.6,
+  "steps": 7,
+  "revision_rounds": 0,
+  "model_calls": 14,
+  "tokens": 18703,
+  "cost_usd": 0.003694,
+  "seconds": 26.5,
   "checks": [
     {
       "check": "closed_mesh",
       "applied_to": "scene",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=86587.5 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=60286.2 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
@@ -125,7 +125,7 @@
       "check": "printable",
       "applied_to": "scene",
       "passed": true,
-      "measured": "120.0 x 80.0 x 73.8 mm",
+      "measured": "120.0 x 80.0 x 68.8 mm",
       "limit": "200 x 200 x 200 mm",
       "advice": "Make the scene smaller."
     },
@@ -133,7 +133,7 @@
       "check": "closed_mesh",
       "applied_to": "round_table",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=21786.5 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=13265.3 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
@@ -181,7 +181,7 @@
       "check": "printable",
       "applied_to": "round_table",
       "passed": true,
-      "measured": "thinnest wall 4.00 mm",
+      "measured": "thinnest wall 3.00 mm",
       "limit": "at least 1.2 mm",
       "advice": "Make every wall, rod, leg and panel at least 1.5 mm thick."
     },
@@ -189,7 +189,7 @@
       "check": "closed_mesh",
       "applied_to": "mug",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=14717.4 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=1857.6 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
@@ -205,15 +205,15 @@
       "check": "planned_size",
       "applied_to": "mug",
       "passed": true,
-      "measured": "25.0 x 25.0 x 30.0 mm",
-      "limit": "25 x 25 x 30 mm, within 35%",
+      "measured": "20.0 x 14.4 x 25.0 mm",
+      "limit": "20 x 20 x 25 mm, within 35%",
       "advice": "Keep the outer size close to the planned size."
     },
     {
       "check": "printable",
       "applied_to": "mug",
       "passed": true,
-      "measured": "thinnest wall 24.98 mm",
+      "measured": "thinnest wall 1.50 mm",
       "limit": "at least 1.2 mm",
       "advice": "Make every wall, rod, leg and panel at least 1.5 mm thick."
     },
@@ -221,7 +221,7 @@
       "check": "closed_mesh",
       "applied_to": "cat",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=11806.6 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=6879.4 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
@@ -237,24 +237,24 @@
       "check": "planned_size",
       "applied_to": "cat",
       "passed": true,
-      "measured": "30.0 x 30.0 x 40.0 mm",
-      "limit": "30 x 30 x 40 mm, within 35%",
+      "measured": "25.0 x 30.0 x 40.0 mm",
+      "limit": "25 x 30 x 40 mm, within 35%",
       "advice": "Keep the outer size close to the planned size."
     },
     {
       "check": "round_trip",
       "applied_to": "scene.stl",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=86587.5 mm3; 1 solid bodies (1 separate surfaces)",
+      "measured": "watertight=True, consistent faces=True, volume=60286.2 mm3; 1 solid bodies (1 separate surfaces)",
       "limit": "loads, closed, one solid body",
       "advice": "Assemble the scene again."
     }
   ],
   "object_sha256": {
     "base": "f7a16eafae77bb0043181654dc348ffab80ff35827a5f8109ba67a467bef4865",
-    "round_table": "0e0aea8db4072c5c3e23ac2930d857df2eaaf944efd6dd8e3b924e47d6c4bdd1",
-    "mug": "a76fbf7cff0d1bf2a1127c6204f0b1b511d0304497ec020370e91174a9904685",
-    "cat": "9d50bbbf3baffc140fda51ea76cd8cd675106f5794cf1e0149efa6b8aa636891"
+    "round_table": "de987f3584f740603b9bc78507f5c6e3bdbad316335e6162e84be9d7c2169039",
+    "mug": "2f90ebe237888b3ac74443f63f1315a698fa62e06fd59b9e11581ea8b0c11e31",
+    "cat": "a76a3119ed868c6f666586b4dd3725b43a46ac00405c42a02d7eda960af6aae4"
   },
   "unchanged_since_edited_run": null
 }

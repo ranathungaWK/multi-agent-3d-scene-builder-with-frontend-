@@ -10,7 +10,7 @@
       "name": "cube",
       "group": "cube",
       "method": "cad",
-      "description": "A solid cube 20 mm on every side. A round hole 10 mm in diameter is drilled straight through it from the top face to the bottom face, centred on the cube.",
+      "description": "A solid cube, 20 mm on every side, with a round hole 10 mm in diameter drilled straight through it from top to bottom. The hole is centred in the cube.",
       "size_mm": {
         "x": 20.0,
         "y": 20.0,
@@ -35,13 +35,13 @@
       ],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [],
   "assumptions": [
-    "base thickness 4 mm",
-    "cube centred on the base"
+    "Base thickness chosen as 4 mm"
   ],
   "conflicts": [],
   "edit_numbers": []

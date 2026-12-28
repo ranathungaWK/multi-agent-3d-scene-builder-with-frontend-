@@ -5,11 +5,11 @@
       "name": "castle_gatehouse",
       "group": "castle_gatehouse",
       "method": "cad",
-      "description": "A castle gatehouse built as one solid body. A central wall block 50 mm wide (X), 20 mm deep (Y), and 40 mm tall (Z) sits at the base. Two cylindrical round towers, each 20 mm in diameter, are centred on the outer ends of the wall so that they overlap the wall by 1 mm along their inner faces, ensuring a single connected solid. The towers rise to 55 mm tall. Battlements (alternating merlons and crenels) are cut into the top edge of the wall and around the top rim of each tower. A rectangular arch opening, 18 mm wide and 25 mm tall, runs through the centre of the wall from front (-Y) to back (+Y), allowing passage. All parts are fused into one closed manifold solid. All walls and structural elements are at least 1.5 mm thick.",
+      "description": "A castle gatehouse consisting of a central wall section with battlements along the top and two round towers flanking it on either side. The central wall has a semicircular arch opening that can be seen through from front to back. Each round tower is taller than the connecting wall and rises above the battlement line, topped with a conical roof. The wall between the towers features crenellations (alternating merlons and crenels) along its upper edge.",
       "size_mm": {
-        "x": 90.0,
-        "y": 20.0,
-        "z": 55.0
+        "x": 80.0,
+        "y": 30.0,
+        "z": 65.0
       },
       "stated_axes": [],
       "features": [
@@ -17,29 +17,29 @@
           "kind": "opening",
           "count": 1,
           "axis": "y",
-          "diameter": 18.0,
-          "width": null,
-          "depth": null,
-          "height": null,
+          "diameter": 20.0,
+          "width": 20.0,
+          "depth": 30.0,
+          "height": 25.0,
           "handrail_side": null
         }
       ],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [],
   "assumptions": [
-    "Overall width chosen as 90 mm to fit two 20 mm towers plus a 50 mm wall section",
-    "Wall height chosen as 40 mm; towers rise to 55 mm so they are visibly taller",
-    "Wall depth (y) chosen as 20 mm for structural stability",
-    "Tower diameter chosen as 20 mm",
-    "Arch opening diameter chosen as 18 mm to leave sturdy walls on either side",
-    "Towers overlap the wall by 1 mm to guarantee a watertight single solid instead of merely touching.",
-    "Battlements are modelled as cuts into the existing solid rather than separate additive pieces, avoiding non-manifold edges.",
-    "Changed the arch from semicircular to rectangular to simplify geometry and ensure wall thickness constraints are met.",
-    "Ensured all remaining walls and battlements are at least 1.5 mm thick."
+    "Overall width of 80 mm chosen to accommodate two towers and a central wall section",
+    "Depth of 30 mm chosen for a sturdy gatehouse proportion",
+    "Height of 65 mm chosen so towers rise noticeably above the battlemented wall",
+    "Each round tower approximately 20 mm in diameter",
+    "Central wall approximately 40 mm wide between the towers",
+    "Arch opening 20 mm wide and 25 mm tall with a semicircular top",
+    "Battlements (merlons) approximately 5 mm wide and 5 mm tall",
+    "Towers extend about 15 mm above the wall battlements"
   ],
   "conflicts": [],
   "edit_numbers": []

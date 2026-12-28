@@ -10,7 +10,7 @@
       "name": "round_table",
       "group": "round_table",
       "method": "cad",
-      "description": "A round table with a circular top 60 mm in diameter and about 3 mm thick, supported by a single central pedestal column roughly 15 mm in diameter. The pedestal flares out to a round base foot about 30 mm in diameter at the bottom for stability.",
+      "description": "A round pedestal table with a circular tabletop 60 mm in diameter and 3 mm thick. A central cylindrical pedestal column 15 mm in diameter rises from the base to support the top. The total height from base surface to tabletop surface is 40 mm.",
       "size_mm": {
         "x": 60.0,
         "y": 60.0,
@@ -24,13 +24,14 @@
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "mug",
       "group": "mug",
       "method": "cad",
-      "description": "A cylindrical mug with an open top, approximately 18 mm in outer diameter and 22 mm tall, with walls about 2 mm thick. A D-shaped handle is attached to one side of the cylinder, protruding outward about 8 mm.",
+      "description": "A simple cylindrical mug with a flat bottom, open top, and a C-shaped handle on its side. The body is hollow with walls at least 2 mm thick. The handle is a loop approximately 12 mm tall attached to one side of the cylinder.",
       "size_mm": {
         "x": 18.0,
         "y": 18.0,
@@ -40,29 +41,33 @@
       "features": [],
       "support": "round_table",
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "cat",
       "group": "cat",
       "method": "organic",
-      "description": "A cat sitting upright beside the table, facing forward. It has a rounded body tapering upward to a head with two pointed triangular ears, a short muzzle, and a tail curling around its side. The front paws rest on the ground in front of it while the hindquarters sit flat.",
+      "description": "A cat sitting upright beside the table, facing forward. It has a rounded head with two pointed triangular ears, a compact torso resting on its haunches, a front pair of legs standing straight, and a tail curving around one side. The overall silhouette is recognisably feline in a classic seated pose.",
       "size_mm": {
-        "x": 25.0,
-        "y": 25.0,
-        "z": 35.0
+        "x": 30.0,
+        "y": 30.0,
+        "z": 40.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [],
   "assumptions": [
-    "Mug size chosen as 18 \u00d7 18 \u00d7 22 mm (diameter \u00d7 diameter \u00d7 height) to be proportional on a 60 mm table.",
-    "Cat size chosen as 25 \u00d7 25 \u00d7 35 mm (width \u00d7 depth \u00d7 height) to be proportional alongside the table."
+    "Mug size chosen as 18 x 18 x 22 mm to fit proportionally on the 60 mm tabletop.",
+    "Cat size chosen as 30 x 30 x 40 mm for natural sitting proportions.",
+    "Round table pedestal column diameter chosen as 15 mm.",
+    "Mug wall thickness and handle dimensions chosen for printability."
   ],
   "conflicts": [],
   "edit_numbers": []

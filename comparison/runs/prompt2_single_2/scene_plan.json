@@ -10,7 +10,7 @@
       "name": "table",
       "group": "table",
       "method": "cad",
-      "description": "A round table with a flat circular top 60 mm in diameter and a single central cylindrical column. The top is a 4 mm thick disc. The column is 10 mm in diameter and rises from the base to the underside of the top. The whole table is 40 mm high.",
+      "description": "A round table with a flat circular top 60 mm across and a single central pedestal leg that widens into a round foot at the bottom. The top is a thin disc about 4 mm thick, and the whole table is 40 mm high.",
       "size_mm": {
         "x": 60.0,
         "y": 60.0,
@@ -24,51 +24,49 @@
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "mug",
       "group": "mug",
       "method": "cad",
-      "description": "A small cylindrical mug with a flat bottom, straight walls and a C-shaped handle on its side. The mug is 18 mm in diameter and 20 mm high, with a 2 mm thick wall and a 2 mm floor. The handle is a ring 6 mm in outer diameter that sticks out from the side of the mug.",
+      "description": "A small cylindrical mug with a round handle on its side. The body is a hollow cylinder open at the top with a floor, and the handle is a ring that sticks out to the side. It is about 14 mm wide including the handle and 12 mm high.",
       "size_mm": {
-        "x": 18.0,
-        "y": 18.0,
-        "z": 20.0
+        "x": 14.0,
+        "y": 12.0,
+        "z": 12.0
       },
       "stated_axes": [],
       "features": [],
       "support": "table",
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "cat",
       "group": "cat",
       "method": "organic",
-      "description": "A small cat sitting upright, facing the front. It has a rounded body with a low rump at the back and an upright chest in front. Two straight front legs stand on the ground. The head is above the chest, slightly forward, with two pointed ears that stick up and out. A short tail curls around the side of the body. The cat is about 30 mm long, 20 mm wide and 35 mm high.",
+      "description": "A cat sitting upright beside the table. It has a rounded body, a head with long upright ears, a short muzzle with a nose, front legs reaching to the ground, a curled tail, and a small round tail tip. It is about 50 mm high.",
       "size_mm": {
-        "x": 20.0,
+        "x": 24.0,
         "y": 30.0,
-        "z": 35.0
+        "z": 50.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
-  "relations": [
-    {
-      "subject": "mug",
-      "kind": "not_touching",
-      "target": "cat"
-    }
-  ],
+  "relations": [],
   "assumptions": [
-    "mug is 18 mm diameter and 20 mm high",
-    "cat is 30 mm long, 20 mm wide and 35 mm high"
+    "mug is 14 mm wide and 12 mm high",
+    "cat is 24 mm wide, 30 mm deep and 50 mm high",
+    "base is 4 mm thick"
   ],
   "conflicts": [],
   "edit_numbers": []

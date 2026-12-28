@@ -10,55 +10,58 @@
       "name": "sofa",
       "group": "sofa",
       "method": "cad",
-      "description": "A low sofa with a rectangular seat, a backrest along the back edge, and two armrests on the left and right sides. The seat is 40 mm wide, 20 mm deep and 10 mm high. The backrest is 40 mm wide, 4 mm thick and 18 mm high. The armrests are 4 mm thick, 20 mm deep and 14 mm high. All parts are solid and at least 2 mm thick.",
+      "description": "A sturdy sofa with a wide seat, a backrest along the back, and two armrests on the left and right sides. The seat is low and deep, the backrest rises clearly above it, and the armrests are slightly lower than the back. All parts are solid and at least 2 mm thick.",
       "size_mm": {
-        "x": 40.0,
-        "y": 20.0,
-        "z": 18.0
+        "x": 55.0,
+        "y": 28.0,
+        "z": 22.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "coffee_table",
       "group": "coffee_table",
       "method": "cad",
-      "description": "A small rectangular coffee table with a flat top and four square legs. The top is 30 mm wide, 18 mm deep and 3 mm thick. The legs are 3 mm square and 8 mm high, placed near the corners. The table stands on the base.",
+      "description": "A low rectangular coffee table with a flat top and four square legs at the corners. The top is wide and shallow, and the legs are sturdy and evenly spaced.",
       "size_mm": {
-        "x": 30.0,
-        "y": 18.0,
-        "z": 11.0
+        "x": 35.0,
+        "y": 20.0,
+        "z": 12.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "floor_lamp",
       "group": "floor_lamp",
       "method": "cad",
-      "description": "A floor lamp with a round base, a thin vertical pole and a conical lampshade on top. The base is 14 mm in diameter and 3 mm high. The pole is 3 mm in diameter and 40 mm high. The shade is a cone 16 mm in diameter at the bottom, 8 mm at the top and 10 mm high. The lamp stands on the base.",
+      "description": "A tall floor lamp with a small round base, a thin vertical pole, and a wide conical shade on top. The shade is clearly wider than the pole and sits high above the base.",
       "size_mm": {
-        "x": 16.0,
-        "y": 16.0,
-        "z": 53.0
+        "x": 18.0,
+        "y": 18.0,
+        "z": 45.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "bookshelf",
       "group": "bookshelf",
       "method": "cad",
-      "description": "A tall bookshelf with four shelves, meaning five horizontal boards: a bottom, three dividers and a top. It has two side panels and a back panel. The shelf is 30 mm wide, 12 mm deep and 40 mm high. The boards are 2 mm thick and the side panels are 2 mm thick. The front is open.",
+      "description": "A tall rectangular bookshelf with four shelves, making five horizontal boards: a bottom, three dividers, and a top. The front is open, and the sides, back, and shelves are at least 2 mm thick.",
       "size_mm": {
         "x": 30.0,
         "y": 12.0,
@@ -69,7 +72,7 @@
         {
           "kind": "shelves",
           "count": 4,
-          "axis": "z",
+          "axis": "y",
           "diameter": null,
           "width": null,
           "depth": null,
@@ -79,7 +82,8 @@
       ],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [
@@ -115,10 +119,10 @@
     }
   ],
   "assumptions": [
-    "Sofa 40x20x18 mm",
-    "Coffee table 30x18x11 mm",
-    "Floor lamp 16x16x53 mm",
-    "Bookshelf 30x12x40 mm with four shelves (five boards)"
+    "sofa 55 x 28 x 22 mm",
+    "coffee_table 35 x 20 x 12 mm",
+    "floor_lamp 18 x 18 x 45 mm",
+    "bookshelf 30 x 12 x 40 mm"
   ],
   "conflicts": [],
   "edit_numbers": []

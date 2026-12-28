@@ -5,23 +5,23 @@
   "setup": "full",
   "injected_fault": null,
   "all_checks_passed": true,
-  "checks_passed": 29,
-  "checks_total": 29,
+  "checks_passed": 30,
+  "checks_total": 30,
   "stop_reason": "all checks passed",
   "still_failing": [],
   "visual_remarks": [],
-  "steps": 9,
-  "revision_rounds": 1,
-  "model_calls": 17,
-  "tokens": 20406,
-  "cost_usd": 0.007467,
-  "seconds": 39.1,
+  "steps": 8,
+  "revision_rounds": 0,
+  "model_calls": 16,
+  "tokens": 21679,
+  "cost_usd": 0.005421,
+  "seconds": 30.9,
   "checks": [
     {
       "check": "closed_mesh",
       "applied_to": "scene",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=66113.8 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=66319.4 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
@@ -35,19 +35,19 @@
     },
     {
       "check": "contact",
-      "applied_to": "round_table on base",
+      "applied_to": "table on base",
       "passed": true,
       "measured": "gap 0.000 mm",
       "limit": "at most 0.1 mm",
-      "advice": "Place round_table again so that it rests on base."
+      "advice": "Place table again so that it rests on base."
     },
     {
       "check": "contact",
-      "applied_to": "mug on round_table",
+      "applied_to": "mug on table",
       "passed": true,
       "measured": "gap 0.000 mm",
       "limit": "at most 0.1 mm",
-      "advice": "Place mug again so that it rests on round_table."
+      "advice": "Place mug again so that it rests on table."
     },
     {
       "check": "contact",
@@ -59,11 +59,11 @@
     },
     {
       "check": "overlap",
-      "applied_to": "base and round_table",
+      "applied_to": "base and table",
       "passed": true,
       "measured": "depth 0.100 mm",
       "limit": "at most 0.3 mm",
-      "advice": "Move base and round_table apart."
+      "advice": "Move base and table apart."
     },
     {
       "check": "overlap",
@@ -83,19 +83,19 @@
     },
     {
       "check": "overlap",
-      "applied_to": "round_table and mug",
+      "applied_to": "table and mug",
       "passed": true,
       "measured": "depth 0.100 mm",
       "limit": "at most 0.3 mm",
-      "advice": "Move round_table and mug apart."
+      "advice": "Move table and mug apart."
     },
     {
       "check": "overlap",
-      "applied_to": "round_table and cat",
+      "applied_to": "table and cat",
       "passed": true,
       "measured": "depth 0.000 mm",
       "limit": "at most 0.3 mm",
-      "advice": "Move round_table and cat apart."
+      "advice": "Move table and cat apart."
     },
     {
       "check": "overlap",
@@ -104,6 +104,14 @@
       "measured": "depth 0.000 mm",
       "limit": "at most 0.3 mm",
       "advice": "Move mug and cat apart."
+    },
+    {
+      "check": "position",
+      "applied_to": "cat beside table",
+      "passed": true,
+      "measured": "off by 0.00 mm",
+      "limit": "at most 0.6 mm",
+      "advice": "Move cat so that it is beside table."
     },
     {
       "check": "size",
@@ -125,21 +133,21 @@
       "check": "printable",
       "applied_to": "scene",
       "passed": true,
-      "measured": "120.0 x 80.0 x 61.8 mm",
+      "measured": "120.0 x 80.0 x 68.8 mm",
       "limit": "200 x 200 x 200 mm",
       "advice": "Make the scene smaller."
     },
     {
       "check": "closed_mesh",
-      "applied_to": "round_table",
+      "applied_to": "table",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=20682.8 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=16175.8 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
     {
       "check": "one_piece",
-      "applied_to": "round_table",
+      "applied_to": "table",
       "passed": true,
       "measured": "1 solid bodies (1 separate surfaces)",
       "limit": "exactly 1 solid body",
@@ -147,7 +155,7 @@
     },
     {
       "check": "size",
-      "applied_to": "round_table",
+      "applied_to": "table",
       "passed": true,
       "measured": "x size 59.99 mm",
       "limit": "60 mm, within 0.50 mm",
@@ -155,7 +163,7 @@
     },
     {
       "check": "size",
-      "applied_to": "round_table",
+      "applied_to": "table",
       "passed": true,
       "measured": "y size 59.99 mm",
       "limit": "60 mm, within 0.50 mm",
@@ -163,7 +171,7 @@
     },
     {
       "check": "size",
-      "applied_to": "round_table",
+      "applied_to": "table",
       "passed": true,
       "measured": "z size 40.00 mm",
       "limit": "40 mm, within 0.50 mm",
@@ -171,7 +179,7 @@
     },
     {
       "check": "planned_size",
-      "applied_to": "round_table",
+      "applied_to": "table",
       "passed": true,
       "measured": "60.0 x 60.0 x 40.0 mm",
       "limit": "60 x 60 x 40 mm, within 35%",
@@ -179,7 +187,7 @@
     },
     {
       "check": "printable",
-      "applied_to": "round_table",
+      "applied_to": "table",
       "passed": true,
       "measured": "thinnest wall 4.00 mm",
       "limit": "at least 1.2 mm",
@@ -189,7 +197,7 @@
       "check": "closed_mesh",
       "applied_to": "mug",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=2019.8 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=4343.4 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
@@ -205,8 +213,8 @@
       "check": "planned_size",
       "applied_to": "mug",
       "passed": true,
-      "measured": "20.0 x 15.0 x 18.0 mm",
-      "limit": "15 x 15 x 18 mm, within 35%",
+      "measured": "30.0 x 20.0 x 25.0 mm",
+      "limit": "30 x 20 x 25 mm, within 35%",
       "advice": "Keep the outer size close to the planned size."
     },
     {
@@ -221,7 +229,7 @@
       "check": "closed_mesh",
       "applied_to": "cat",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=5101.6 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=7474.1 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
@@ -237,24 +245,24 @@
       "check": "planned_size",
       "applied_to": "cat",
       "passed": true,
-      "measured": "25.0 x 25.0 x 35.0 mm",
-      "limit": "25 x 25 x 35 mm, within 35%",
+      "measured": "25.0 x 30.0 x 40.0 mm",
+      "limit": "25 x 30 x 40 mm, within 35%",
       "advice": "Keep the outer size close to the planned size."
     },
     {
       "check": "round_trip",
       "applied_to": "scene.stl",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=66113.8 mm3; 1 solid bodies (1 separate surfaces)",
+      "measured": "watertight=True, consistent faces=True, volume=66319.4 mm3; 1 solid bodies (1 separate surfaces)",
       "limit": "loads, closed, one solid body",
       "advice": "Assemble the scene again."
     }
   ],
   "object_sha256": {
     "base": "f7a16eafae77bb0043181654dc348ffab80ff35827a5f8109ba67a467bef4865",
-    "round_table": "e8116d561d14dbcb542bab811d9e9e378556d98d93d553ce0e1271856e8036cf",
-    "mug": "ff1e14144d3aaa338217e62e2496267fce6c421be1ce925109b3638207afb1a6",
-    "cat": "4193f49df978dda370b5fbbff5b0693d62d915c2bd26d87c2c42b0f928d0424e"
+    "table": "b902ae3b5614b8b0d817a9c81caf2b45d90da583743ae62f8e76965f33681581",
+    "mug": "8a26bb3741a7dd2cc85cdef3b0dfde820510a300797dcb7b4ab82f0021d4f671",
+    "cat": "1f0645b1df646cf2128ca36e4d3f1a34cbf04e549dcbaa32d9a5d164e78ea5a6"
   },
   "unchanged_since_edited_run": null
 }

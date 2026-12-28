@@ -2,10 +2,10 @@
   "base": null,
   "objects": [
     {
-      "name": "straight_staircase",
-      "group": "straight_staircase",
+      "name": "staircase",
+      "group": "staircase",
       "method": "cad",
-      "description": "A straight staircase climbing towards +Y with ten rectangular steps. Each step is a solid block; the staircase has a handrail on the left side (-X) consisting of a thin vertical post at the bottom and top connected by a sloped rail bar running parallel to the stair incline.",
+      "description": "A straight staircase climbing towards +Y with ten uniform rectangular steps. Each step is a solid block 30 mm wide, 5 mm high and 8 mm deep. A handrail runs along the left (-X) side, consisting of vertical posts at each step connected by a horizontal rail approximately 3 mm thick.",
       "size_mm": {
         "x": 31.9,
         "y": 80.0,
@@ -26,14 +26,15 @@
       ],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [],
   "assumptions": [
-    "Total height of staircase: 10 \u00d7 5 = 50 mm (z)",
-    "Total depth of staircase: 10 \u00d7 8 = 80 mm (y)",
-    "Handrail posts are 2 mm thick and extend above the steps for grip"
+    "Total height is 50 mm (10 steps \u00d7 5 mm)",
+    "Total depth is 80 mm (10 steps \u00d7 8 mm)",
+    "Handrail posts and rail are approximately 3 mm thick"
   ],
   "conflicts": [],
   "edit_numbers": []

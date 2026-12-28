@@ -5,7 +5,7 @@
       "name": "staircase",
       "group": "staircase",
       "method": "cad",
-      "description": "A straight flight of ten steps climbing towards the back (+Y). Each step is 30 mm wide, 5 mm high and 8 mm deep, so the flight is 30 mm wide, 80 mm deep and 50 mm high. A handrail stands on the left (-X) side outside the steps, rising along the flight on posts and ending clearly above the top step.",
+      "description": "A straight flight of ten steps climbing towards +Y, each step 30 mm wide in x, 5 mm high in z and 8 mm deep in y, built as solid stacked blocks so the flight reads as one connected staircase. A handrail stands on the left (-X) side outside the steps, rising along the flight on two posts that reach the ground and ending clearly above the top step. The steps keep their full 30 mm width and the handrail is at least 2 mm thick.",
       "size_mm": {
         "x": 31.9,
         "y": 80.0,
@@ -26,12 +26,14 @@
       ],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [],
   "assumptions": [
-    "Handrail height chosen at 12 mm above the steps, with 2 mm thick posts and rail."
+    "handrail height above the top step chosen as 12 mm",
+    "handrail posts and rail at least 2 mm thick"
   ],
   "conflicts": [],
   "edit_numbers": []

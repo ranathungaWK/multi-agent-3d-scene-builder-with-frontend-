@@ -1,7 +1,7 @@
 {
   "base": {
-    "width": 192.0,
-    "depth": 172.0,
+    "width": 200.0,
+    "depth": 184.0,
     "thickness": 3.0,
     "stated": false
   },
@@ -10,35 +10,36 @@
       "name": "rabbit",
       "group": "rabbit",
       "method": "organic",
-      "description": "A small sitting rabbit facing front (-Y). It has a rounded body, an upright chest, two long ears sticking up from its head, a short muzzle, four legs (straight front legs and folded back legs), and a small fluffy tail at the back. The pose is calm and stable on the ground.",
+      "description": "A cute sitting rabbit with a round body, upright long ears with rounded ends, a short face, small front legs, broad back feet and a round fluffy tail. It sits facing the front (-Y) with its middle on x = 0.",
       "size_mm": {
         "x": 30.0,
         "y": 40.0,
-        "z": 45.0
+        "z": 50.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
-      "name": "log",
-      "group": "log",
+      "name": "hollow_log",
+      "group": "hollow_log",
       "method": "cad",
-      "description": "A horizontal cylindrical log lying on the ground with its axis along x (left to right). Both ends show flat circular faces with a ring of wood grain. A large round hole runs through the centre along x, making it a hollow tunnel you can see straight through. The outer surface is slightly rough but simple.",
+      "description": "A short horizontal log lying on its side, with a round outer surface and a hollow opening through its length. The opening is visible from the front and back. The log is about 60 mm long, 30 mm in diameter and 25 mm tall, with a 16 mm diameter hole through it.",
       "size_mm": {
         "x": 60.0,
         "y": 30.0,
-        "z": 30.0
+        "z": 25.0
       },
       "stated_axes": [],
       "features": [
         {
           "kind": "opening",
           "count": 1,
-          "axis": "x",
-          "diameter": 18.0,
+          "axis": "y",
+          "diameter": 16.0,
           "width": null,
           "depth": null,
           "height": null,
@@ -47,83 +48,67 @@
       ],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
+    },
+    {
+      "name": "mushroom",
+      "group": "mushroom",
+      "method": "cad",
+      "description": "A small mushroom with a thick stem and a wide, flat cap on top. The cap is at least twice as wide as the stem. Each mushroom is about 20 mm tall and 22 mm wide.",
+      "size_mm": {
+        "x": 22.0,
+        "y": 22.0,
+        "z": 20.0
+      },
+      "stated_axes": [],
+      "features": [],
+      "support": null,
+      "inside": null,
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "mushroom_1",
       "group": "mushroom",
-      "method": "organic",
-      "description": "A small mushroom with a thick, slightly tapered stem and a wide, flat cap on top. The cap is clearly wider than the stem and sits directly above it. The shape is smooth and sturdy for printing.",
+      "method": "cad",
+      "description": "A small mushroom with a thick stem and a wide, flat cap on top. The cap is at least twice as wide as the stem. Each mushroom is about 20 mm tall and 22 mm wide.",
       "size_mm": {
-        "x": 18.0,
-        "y": 18.0,
-        "z": 22.0
+        "x": 22.0,
+        "y": 22.0,
+        "z": 20.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "mushroom_2",
       "group": "mushroom",
-      "method": "organic",
-      "description": "A small mushroom with a thick, slightly tapered stem and a wide, flat cap on top. The cap is clearly wider than the stem and sits directly above it. The shape is smooth and sturdy for printing.",
+      "method": "cad",
+      "description": "A small mushroom with a thick stem and a wide, flat cap on top. The cap is at least twice as wide as the stem. Each mushroom is about 20 mm tall and 22 mm wide.",
       "size_mm": {
-        "x": 18.0,
-        "y": 18.0,
-        "z": 22.0
+        "x": 22.0,
+        "y": 22.0,
+        "z": 20.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
-    },
-    {
-      "name": "mushroom_3",
-      "group": "mushroom",
-      "method": "organic",
-      "description": "A small mushroom with a thick, slightly tapered stem and a wide, flat cap on top. The cap is clearly wider than the stem and sits directly above it. The shape is smooth and sturdy for printing.",
-      "size_mm": {
-        "x": 18.0,
-        "y": 18.0,
-        "z": 22.0
-      },
-      "stated_axes": [],
-      "features": [],
-      "support": null,
-      "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
-  "relations": [
-    {
-      "subject": "rabbit",
-      "kind": "beside",
-      "target": "log"
-    },
-    {
-      "subject": "mushroom_1",
-      "kind": "in_front_of",
-      "target": "rabbit"
-    },
-    {
-      "subject": "mushroom_2",
-      "kind": "in_front_of",
-      "target": "log"
-    },
-    {
-      "subject": "mushroom_3",
-      "kind": "in_front_of",
-      "target": "log"
-    }
-  ],
+  "relations": [],
   "assumptions": [
-    "Rabbit about 30 x 40 x 45 mm",
-    "Log about 60 x 30 x 30 mm with an 18 mm through-hole",
-    "Mushrooms about 18 x 18 x 22 mm each",
+    "Rabbit is 30 x 40 x 50 mm.",
+    "Hollow log is 60 x 30 x 25 mm with a 16 mm diameter opening along y.",
+    "Mushrooms are 22 x 22 x 20 mm each.",
+    "Three mushrooms are placed in front of the rabbit and log.",
     "A thin base was added, because separate objects must form one piece."
   ],
   "conflicts": [],

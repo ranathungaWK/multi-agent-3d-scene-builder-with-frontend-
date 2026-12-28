@@ -40,17 +40,17 @@ stylised.
 
 ## Results
 
-All eight prompts and all four injected faults pass every check. In 54 comparison runs **the extra agents were not worth
-it**: one model with the same tools also passed 18 of 18 runs, at the same cost and in half the time
-([details](COMPARISON.md)). The checks and error messages did more for quality than the number of agents.
+All eight prompts and all four injected faults pass every check. In 54 comparison runs **the extra agents did not improve
+quality, but cut the cost by more than half**: one model with the same tools also passed 18 of 18 runs in the same time,
+at $0.0098 a run against $0.0044 ([details](COMPARISON.md)). The checks did more for quality than the number of agents.
 
 ## What still fails
 
-- **Parts that are not measured can be missing.** All nine gatehouses in the comparison pass, but only five look right.
+- **Parts that are not measured can be missing.** In the comparison, 3 of 54 scenes pass but look wrong.
 - **The critic is not reliable.** It misses faults, reports some that do not exist, and gives in after two rounds. Its
   open remarks are listed in the report.
 - **Details can be in the wrong place:** a cube with cut corners once came out with cut edges, and passed.
-- **Animals look alike:** a seal came out close to a bear.
+- **Animals are simple:** one rabbit in the comparison looks like a cat.
 - **Help in the instructions:** they contain patterns for stairs, arches, houses, cars and mugs. Other shapes depend on the
   model alone. A [round of 143 test runs](QA_REPORT.md) found and fixed more than 20 bugs.
 - **Next step:** turn named parts ("battlements", "railing") into measurable checks, so that code can prove them.

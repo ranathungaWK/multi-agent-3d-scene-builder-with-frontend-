@@ -2,7 +2,7 @@
   "base": {
     "width": 150.0,
     "depth": 120.0,
-    "thickness": 4.0,
+    "thickness": 6.0,
     "stated": true
   },
   "objects": [
@@ -10,66 +10,69 @@
       "name": "sofa",
       "group": "sofa",
       "method": "cad",
-      "description": "A rectangular sofa with a flat seat, a backrest along the back (+Y side), and two armrests on the left and right sides. The backrest is taller than the seat and armrests. The seat is a wide flat platform, and the armrests are short vertical blocks on each end.",
+      "description": "A three-seat sofa facing the front (-Y). It has a wide seat cushion, a backrest that rises above the seat, two armrests at the left and right ends, and four short legs. The backrest is clearly taller than the seat and the armrests are lower than the backrest. All walls and legs are at least 2 mm thick.",
       "size_mm": {
-        "x": 50.0,
-        "y": 25.0,
-        "z": 20.0
+        "x": 60.0,
+        "y": 30.0,
+        "z": 30.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "coffee_table",
       "group": "coffee_table",
       "method": "cad",
-      "description": "A simple rectangular coffee table with a flat top surface and four short legs at the corners. The top is a thin horizontal slab and the legs are small vertical posts.",
+      "description": "A low rectangular coffee table with a flat top and four legs. The top is wider than it is deep and the legs are short, so the table is clearly lower than the sofa. The top has a small lip around its edge. All legs are at least 2 mm thick.",
       "size_mm": {
-        "x": 30.0,
-        "y": 20.0,
-        "z": 12.0
+        "x": 40.0,
+        "y": 25.0,
+        "z": 15.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "floor_lamp",
       "group": "floor_lamp",
       "method": "cad",
-      "description": "A tall floor lamp with a small round base, a thin vertical pole, and a cone-shaped lampshade on top. The pole is slender and the shade is a truncated cone wider at the bottom.",
+      "description": "A tall floor lamp with a small round base, a thin vertical pole and a conical lampshade at the top. The pole is at least 2 mm thick and the shade is wider than the pole. The lamp is the tallest object in the scene.",
       "size_mm": {
-        "x": 12.0,
-        "y": 12.0,
-        "z": 45.0
+        "x": 20.0,
+        "y": 20.0,
+        "z": 60.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "bookshelf",
       "group": "bookshelf",
       "method": "cad",
-      "description": "A tall rectangular bookshelf with four horizontal shelves (five levels: bottom, three dividers, and top). The front (-Y side) is open so the shelves are visible. Two vertical side panels and a back panel enclose the shelves.",
+      "description": "A tall bookshelf with four shelf levels, meaning five horizontal boards (bottom, three dividers and top) with an open front (-Y). It has two side panels and a back panel. The shelves are evenly spaced and the whole unit is taller than the sofa. All panels are at least 2 mm thick.",
       "size_mm": {
-        "x": 35.0,
-        "y": 15.0,
-        "z": 40.0
+        "x": 30.0,
+        "y": 20.0,
+        "z": 50.0
       },
       "stated_axes": [],
       "features": [
         {
           "kind": "shelves",
           "count": 4,
-          "axis": "z",
+          "axis": "y",
           "diameter": null,
           "width": null,
           "depth": null,
@@ -79,7 +82,8 @@
       ],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [
@@ -115,10 +119,10 @@
     }
   ],
   "assumptions": [
-    "Sofa is 50x25x20 mm",
-    "Coffee table is 30x20x12 mm",
-    "Floor lamp is 12x12x45 mm",
-    "Bookshelf is 35x15x40 mm with 4 shelves"
+    "sofa 60 x 30 x 30 mm",
+    "coffee_table 40 x 25 x 15 mm",
+    "floor_lamp 20 x 20 x 60 mm",
+    "bookshelf 30 x 20 x 50 mm with 4 shelves"
   ],
   "conflicts": [],
   "edit_numbers": []

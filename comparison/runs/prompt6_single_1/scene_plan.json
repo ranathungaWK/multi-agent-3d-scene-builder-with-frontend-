@@ -1,15 +1,20 @@
 {
-  "base": null,
+  "base": {
+    "width": 140.0,
+    "depth": 110.0,
+    "thickness": 6.0,
+    "stated": false
+  },
   "objects": [
     {
       "name": "gatehouse",
       "group": "gatehouse",
       "method": "cad",
-      "description": "A castle gatehouse: a central wall block with a round arch opening through it at ground level, flanked by two taller round towers on the left and right. The wall and towers are topped with battlements (merlons and crenels) along their top edges. The towers are wider and taller than the central wall, and the arch is a clear see-through opening in the middle of the wall.",
+      "description": "A gatehouse with a central wall and two round towers at its left and right ends. Each tower is a cylinder taller than the wall, with a crenellated top of alternating merlons and gaps. The wall between the towers is lower, and its top edge carries a row of battlements. A rounded arch is cut through the middle of the wall, opening from front to back so it can be seen through. The towers stand at the outer ends and the arch sits between them.",
       "size_mm": {
         "x": 120.0,
         "y": 40.0,
-        "z": 80.0
+        "z": 70.0
       },
       "stated_axes": [],
       "features": [
@@ -17,24 +22,23 @@
           "kind": "opening",
           "count": 1,
           "axis": "y",
-          "diameter": 24.0,
-          "width": 24.0,
-          "depth": 40.0,
-          "height": 30.0,
+          "diameter": null,
+          "width": null,
+          "depth": null,
+          "height": null,
           "handrail_side": null
         }
       ],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [],
   "assumptions": [
-    "Gatehouse is 120 mm wide (x), 40 mm deep (y) and 80 mm tall (z).",
-    "Two round towers are 30 mm in diameter and 80 mm tall, placed at the left and right ends of the wall.",
-    "Central wall is 60 mm wide, 40 mm deep and 60 mm tall, with a 24 mm wide and 30 mm tall arch opening through it.",
-    "Battlements are 4 mm wide merlons, 6 mm tall, spaced along the top of the wall and towers."
+    "Gatehouse outer size 120 x 40 x 70 mm, towers 30 mm diameter and 70 mm high, wall 40 mm high, arch 24 mm wide and 30 mm high",
+    "Base plate 140 x 110 x 6 mm"
   ],
   "conflicts": [],
   "edit_numbers": []

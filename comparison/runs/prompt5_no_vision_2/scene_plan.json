@@ -1,7 +1,7 @@
 {
   "base": {
-    "width": 164.0,
-    "depth": 129.0,
+    "width": 134.0,
+    "depth": 169.0,
     "thickness": 3.0,
     "stated": false
   },
@@ -10,35 +10,36 @@
       "name": "rabbit",
       "group": "rabbit",
       "method": "organic",
-      "description": "A rabbit sitting upright on its hind legs with its front paws resting on the ground. It has a rounded body, two long upright ears, a small round tail at the back, and a slightly tilted head with visible eyes and a small nose. The overall pose is alert and naturalistic.",
+      "description": "A rabbit sitting upright on its hind legs, facing the front (-Y). It has a rounded body, a round head with two long upright ears, short forelegs tucked close to the chest, and a small round tail at the back. The overall form is compact and sturdy, suitable for 3D printing.",
       "size_mm": {
-        "x": 30.0,
-        "y": 25.0,
+        "x": 25.0,
+        "y": 35.0,
         "z": 40.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "hollow_log",
       "group": "hollow_log",
       "method": "cad",
-      "description": "A cylindrical log lying horizontally along the X axis with a large circular hole hollowed through its length from one end to the other. The outer surface has subtle bark-like ridges. The hollow bore runs the full length of the log, visible from both ends.",
+      "description": "A horizontal log lying on its side, with a cylindrical hollow opening running through its length along the Y axis. The outer surface has subtle bark-like ridges. The hollow interior is visible from both ends, creating a tunnel-like opening.",
       "size_mm": {
-        "x": 50.0,
-        "y": 20.0,
-        "z": 20.0
+        "x": 25.0,
+        "y": 50.0,
+        "z": 25.0
       },
       "stated_axes": [],
       "features": [
         {
           "kind": "opening",
           "count": 1,
-          "axis": "x",
-          "diameter": 12.0,
+          "axis": "y",
+          "diameter": 15.0,
           "width": null,
           "depth": null,
           "height": null,
@@ -47,13 +48,31 @@
       ],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
+    },
+    {
+      "name": "mushroom",
+      "group": "mushroom",
+      "method": "organic",
+      "description": "A classic mushroom with a rounded dome cap sitting on a thick cylindrical stem. The cap overhangs the stem slightly, giving a recognizable toadstool silhouette. The stem is sturdy and short.",
+      "size_mm": {
+        "x": 12.0,
+        "y": 12.0,
+        "z": 15.0
+      },
+      "stated_axes": [],
+      "features": [],
+      "support": null,
+      "inside": null,
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "mushroom_1",
       "group": "mushroom",
       "method": "organic",
-      "description": "A mushroom with a rounded convex cap sitting atop a thick cylindrical stem. The cap is wider than the stem and has a smooth dome shape. The stem tapers slightly toward the base.",
+      "description": "A classic mushroom with a rounded dome cap sitting on a thick cylindrical stem. The cap overhangs the stem slightly, giving a recognizable toadstool silhouette. The stem is sturdy and short.",
       "size_mm": {
         "x": 12.0,
         "y": 12.0,
@@ -63,13 +82,14 @@
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "mushroom_2",
       "group": "mushroom",
       "method": "organic",
-      "description": "A mushroom with a rounded convex cap sitting atop a thick cylindrical stem. The cap is wider than the stem and has a smooth dome shape. The stem tapers slightly toward the base.",
+      "description": "A classic mushroom with a rounded dome cap sitting on a thick cylindrical stem. The cap overhangs the stem slightly, giving a recognizable toadstool silhouette. The stem is sturdy and short.",
       "size_mm": {
         "x": 12.0,
         "y": 12.0,
@@ -79,23 +99,8 @@
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
-    },
-    {
-      "name": "mushroom_3",
-      "group": "mushroom",
-      "method": "organic",
-      "description": "A mushroom with a rounded convex cap sitting atop a thick cylindrical stem. The cap is wider than the stem and has a smooth dome shape. The stem tapers slightly toward the base.",
-      "size_mm": {
-        "x": 12.0,
-        "y": 12.0,
-        "z": 15.0
-      },
-      "stated_axes": [],
-      "features": [],
-      "support": null,
-      "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [
@@ -105,9 +110,24 @@
       "target": "hollow_log"
     },
     {
+      "subject": "mushroom",
+      "kind": "in_front_of",
+      "target": "rabbit"
+    },
+    {
+      "subject": "mushroom",
+      "kind": "in_front_of",
+      "target": "hollow_log"
+    },
+    {
       "subject": "mushroom_1",
       "kind": "in_front_of",
       "target": "rabbit"
+    },
+    {
+      "subject": "mushroom_1",
+      "kind": "in_front_of",
+      "target": "hollow_log"
     },
     {
       "subject": "mushroom_2",
@@ -115,17 +135,16 @@
       "target": "rabbit"
     },
     {
-      "subject": "mushroom_3",
+      "subject": "mushroom_2",
       "kind": "in_front_of",
-      "target": "rabbit"
+      "target": "hollow_log"
     }
   ],
   "assumptions": [
-    "Rabbit sized at 30x25x40 mm as a medium organic figure",
-    "Hollow log sized at 50x20x20 mm with a 12 mm diameter bore",
-    "Each mushroom sized at 12x12x15 mm",
-    "Three mushrooms spaced evenly in front of the rabbit and log with at least 4 mm between them",
-    "No base specified in the request",
+    "Rabbit size chosen as 25 x 35 x 40 mm with natural proportions (sitting upright, taller than wide).",
+    "Hollow log size chosen as 25 x 50 x 25 mm, a horizontal cylinder with a 15 mm diameter opening along Y.",
+    "Mushroom size chosen as 12 x 12 x 15 mm each, a small classic toadstool shape.",
+    "All objects sized to fit within 200 x 200 x 200 mm and leave at least 4 mm spacing.",
     "A thin base was added, because separate objects must form one piece."
   ],
   "conflicts": [],

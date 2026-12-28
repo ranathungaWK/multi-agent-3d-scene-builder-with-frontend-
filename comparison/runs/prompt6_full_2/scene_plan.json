@@ -5,11 +5,11 @@
       "name": "castle_gatehouse",
       "group": "castle_gatehouse",
       "method": "cad",
-      "description": "A castle gatehouse consisting of a thick rectangular wall section with battlements (alternating merlons and crenels) along the top edge. Two round towers flank the wall on either side, each significantly taller than the wall and projecting forward beyond the wall face. Each tower is a simple cylinder. A semicircular arch opening cuts through the centre of the wall from front to back, wide enough for passage.",
+      "description": "A rectangular curtain wall with battlements along its top edge. A semicircular arch opening (axis y) is cut through the centre of the wall so you can see through it. Two round towers rise taller than the wall and project forward (-Y) beyond the front face of the wall, one on each side. Each tower has a flat top with battlements around its rim.",
       "size_mm": {
         "x": 80.0,
         "y": 25.0,
-        "z": 70.0
+        "z": 60.0
       },
       "stated_axes": [],
       "features": [
@@ -20,24 +20,24 @@
           "diameter": 20.0,
           "width": 20.0,
           "depth": 25.0,
-          "height": 30.0,
+          "height": 25.0,
           "handrail_side": null
         }
       ],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
   "relations": [],
   "assumptions": [
-    "Wall width (x) chosen as 80 mm to fit two round towers of ~20 mm diameter on each side within the 200 mm limit.",
-    "Wall depth (y) chosen as 25 mm for structural sturdiness.",
-    "Overall height (z) chosen as 70 mm: towers rise well above the wall which is about 45 mm tall.",
-    "Arch opening is 20 mm wide, 30 mm tall, cutting through the full 25 mm wall depth.",
-    "Each round tower is approximately 20 mm in diameter and rises to the full 70 mm height with a conical roof cap.",
-    "Battlement merlons are approximately 5 mm wide with 5 mm gaps, 5 mm tall.",
-    "Simplified the description by removing the conical roofs and the battlements at the base of the towers, which likely caused the non-watertight mesh due to complex edge intersections. The battlements along the main wall are kept as they are explicitly requested. The arch opening is kept as it is explicitly requested. All dimensions remain unchanged."
+    "Wall width chosen as 80 mm to fit two towers comfortably",
+    "Wall depth (thickness in Y) chosen as 25 mm for structural stability",
+    "Overall height chosen as 60 mm with towers reaching the top",
+    "Arch opening diameter chosen as 20 mm",
+    "Each round tower diameter chosen as 20 mm, projecting forward of the wall by about 10 mm",
+    "Battlement merlon height chosen as 5 mm with gaps between merlons"
   ],
   "conflicts": [],
   "edit_numbers": []

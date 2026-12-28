@@ -8,9 +8,9 @@
   "correct": true,
   "problems": [],
   "visual_faults": 0,
-  "revision_rounds": 3,
-  "cost_usd": 0.010112,
-  "seconds": 40.1,
-  "model_calls": 19,
+  "revision_rounds": 0,
+  "cost_usd": 0.003414,
+  "seconds": 22.7,
+  "model_calls": 11,
   "stop_reason": "all checks passed"
 }

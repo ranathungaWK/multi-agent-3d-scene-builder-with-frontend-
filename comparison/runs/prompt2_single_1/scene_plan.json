@@ -10,7 +10,7 @@
       "name": "table",
       "group": "table",
       "method": "cad",
-      "description": "A round table with a flat circular top and a single central cylindrical pedestal leg that reaches the ground. The top is a thin disc, the leg is a sturdy column about a quarter of the top diameter, and a small foot ring at the bottom keeps it stable.",
+      "description": "A round table with a flat circular top 60 mm in diameter and a total height of 40 mm. It has a central cylindrical column and a flat circular foot at the bottom. The top is a thin disc, the column is a narrower cylinder, and the foot is a wider flat disc.",
       "size_mm": {
         "x": 60.0,
         "y": 60.0,
@@ -24,46 +24,60 @@
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "mug",
       "group": "mug",
       "method": "cad",
-      "description": "A small cylindrical mug with a hollow interior, a flat floor and a C-shaped handle on its side. The handle is a curved bracket that sticks out clearly from the wall. The mug is open at the top.",
+      "description": "A small cylindrical mug with a handle on its right side. The body is a short cylinder, the handle is a small ring or bracket attached to the side, and the top is open.",
       "size_mm": {
-        "x": 16.0,
-        "y": 16.0,
-        "z": 18.0
+        "x": 14.0,
+        "y": 12.0,
+        "z": 12.0
       },
       "stated_axes": [],
       "features": [],
       "support": "table",
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     },
     {
       "name": "cat",
       "group": "cat",
       "method": "organic",
-      "description": "A cat sitting upright beside the table, facing the front. It has a rounded body, an upright chest, a head with two pointed ears, a short muzzle, a tail curled around its front paws, and four folded legs. The pose is a classic sitting cat with the rump low and the head held high.",
+      "description": "A sitting cat with a rounded body, a head with two pointed ears, a short nose, and a tail curling around to the front. The cat sits upright with its front legs straight and back legs tucked, facing the front (-Y).",
       "size_mm": {
-        "x": 24.0,
-        "y": 30.0,
-        "z": 34.0
+        "x": 30.0,
+        "y": 35.0,
+        "z": 50.0
       },
       "stated_axes": [],
       "features": [],
       "support": null,
       "inside": null,
-      "cavity_mm": null
+      "cavity_mm": null,
+      "copies": 1
     }
   ],
-  "relations": [],
+  "relations": [
+    {
+      "subject": "mug",
+      "kind": "in_front_of",
+      "target": "cat"
+    },
+    {
+      "subject": "cat",
+      "kind": "beside",
+      "target": "table"
+    }
+  ],
   "assumptions": [
-    "mug is 16 mm across and 18 mm high",
-    "cat is 24 mm wide, 30 mm deep and 34 mm high",
-    "base is 4 mm thick"
+    "Mug is 14 mm wide, 12 mm deep, 12 mm high",
+    "Cat is 30 mm wide, 35 mm deep, 50 mm high",
+    "Base thickness is 4 mm"
   ],
   "conflicts": [],
   "edit_numbers": []

@@ -9,8 +9,8 @@
   "problems": [],
   "visual_faults": 0,
   "revision_rounds": 1,
-  "cost_usd": 0.006307,
-  "seconds": 46.9,
+  "cost_usd": 0.004713,
+  "seconds": 30.8,
   "model_calls": 18,
   "stop_reason": "all checks passed"
 }

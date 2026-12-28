@@ -5,23 +5,23 @@
   "setup": "single",
   "injected_fault": null,
   "all_checks_passed": true,
-  "checks_passed": 15,
-  "checks_total": 15,
+  "checks_passed": 13,
+  "checks_total": 13,
   "stop_reason": "all checks passed",
   "still_failing": [],
   "visual_remarks": [],
-  "steps": 4,
+  "steps": 5,
   "revision_rounds": 0,
-  "model_calls": 4,
-  "tokens": 17897,
-  "cost_usd": 0.002837,
-  "seconds": 13.5,
+  "model_calls": 6,
+  "tokens": 46436,
+  "cost_usd": 0.004516,
+  "seconds": 11.8,
   "checks": [
     {
       "check": "closed_mesh",
       "applied_to": "scene",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=127202.6 mm3",
+      "measured": "watertight=True, consistent faces=True, volume=67443.4 mm3",
       "limit": "watertight, consistent faces, volume above 0",
       "advice": "Rebuild this object as one closed solid. Usually two parts only touch along an edge or a face: make them overlap by 0.5 mm."
     },
@@ -34,26 +34,10 @@
       "advice": "Place the objects so that each one rests on its support."
     },
     {
-      "check": "contact",
-      "applied_to": "staircase on base",
-      "passed": true,
-      "measured": "gap 0.000 mm",
-      "limit": "at most 0.1 mm",
-      "advice": "Place staircase again so that it rests on base."
-    },
-    {
-      "check": "overlap",
-      "applied_to": "base and staircase",
-      "passed": true,
-      "measured": "depth 0.100 mm",
-      "limit": "at most 0.3 mm",
-      "advice": "Move base and staircase apart."
-    },
-    {
       "check": "printable",
       "applied_to": "scene",
       "passed": true,
-      "measured": "100.0 x 100.0 x 69.4 mm",
+      "measured": "31.9 x 80.6 x 63.5 mm",
       "limit": "200 x 200 x 200 mm",
       "advice": "Make the scene smaller."
     },
@@ -110,7 +94,7 @@
       "applied_to": "staircase",
       "passed": true,
       "measured": "31.9 x 80.6 x 63.5 mm",
-      "limit": "34 x 80 x 65 mm, within 35%",
+      "limit": "31.9 x 80 x 65 mm, within 35%",
       "advice": "Keep the outer size close to the planned size."
     },
     {
@@ -133,13 +117,12 @@
       "check": "round_trip",
       "applied_to": "scene.stl",
       "passed": true,
-      "measured": "watertight=True, consistent faces=True, volume=127202.6 mm3; 1 solid bodies (1 separate surfaces)",
+      "measured": "watertight=True, consistent faces=True, volume=67443.4 mm3; 1 solid bodies (1 separate surfaces)",
       "limit": "loads, closed, one solid body",
       "advice": "Assemble the scene again."
     }
   ],
   "object_sha256": {
-    "base": "bc45f7c3e06be5b40bf8462bd34c248947400cc98226e8586ba22b086eedd871",
     "staircase": "cfc12a852a70098f955973c98efe881b62f4ccae6acf72d40723611b5708a0f0"
   },
   "unchanged_since_edited_run": null
