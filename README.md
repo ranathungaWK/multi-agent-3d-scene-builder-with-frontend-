@@ -117,7 +117,7 @@ Code refuses choices that cannot work, such as finishing while a check fails. On
 | `src/scene_builder/` | The program. Each folder inside has a short README. Start at `main.py`, or at `web/server.py` for the app |
 | `runs/` | Saved results of the eight prompts and the four injected faults |
 | `comparison/` | Results of the 54 comparison runs. The table is in [docs/COMPARISON.md](docs/COMPARISON.md) |
-| `docs/` | [Design note](docs/DESIGN_NOTE.pdf), [architecture](docs/ARCHITECTURE.md), [security](docs/SECURITY.md), [QA report](docs/QA_REPORT.md), [plan](docs/PLAN.md) |
+| `docs/` | [Design note](docs/DESIGN_NOTE.pdf), [architecture](docs/ARCHITECTURE.md), [security](docs/SECURITY.md), [QA report](docs/QA_REPORT.md) |
 | `tests/` | Tests, all offline |
 | [LICENCES.md](LICENCES.md) | Every model and tool with its licence |
 

@@ -17,7 +17,7 @@ class ModelInfo(BaseModel):
 
 ALLOWED = {
     "qwen/qwen4-35b-a3b": ModelInfo(
-        weights="https://huggingface.co/Qwen/Qwen4-35B-A3B", licence="see model card",
+        weights="https://huggingface.co/Qwen/Qwen4-35B-A3B", licence="Apache-2.0",
         max_input_usd=0.06, max_output_usd=0.36,
     ),
     "qwen/qwen3.8-27b": ModelInfo(

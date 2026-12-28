@@ -7,9 +7,9 @@ All models have open weights and are called through OpenRouter. The program refu
 
 | Model | Used for | Weights | Licence |
 |---|---|---|---|
-| `qwen/qwen4-35b-a3b` | Supervisor, planner, assembler, prompt auditor | Hugging Face, organisation `Qwen` | Apache-2.0 (as reported by [VentureBeat](https://venturebeat.com/technology/qwen4-35b-a3b-stuns-a-small-fast-cheap-apache-2-0-open-weights-model-that-can-run-locally-on-standard-laptops) and others; model card not opened directly) |
-| `qwen/qwen3.8-27b` | CAD modeller, organic modeller, visual critic, single-model setup | Hugging Face, organisation `Qwen` | Apache-2.0 (licence file in the Qwen repository on GitHub) |
-| `qwen/qwen3.6-35b-a3b` | Backup when the others keep failing | Hugging Face, organisation `Qwen` | Apache-2.0 (licence file in the Qwen repository on GitHub) |
+| `qwen/qwen4-35b-a3b` | Request reader, supervisor, planner, assembler, prompt auditor | [Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B) | [Apache-2.0](https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/LICENSE) |
+| `qwen/qwen3.8-27b` | CAD modeller, organic modeller, visual critic, single-model setup | [Hugging Face](https://huggingface.co/Qwen/Qwen3.8-27B) | [Apache-2.0](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/LICENSE) |
+| `qwen/qwen3.6-35b-a3b` | Backup when the others keep failing | [Hugging Face](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) | [Apache-2.0](https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/main/LICENSE) |
 
 ## Images
 

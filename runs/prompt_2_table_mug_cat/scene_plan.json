@@ -2,15 +2,15 @@
   "base": {
     "width": 120.0,
     "depth": 80.0,
-    "thickness": 3.0,
+    "thickness": 4.0,
     "stated": true
   },
   "objects": [
     {
-      "name": "round_table",
-      "group": "round_table",
+      "name": "table",
+      "group": "table",
       "method": "cad",
-      "description": "A round table with a circular top disc and a single central pedestal leg. The top is a flat cylinder; the pedestal tapers slightly from the top down to a small circular foot on the base.",
+      "description": "A round table with a circular top 60 mm in diameter and 4 mm thick, supported by a single central cylindrical pedestal leg 12 mm in diameter. The total height from base to tabletop is 40 mm. The pedestal flares slightly at the bottom into a small round foot 20 mm in diameter for stability.",
       "size_mm": {
         "x": 60.0,
         "y": 60.0,
@@ -31,15 +31,15 @@
       "name": "mug",
       "group": "mug",
       "method": "cad",
-      "description": "A cylindrical mug with a curved handle on one side. The body is an open-topped cylinder with a flat bottom and walls about 2 mm thick. The handle is a small loop attached to the side of the cylinder.",
+      "description": "A cylindrical mug with a round body 20 mm in diameter and 25 mm tall, with 2 mm thick walls. A D-shaped handle 12 mm wide and 15 mm tall is attached to one side, made from a 4 mm thick rod. The mug has a flat bottom and an open top.",
       "size_mm": {
-        "x": 15.0,
-        "y": 15.0,
-        "z": 18.0
+        "x": 32.0,
+        "y": 20.0,
+        "z": 25.0
       },
       "stated_axes": [],
       "features": [],
-      "support": "round_table",
+      "support": "table",
       "inside": null,
       "cavity_mm": null,
       "copies": 1
@@ -48,11 +48,11 @@
       "name": "cat",
       "group": "cat",
       "method": "organic",
-      "description": "A cat sitting upright beside the table. It has a rounded body, four legs tucked beneath it in a sitting pose, a head with pointed ears, and a tail curling around its side. The cat faces forward toward the viewer.",
+      "description": "A cat in a sitting pose with an upright torso, front legs straight down, and a tail curled around one side. The head is rounded with two pointed ears on top. The body is compact and the hind legs are folded beneath. The cat faces the front (-Y direction).",
       "size_mm": {
         "x": 25.0,
         "y": 30.0,
-        "z": 35.0
+        "z": 40.0
       },
       "stated_axes": [],
       "features": [],
@@ -62,10 +62,18 @@
       "copies": 1
     }
   ],
-  "relations": [],
+  "relations": [
+    {
+      "subject": "cat",
+      "kind": "beside",
+      "target": "table"
+    }
+  ],
   "assumptions": [
-    "Mug sized at 15 \u00d7 15 \u00d7 18 mm (diameter \u00d7 diameter \u00d7 height)",
-    "Cat sized at 25 \u00d7 30 \u00d7 35 mm (width \u00d7 depth \u00d7 height) in a natural sitting proportion"
+    "Mug size chosen as 32 mm wide (including handle), 20 mm deep, 25 mm tall.",
+    "Cat size chosen as 25 mm wide, 30 mm deep, 40 mm tall in a natural sitting proportion.",
+    "Table pedestal leg diameter chosen as 12 mm, foot diameter 20 mm.",
+    "Base thickness chosen as 4 mm."
   ],
   "conflicts": [],
   "edit_numbers": []
