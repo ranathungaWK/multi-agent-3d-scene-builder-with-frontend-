@@ -45,6 +45,7 @@ fixed, and nearly all got an offline test (`tests/unit/test_hard_requests.py`, `
 | "100 balls" gave 2 balls | Copies are written out by code, up to 40 objects, and the limit is reported |
 | A 0.4 mm wall failed until the budget was used up | It is made 1.2 mm thick and reported as a contradiction |
 | A glass and a bottle on a tray, an elephant on a ball, a large cube on a small one had "no free place" | All three work |
+| "Add a flower beside the box" on a small base: the flower did not fit, so the planner deleted it | The planner always sees the edit, code names the size that fits, and a requested object may not be deleted |
 | Benches were planned on the picnic table and beside it at once | Beside wins |
 | Pyramids, houses, cars and mug handles often failed or looked wrong | The modeller has a tested pattern for each |
 

@@ -172,7 +172,8 @@ def _nearest(
         if all(_error(r, name, here, world, old_bounds) <= 0.01 for r in rules):
             return float(spot[0]), float(spot[1])
         blocked["relation"] += 1
-    advice = f"If {name} stands on one of these objects, for example on a tray, set that object as its support"
+    size = _size_that_fits(name, parent, local, area, world, old_bounds, neighbours, rules) if blocked["space"] else ""
+    advice = size + f"If {name} stands on one of these objects, for example on a tray, set that object as its support"
     if parent != BASE:
         advice = f"If {name} belongs next to {parent} and not on it, use a move with the kind beside"
     wanted = ", ".join(f"{r.subject} {r.kind} {r.target}" for r in rules) or "no relations"
@@ -181,6 +182,34 @@ def _nearest(
         f"{wanted}. {blocked['space']} places collide with other objects and {blocked['relation']} break a relation. "
         + advice
     )
+
+
+def _size_that_fits(
+    name: str,
+    parent: str,
+    local: trimesh.Trimesh,
+    area: np.ndarray,
+    world: dict[str, trimesh.Trimesh],
+    old_bounds: dict[str, np.ndarray],
+    neighbours: list[str],
+    rules: list[Relation],
+) -> str:
+    """The largest size with the same proportions that has a free place, in words for the planner."""
+    if parent != BASE:
+        return ""
+    middle, size = area.mean(axis=0)[:2], local.extents
+    for percent in range(95, 20, -5):
+        new = np.floor(size * percent / 100 * 10) / 10
+        room = (area[1] - area[0])[:2] / 2 - new[:2] / 2
+        for x in np.linspace(middle[0] - room[0], middle[0] + room[0], 21):
+            for y in np.linspace(middle[1] - room[1], middle[1] + room[1], 21):
+                low = np.array([x - new[0] / 2, y - new[1] / 2, local.bounds[0][2]])
+                here = np.array([low, low + new])
+                if any(gap_xy(here, world[n].bounds) < MIN_GAP for n in neighbours):
+                    continue
+                if all(_error(r, name, here, world, old_bounds) <= 0.01 for r in rules):
+                    return f"{name} fits if it is made smaller: {new[0]:g} x {new[1]:g} x {new[2]:g} mm. "
+    return ""
 
 
 def _same_level(plan: ScenePlan, other: str, parent: str) -> bool:

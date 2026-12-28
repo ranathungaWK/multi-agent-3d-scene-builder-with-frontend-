@@ -111,11 +111,21 @@ class Workshop:
             ]
             data["relations"] += [{"subject": m.object, "kind": m.kind, "target": m.target} for m in edit.moves]
         gone = set(edit.remove)
+        self._keep_requested(gone, {o["group"] for o in data["objects"] if o["name"] not in gone})
         data["objects"] = [o for o in data["objects"] if o["name"] not in gone]
         data["relations"] = [r for r in data["relations"] if not gone & {r["subject"], r["target"]}]
         data["assumptions"] += edit.assumptions
         self.state.locked = [n for n in self.state.locked if n not in moved | gone]
         return self.set_plan(ScenePlan.model_validate(data))
+
+    def _keep_requested(self, gone: set[str], groups_left: set[str]) -> None:
+        """An object that does not fit must become smaller. Deleting it would only hide the problem."""
+        if not self.state.placement_failures or self.state.scene is not None:
+            return
+        said = set(words(f"{self.state.request} {self.state.edit_request or ''}"))
+        for o in self.plan.objects:
+            if o.name in gone and o.group not in groups_left and set(words(o.group.replace("_", " "))) & said:
+                raise ValueError(f"the user asked for {o.name}, so it may not be removed: make it smaller instead")
 
     def _keep_parts(self, old: str, new: str) -> str:
         """A simpler description may not forget parts that the prompt names, such as the arches of a bridge."""

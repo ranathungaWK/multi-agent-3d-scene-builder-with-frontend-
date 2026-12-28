@@ -105,6 +105,8 @@ class RunController:
                 state.builds[str(decision.target)].attempts += 1
             elif decision.next_agent == "planner":
                 state.planner_calls += 1 if state.plan else 0
+                if state.problem and str(error) not in state.problem:  # The next try must know what was refused.
+                    state.problem = f"{state.problem}\n{error}"[:1500]
         self.say(f"         {record.outcome[:200]}")
         state.steps.append(record)
         state.seconds += time.monotonic() - started
@@ -164,7 +166,7 @@ class RunController:
             ]  # fmt: skip
             edit = change_plan(
                 self.client, self.models.routing if state.planner_calls < 2 else self.models.making, state.request,
-                state.plan, state.edit_request if first_edit else None, "\n".join(problems), d.reason,
+                state.plan, state.edit_request, "\n".join(problems), d.reason, repair=not first_edit,
             )  # fmt: skip
             if first_edit and not (edit.changes or edit.moves or edit.add or edit.remove):
                 return self._nothing_to_change()

@@ -15,11 +15,20 @@ def make_plan(client: ModelClient, model: str, prompt: str, reason: str) -> Scen
 
 
 def change_plan(
-    client: ModelClient, model: str, prompt: str, plan: ScenePlan, edit: str | None, problems: str, reason: str
+    client: ModelClient,
+    model: str,
+    prompt: str,
+    plan: ScenePlan,
+    edit: str | None,
+    problems: str,
+    reason: str,
+    repair: bool = False,
 ) -> PlanEdit:
     current = plan.model_dump(exclude={"conflicts", "assumptions", "edit_numbers"}, exclude_none=True)
     text = f"{wrap_prompt(prompt)}\n\nCurrent plan:\n{json.dumps(current)}"
-    if edit:
+    if edit and repair:
+        text += f"\n\nThe user also asked for this edit. The plan must fulfil it, so keep it:\n{wrap_prompt(edit)}"
+    elif edit:
         text += f"\n\nThe user now asks for this edit:\n{wrap_prompt(edit)}"
     if problems:
         text += f"\n\nProblems to solve:\n{problems}"
