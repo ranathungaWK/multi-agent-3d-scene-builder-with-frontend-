@@ -17,7 +17,8 @@ TOUCHING = """() => ['header > *', 'nav > *', '.row > *', '.tools > *:not([hidde
   const boxes = [...document.querySelectorAll(group)].map((e) => e.getBoundingClientRect()).filter((b) => b.width);
   return boxes.some((b, i) => i && b.top < boxes[i - 1].bottom && b.left - boxes[i - 1].right < 3);
 })"""
-expect.set_options(timeout=30_000)
+PATIENCE = 120_000 if os.environ.get("CI") else 30_000  # GitHub's machines draw 3D without a graphics card.
+expect.set_options(timeout=PATIENCE)
 LOCAL = "/opt/pw-browsers/chromium"
 
 
@@ -56,7 +57,7 @@ def open_page(browser, address, **more):
     page.on("dialog", lambda d: problems.append(f"a dialog opened: {d.message}"))
     page.on("console", lambda m: problems.append(m.text) if m.type == "error" else None)
     page.on("response", lambda r: problems.append(f"{r.status} {r.url}") if r.status >= 400 else None)
-    page.set_default_timeout(30_000)
+    page.set_default_timeout(PATIENCE)
     page.goto(address)
     return page, problems
 
@@ -76,7 +77,7 @@ def build(page, prompt):
 
 
 def passed(page):
-    expect(page.locator("#status")).to_have_text("Every check passed", timeout=60_000)
+    expect(page.locator("#status")).to_have_text("Every check passed", timeout=2 * PATIENCE)
 
 
 def test_build_see_and_download(page):
@@ -191,7 +192,7 @@ def test_what_fails_is_shown(page):
     page.get_by_role("button", name="Options").click()
     page.fill("#max-steps", "2")
     build(page, PROMPT)
-    expect(page.locator("#status")).to_have_text("Finished with open problems", timeout=60_000)
+    expect(page.locator("#status")).to_have_text("Finished with open problems", timeout=2 * PATIENCE)
     expect(page.locator("#results")).to_contain_text("Still wrong")
 
 

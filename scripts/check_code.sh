@@ -13,7 +13,7 @@ start tests uv run pytest -q -n "${WORKERS:-4}" "$@"
 bad=0
 for name in format lint types layers tests; do
   if wait "${jobs[$name]}"; then echo "ok    $name  $(grep -E 'passed|no issues' "$logs/$name" | tail -n 1)"
-  else echo "FAIL  $name"; tail -n 25 "$logs/$name"; bad=1; fi
+  else echo "FAIL  $name"; tail -n 80 "$logs/$name"; bad=1; fi
 done
 rm -rf "$logs"
 exit $bad
