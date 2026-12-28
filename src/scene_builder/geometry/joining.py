@@ -15,12 +15,12 @@ def join(meshes: list[trimesh.Trimesh]) -> trimesh.Trimesh:
     result = to_trimesh(solid)
     for tolerance in (0.002, 0.005, 0.01, 0.02):
         result = to_trimesh(solid.simplify(tolerance))
-        if _closed_after_rounding(result):
+        if closed_after_rounding(result):
             return result
     return result
 
 
-def _closed_after_rounding(mesh: trimesh.Trimesh) -> bool:
+def closed_after_rounding(mesh: trimesh.Trimesh) -> bool:
     corners = np.asarray(mesh.triangles, dtype=np.float32).astype(np.float64).reshape(-1, 3)
     test = trimesh.Trimesh(corners, np.arange(len(corners)).reshape(-1, 3), process=False)
     test.merge_vertices(digits_vertex=5)

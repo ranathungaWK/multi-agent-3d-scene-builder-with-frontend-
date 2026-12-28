@@ -46,6 +46,8 @@ fixed, and nearly all got an offline test (`tests/unit/test_hard_requests.py`, `
 | A 0.4 mm wall failed until the budget was used up | It is made 1.2 mm thick and reported as a contradiction |
 | A glass and a bottle on a tray, an elephant on a ball, a large cube on a small one had "no free place" | All three work |
 | "Add a flower beside the box" on a small base: the flower did not fit, so the planner deleted it | The planner always sees the edit, code names the size that fits, and a requested object may not be deleted |
+| Animals and plants were lumps of about 10 blobs with a coarse surface, and a rabbit looked like a cat | Curved, mirrored and ring-shaped parts, six worked examples and a surface almost twice as fine |
+| A surface that touches itself was not closed as STL, and a log could be built from blobs | Touching points move 0.03 mm apart. Anything with a hole or opening is built with CAD |
 | Benches were planned on the picnic table and beside it at once | Beside wins |
 | Pyramids, houses, cars and mug handles often failed or looked wrong | The modeller has a tested pattern for each |
 

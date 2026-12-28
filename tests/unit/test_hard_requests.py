@@ -237,3 +237,9 @@ def test_a_bench_beside_the_table_does_not_stand_on_it():
     rule = {"subject": "bench", "kind": "in_front_of", "target": "table"}
     assert resolve(plan(objects=things)).get("bench").support == "table"
     assert resolve(plan(objects=things, relations=[rule])).get("bench").support is None
+
+
+def test_a_hollow_log_is_never_built_from_blobs():
+    log = s.item("log", 60, 25, 25, method="organic", features=[{"kind": "opening", "axis": "x"}])
+    assert resolve(plan(objects=[log, s.item("cat", 20, 30, 40, method="organic")])).get("log").method == "cad"
+    assert resolve(plan(objects=[log, s.item("cat", 20, 30, 40, method="organic")])).get("cat").method == "organic"

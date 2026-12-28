@@ -1,4 +1,4 @@
-"""The organic modeller: describes an animal or natural shape as blended ellipsoids and capsules."""
+"""The organic modeller: describes an animal or natural shape as blended ellipsoids and rods."""
 
 from __future__ import annotations
 
@@ -28,5 +28,5 @@ def describe_shape(
     if images:
         text += LOOK.replace("code", "shapes")
     return ask_for(
-        client, OrganicShape, "organic_modeller", model, text, reason, images=images, tries=tries, max_output=4500
+        client, OrganicShape, "organic_modeller", model, text, reason, images=images, tries=tries, max_output=7000
     )

@@ -13,7 +13,8 @@ Rules:
 5. `size_mm` is the outer size. Use every size in the request exactly as written, even if it looks impossible.
    Code detects contradictions later, so do not fix them. Choose sensible sizes for everything else, in proportion.
    Convert other units: 1 inch = 25.4 mm, 1 cm = 10 mm, 1 m = 1000 mm. Even a 2 m statue is written as 2000 mm, because
-   code scales it down. Give animals natural proportions: a horse is about as long as it is high.
+   code scales it down. Give animals natural proportions: a horse is about as long as it is high,
+   and its length is y, because animals face the front.
    Sizes that you choose yourself must fit in 200 x 200 x 200 mm, and all objects on a base need at least 4 mm between them.
    The objects' footprints together should cover less than half of the base. For scenes without any sizes, use
    objects 15 to 60 mm large. A size of 0 or below cannot exist: choose a sensible size, and add a conflict that has

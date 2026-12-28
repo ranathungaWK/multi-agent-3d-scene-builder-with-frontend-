@@ -114,6 +114,9 @@ def resolve(plan: ScenePlan) -> ScenePlan:
     plan = tidy(plan)
     noted, plan.conflicts = plan.conflicts, []
     for o in plan.objects:
+        if o.features:  # Holes, openings, steps and shelves need exact shapes, also in a natural thing like a log.
+            o.method = "cad"
+    for o in plan.objects:
         if o.inside and o.inside != BASE:
             _fit_inside(plan, o.name, o.inside)
     for o in plan.objects:

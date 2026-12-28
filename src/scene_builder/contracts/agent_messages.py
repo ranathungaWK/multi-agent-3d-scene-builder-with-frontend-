@@ -61,7 +61,10 @@ Vec = Annotated[list[float], Field(min_length=3, max_length=3)]
 
 
 class Blob(Strict):
-    """Organic modeller: one simple rounded shape."""
+    """Organic modeller: one simple rounded shape. Code makes the copies, so they are exact.
+
+    Models must write the fields in this order, so the worked examples in the instructions use the same order.
+    """
 
     part: str
     shape: Literal["ellipsoid", "capsule"]
@@ -70,9 +73,13 @@ class Blob(Strict):
     radii: Vec | None = None
     rotation_deg: Vec | None = None
     start: Vec | None = None
+    via: Vec | None = None  # A capsule bends through this point
     end: Vec | None = None
     start_radius: float | None = None
-    end_radius: float | None = None
+    end_radius: float | None = None  # 0 makes a pointed tip
+    ring: int | None = Field(default=None, ge=0, le=24)  # Copies spread evenly around the line x = 0, y = 0
+    mirror: bool | None = None  # Also on the other side of x = 0
+    blend_mm: float | None = Field(default=None, ge=0, le=20)  # Only for this part
 
 
 class OrganicShape(Strict):
@@ -134,7 +141,10 @@ class AuditList(Strict):
 
 
 def strict_schema(model: type[Strict]) -> dict[str, Any]:
-    """JSON schema in the strict form providers accept: every field required, no extras."""
+    """JSON schema in the strict form providers accept: every field required, no extras.
+
+    Only the many small shapes may leave fields out. Models filled unused fields with nonsense, and it cost tokens.
+    """
 
     def clean(node: Any) -> Any:
         if isinstance(node, list):
@@ -160,7 +170,7 @@ def strict_schema(model: type[Strict]) -> dict[str, Any]:
             elif key not in drop:
                 out[key] = clean(value)
         if "properties" in out:
-            out["required"] = list(out["properties"])
+            out["required"] = ["part", "shape"] if node.get("title") == "Blob" else list(out["properties"])
             out["additionalProperties"] = False
         return out
 
