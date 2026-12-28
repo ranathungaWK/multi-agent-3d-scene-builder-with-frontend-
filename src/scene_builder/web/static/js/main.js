@@ -1,7 +1,6 @@
 /** Chooses which page to show for the address after "#". */
 
 import { fill, h, tell } from "./dom.js";
-import { comparisonPage } from "./comparison.js";
 import { homePage } from "./home.js";
 import { scenePage } from "./scene.js";
 import { openSettings } from "./settings.js";
@@ -16,11 +15,10 @@ async function show(event) {
   leave = () => {};
   const [, place, name] = location.hash.split("/");
   document.querySelectorAll("nav a").forEach((a) => {
-    const here = a.hash === (place === "comparison" ? "#/comparison" : "#/");
-    here ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+    a.hash === "#/" ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   });
   try {
-    const make = place === "scenes" && name ? () => scenePage(decodeURIComponent(name)) : place === "comparison" ? comparisonPage : homePage;
+    const make = place === "scenes" && name ? () => scenePage(decodeURIComponent(name)) : homePage;
     const made = await make();
     if (now !== visit) return made.leave?.();
     leave = made.leave || leave;

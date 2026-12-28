@@ -18,4 +18,4 @@ beforehand. Never show the API key.
 | 4:40 | `docs/DESIGN_NOTE.md`, last section | "This is what still fails, and what I would do next." |
 
 **With the web app:** start `uv run scene-builder-web` before you record. Type the prompt of 0:25 on the start page, and use
-the scene page in place of the report files: **Steps** for the faults, **Look inside** for prompt 7, and **Comparison** for 4:05.
+the scene page in place of the report files: **Steps** for the faults, **Look inside** for prompt 7. The comparison is only in the document.

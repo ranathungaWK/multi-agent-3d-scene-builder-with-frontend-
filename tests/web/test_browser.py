@@ -183,7 +183,7 @@ def test_a_question_gets_an_answer_and_no_scene(page):
 def test_settings_close_when_the_page_changes(page):
     page.click("#open-settings")
     expect(page.locator("#settings")).to_be_visible()
-    page.evaluate("location.hash = '#/comparison'")
+    page.evaluate("location.hash = '#/scenes/'")
     expect(page.locator("#settings")).to_be_hidden()
 
 
@@ -195,7 +195,7 @@ def test_what_fails_is_shown(page):
     expect(page.locator("#results")).to_contain_text("Still wrong")
 
 
-def test_start_page_settings_and_comparison(page):
+def test_start_page_settings_and_search(page):
     expect(page.locator(".start")).to_contain_text("Add your OpenRouter key")
     page.get_by_role("button", name="Try an example").click()
     page.locator("#examples button").nth(7).click()
@@ -215,10 +215,6 @@ def test_start_page_settings_and_comparison(page):
     expect(page.locator(".grid")).to_contain_text("No scene matches")
     page.fill("#search", "cube")
     expect(page.locator(".tile")).to_have_count(1)
-    page.get_by_role("link", name="Comparison").click()
-    expect(page.locator("h1")).to_have_text("Three ways to build a scene")
-    expect(page.locator(".gate")).to_have_count(9)
-    expect(page.locator("tbody tr")).to_have_count(6)
 
 
 @pytest.mark.parametrize("font", ["", "DejaVu Sans"])  # The second one is very wide.
@@ -230,7 +226,7 @@ def test_a_phone_never_scrolls_sideways(browser, address, scheme, width, font):
     page.wait_for_timeout(300)
     page.evaluate("font => { document.body.style.fontFamily = font }", font)
     here = page.url
-    for place in (here, f"{address}/#/", f"{address}/#/comparison"):
+    for place in (here, f"{address}/#/"):
         page.goto(place)
         page.wait_for_timeout(500)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), place

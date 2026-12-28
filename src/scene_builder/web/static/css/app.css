@@ -247,27 +247,8 @@ dialog.picture .sheet-head { padding: 12px 14px 0 24px; margin: 0; }
 }
 #message.on { opacity: 1; transform: translate(-50%, 0); }
 
-/* Comparison */
+/* A page that cannot be shown */
 .article { max-width: 1040px; margin: auto; padding: clamp(36px, 8vh, 88px) var(--gutter) 100px; }
-.article > section { margin-top: clamp(48px, 8vh, 84px); }
-.bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 34px 44px; margin-top: 24px; }
-.bar { margin-top: 14px; font-size: 15px; }
-.bar div { display: flex; justify-content: space-between; gap: 10px; }
-.bar b { font-weight: 600; font-variant-numeric: tabular-nums; }
-.bar i { display: block; height: 8px; border-radius: 4px; margin-top: 6px; background: var(--dim); }
-.bar.first i { background: var(--action); }
-.scroll { overflow-x: auto; margin-top: 18px; }
-table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
-th, td { text-align: left; padding: 11px 16px 11px 0; border-top: 1px solid var(--line); }
-thead th { border: 0; color: var(--dim); font-weight: 500; }
-.gates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 18px; margin-top: 30px; }
-figure { margin: 0; }
-/* The picture holds nine gatehouses in a 3 by 3 grid. Each frame shows one of them, without the label above it. */
-.gate { position: relative; aspect-ratio: 330 / 303; background: #fff; border-radius: 20px; overflow: hidden; }
-.gate img { position: absolute; width: 300%; max-width: none; }
-figcaption { display: grid; gap: 1px; margin-top: 10px; font-size: 15px; line-height: 1.35; }
-figcaption span:first-child { display: flex; gap: 6px; font-weight: 500; }
-figcaption .icon { margin-top: 1px; }
 .empty { padding: 40px 0; }
 
 @media (max-width: 860px) {
@@ -289,9 +270,6 @@ figcaption .icon { margin-top: 1px; }
   .panel { min-height: 40dvh; margin: 0 var(--frame) var(--frame); }
   .tabs { overflow-x: auto; }
   .tab-body { overflow: visible; }
-}
-@media (max-width: 640px) {
-  .gates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 520px) {
   body { font-size: 16px; }

@@ -140,18 +140,6 @@ def create_app(
         rows = yaml.safe_load(path.read_text("utf-8")) if path.is_file() else []
         return [{"id": r["id"], "text": r["text"], "edit_of": r.get("edit")} for r in rows]
 
-    @app.get("/api/comparison")
-    def comparison() -> dict[str, Any]:
-        found = run_reader.read_comparison(project / "comparison" / "raw_results.csv")
-        return {**found, "picture": (project / "docs" / "images" / "gatehouses.png").is_file()}
-
-    @app.get("/api/comparison/gatehouses.png")
-    def gatehouses() -> Response:
-        path = project / "docs" / "images" / "gatehouses.png"
-        if not path.is_file():
-            raise run_reader.NotFound("this picture does not exist")
-        return FileResponse(path)
-
     # Runs -----------------------------------------------------------------------------------------------------
 
     @app.get("/api/runs")

@@ -2,10 +2,8 @@
 
 from __future__ import annotations
 
-import csv
 import json
 import re
-import statistics
 from pathlib import Path
 from typing import Any
 
@@ -188,29 +186,3 @@ def _images(folder: Path) -> list[dict[str, Any]]:
 def read_calls(runs_dir: Path, name: str) -> list[dict[str, Any]]:
     keys = ("time", "agent", "model", "reason", "result", "tokens_in", "tokens_out", "cost_usd", "seconds")
     return [{k: call.get(k) for k in keys} for call in read_trace(folder_of(runs_dir, name) / "trace.jsonl")]
-
-
-def read_comparison(table: Path) -> dict[str, Any]:
-    """The 54 comparison runs, summed up per setup and per prompt."""
-    if not table.is_file():
-        return {"setups": []}
-    with open(table, encoding="utf-8", newline="") as file:
-        rows = list(csv.DictReader(file))
-
-    def summed(group: list[dict[str, str]]) -> dict[str, Any]:
-        return {
-            "runs": len(group),
-            "correct": sum(r["correct"] == "True" for r in group),
-            "share": sum(int(r["passed"]) for r in group) / max(1, sum(int(r["total"]) for r in group)),
-            "visual_faults": sum(int(r["visual_faults"] or 0) > 0 for r in group),
-            "revision_rounds": statistics.mean(float(r["revision_rounds"]) for r in group),
-            "cost_usd": statistics.mean(float(r["cost_usd"]) for r in group),
-            "seconds": statistics.mean(float(r["seconds"]) for r in group),
-        }
-
-    setups = []
-    for key in dict.fromkeys(r["setup"] for r in rows):
-        mine = [r for r in rows if r["setup"] == key]
-        prompts = {p: summed([r for r in mine if r["prompt"] == p]) for p in dict.fromkeys(r["prompt"] for r in mine)}
-        setups.append({"setup": key, **summed(mine), "prompts": prompts})
-    return {"setups": setups}

@@ -21,7 +21,6 @@ const run = (name) => `/api/runs/${encodeURIComponent(name)}`;
 export const api = {
   status: () => get("/api/status"),
   examples: () => get("/api/examples"),
-  comparison: () => get("/api/comparison"),
   testSandbox: () => post("/api/sandbox/test"),
   setUpDocker: () => post("/api/sandbox/docker"),
   runs: () => get("/api/runs"),

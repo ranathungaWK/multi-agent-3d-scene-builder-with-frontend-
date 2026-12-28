@@ -70,7 +70,6 @@ If no sandbox works, the program stops. It never runs AI-written code without on
 | Ask something | A question or unclear text gets an answer, and nothing is built |
 | Change a scene | **Describe a change** below the model. Untouched objects keep the same file |
 | Test the sandbox, set up Docker, check the key | **Settings** |
-| See if the team was worth it | **Comparison** |
 
 The server runs only on your computer (`127.0.0.1`) and has no login. Your key is never sent to the browser. Use
 `--port 8001` if the port is taken, and `--no-browser` if no window should open.

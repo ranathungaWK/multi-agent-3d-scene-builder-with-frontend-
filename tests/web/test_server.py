@@ -220,11 +220,9 @@ def test_sandbox_result_is_shown_honestly(tmp_path):
         assert web.post("/api/sandbox/test").json() == {"ready": False, "name": "", "problem": "no safe sandbox"}
 
 
-def test_examples_and_comparison(web):
+def test_examples(web):
     examples = web.get("/api/examples").json()
     assert len(examples) == 8 and examples[7]["edit_of"] == "prompt_4_living_room"
-    setups = {s["setup"]: s for s in web.get("/api/comparison").json()["setups"]}
-    assert set(setups) == {"full", "no_vision", "single"} and all(s["runs"] == 18 for s in setups.values())
 
 
 def test_an_object_can_be_read_while_it_is_being_replaced(web, tmp_path):
