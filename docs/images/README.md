@@ -1,3 +1,3 @@
 # images
 
-Pictures used by the documents: the agent diagram, the nine gatehouses and one correction by the critic.
+Pictures used by the documents: the agent diagram and one correction by the critic.
